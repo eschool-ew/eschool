@@ -399,7 +399,7 @@ function lessonList(){
  }
  return html;
 }
-function steps(){const L=['Lesson','Exercise','Result'];return `<div class="stepper" role="tablist">${L.map((t,i)=>`<button class="st ${i<S.step?'done':i===S.step?'cur':''}" data-step="${i}" aria-label="${t}"><span class="dot">${i<S.step?'✓':i+1}</span><small>${t}</small></button>${i<2?`<i class="ln ${i<S.step?'done':''}"></i>`:''}`).join('')}</div>${S.noRes?`<div class="nores">📭 No result yet. Do the exercise first!</div>`:''}`}
+function steps(){const L=['Lesson','Exercise','Result'];return `<div class="stepper" role="tablist">${L.map((t,i)=>`<button class="st ${i<S.step?'done':i===S.step?'cur':''}" data-step="${i}" aria-label="${t}"><span class="dot">${i<S.step?'✓':i+1}</span><small>${t}</small></button>${i<2?`<i class="ln ${i<S.step?'done':''}"></i>`:''}`).join('')}</div>${S.noRes?`<div class="nores">📭 No result yet. Defal exercise bi ba noppi!</div>`:''}`}
 function lessonView(){
  const L=LESSONS2[S.L];
  header('Lesson '+(S.L+1)+' · '+L.title,()=>{stop();S.L=null;render()});

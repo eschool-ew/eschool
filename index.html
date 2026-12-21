@@ -336,7 +336,7 @@ function home(){
   <button class="stat" data-t="reading"><b>${readCount()}<i>/${LESSONS.length*5}</i></b><span>Story parts</span></button>
   <div class="stat fire"><b>${st}</b><span>Day streak 🔥</span></div>
  </div>
- ${wd?`<div class="wcard"><div class="wtag">⭐ Word of the day · Baat bu bés bi</div>
+ ${wd?`<div class="wcard"><div class="wtag">⭐ Word of the day · Baatu bës bi</div>
  <div class="wdrow"><h3>${esc(wd.word)}</h3><button class="wdplay" id="wdp" aria-label="Listen"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></button></div>
  <div class="wds">${esc(wd.en).replace(/\*(.+?)\*/g,'<em class="k">$1</em>')}</div>
  ${wd.wo?`<div class="wdwo">${esc(wd.wo)}</div>`:''}<div class="wdfr">${esc(wd.fr)}</div>

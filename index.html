@@ -318,7 +318,7 @@ function streak(){
  if(P.lastDay!==today){P.streak=P.lastDay===yest?(P.streak||0)+1:1;P.lastDay=today;save()}
  return P.streak||1;
 }
-function hello(){const h=new Date().getHours();return h<12?['Good morning','Jàmm nga fanaan?']:h<18?['Good afternoon','Naka bëccëg gi?']:['Good evening','Naka ngoon gi?']}
+function hello(){const h=new Date().getHours();return h<12?['Good morning','Jàmm nga fanaane?']:h<18?['Good afternoon','Naka bëccëg gi?']:['Good evening','Naka ngoon gi?']}
 function home(){
  header();
  const n=nextLesson(),wd=wordOfDay(),has=LESSONS2.length>0,done=doneCount(),tot=LESSONS2.length||1,pct=Math.round(done/tot*100),st=streak(),[hi,hiWo]=hello();

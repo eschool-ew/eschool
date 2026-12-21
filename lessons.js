@@ -125,7 +125,7 @@ window.COURSE = [
    ["order","Give me the book."]]},
  {title:"To be and to have", sub:"Nekk-nekk ak am-am · Être et avoir",
   rule:"To be = nekk (être). To have = am (avoir). Use IS and HAS only with he, she and it. Short forms: I'm, you're, he's, she's, it's, we're, they're.",
-  charts:[{title:"To be · Nekk-nekk",items:[["I am","Man","Je suis"],["You are","Yaw","Tu es"],["He is","Moom","Il est"],["She is","Moom","Elle est"],["It is","Moom","Il / Elle est"],["We are","Nun","Nous sommes"],["You are","Yeen","Vous êtes"],["They are","Ñoom","Ils sont"]]},
+  charts:[{title:"To be · Nekk-nekk",items:[["I am","Man nek naa","Je suis"],["You are","Yaw nek nga","Tu es"],["He is","Moom nek na","Il est"],["She is","Moom nek na","Elle est"],["It is","Loo lu nek na","Il / Elle est"],["We are","Ñun nekk nan","Nous sommes"],["You are","Yeen nekk ngeen","Vous êtes"],["They are","Ñoom nekk nan","Ils sont"]]},
           {title:"To have · Am-am",items:[["I have","Man","J'ai"],["You have","Yaw","Tu as"],["He has","Moom","Il a"],["She has","Moom","Elle a"],["It has","Moom","Il / Elle a"],["We have","Nun","Nous avons"],["You have","Yeen","Vous avez"],["They have","Ñoom","Ils ont"]]}],
   ex:[
    "#To be · Nekk-nekk",

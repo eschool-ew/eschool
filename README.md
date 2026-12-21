@@ -1,2 +1,11 @@
-# eschool
-E-School EW: English lessons explained in Wolof, by English With Prince
+# E-School EW: English · Wolof
+
+**Jàng Anglais Ci Yoon Wu Gaaw**
+
+English lessons explained in Wolof, with exercises and reading stories, by **English With Prince**.
+
+- Lessons: Prince's Wolof explanation, English examples, and a short exercise
+- Reading: 5-part stories with word-by-word highlighting
+- Formation: WhatsApp 78 150 72 71
+
+YouTube [@EnglishWithPrince1](https://www.youtube.com/@EnglishWithPrince1) · TikTok [@english_with_prince](https://www.tiktok.com/@english_with_prince) · Instagram [@english.with.prince](https://www.instagram.com/english.with.prince)

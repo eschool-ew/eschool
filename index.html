@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-School · English Wolof</title>
+<meta name="claude:search" content="E-School EW, an English With Prince learning app. Learners follow English lessons explained in Wolof, hear example sentences in a clear English voice, and finish each lesson with a short exercise with full-sentence answers. It also has reading stories with word-by-word highlighting and a WhatsApp contact for the course. Dark blue, grey and yellow phone-app design.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b2554">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2f8,#08142b);--card:light-dark(#fff,#11224a);--ink:light-dark(#0d1b33,#eaf0fb);--soft:light-dark(#5b6b85,#9fb0cf);--blue:#123d8c;--deep:light-dark(#0b2554,#061a45);--grey:light-dark(#d7deea,#22355f);--acc:#ffc828;--ok:#12a150;--bad:#e03a3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#splash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 25%,#1c4696,#061434 75%);color:#fff;display:grid;place-items:center;text-align:center;transition:opacity .5s}
+#splash img{width:132px;height:132px;border-radius:30px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+#splash h1{font-size:40px;font-weight:900;margin-top:20px}
+#splash .ew{color:#ffc828;font-weight:900;font-size:22px;margin-top:6px}
+#splash .m{opacity:.75;margin-top:14px;font-size:15px}
+#splash.hide{opacity:0;pointer-events:none}
+</style>
+<div id="splash"><div><img src="icon-512.png" alt="E-School"><h1>E-School</h1><div class="ew">English · Wolof</div><div class="m">Jàng Anglais Ci Yoon Wu Gaaw</div></div></div>
+<script>setTimeout(()=>{const s=document.getElementById('splash');if(s){s.classList.add('hide');setTimeout(()=>s.remove(),600)}},1400)</script>
+<style>
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:96px}
+.top{background:var(--deep);color:#fff;padding:18px 18px 22px;display:flex;align-items:center;gap:12px}
+.top .name{font-weight:900;font-size:19px;line-height:1.1}
+.top .motto{font-size:13px;opacity:.85}
+.top .back{background:rgba(255,255,255,.16);color:#fff;width:44px;height:44px;border-radius:14px;font-size:22px;font-weight:900;flex:none}
+.logo{width:46px;height:46px;flex:none}
+main{padding:16px}
+.note{font-size:13px;color:var(--soft);margin:6px 2px 14px}
+</style>
+<div class="app">
+<header class="top" id="top"></header>
+<main id="view"><p style="padding:20px">Loading…</p></main>
+</div>
+
+<style>
+.hero{background:var(--deep);color:#fff;border-radius:22px;padding:22px;position:relative;overflow:hidden}
+.hero h1{font-size:32px;font-weight:900;max-width:14ch}
+.hero p{margin:10px 0 16px;opacity:.9}
+.hero svg{position:absolute;right:-20px;bottom:-24px;width:170px;opacity:.95}
+.big{background:var(--acc);color:#111;font-weight:900;padding:13px 20px;border-radius:14px;min-height:48px;position:relative;z-index:1}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+.tile{background:var(--card);border-radius:18px;padding:16px;text-align:start;color:var(--ink);min-height:110px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 0 var(--grey)}
+.tile b{font-size:18px;font-weight:900}
+.tile span{font-size:14px;color:var(--soft)}
+.tile .n{font-size:30px;font-weight:900;color:var(--blue)}
+:root[data-theme=dark] .tile .n{color:#7fa8ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tile .n{color:#7fa8ff}}
+.word{background:var(--card);border-radius:18px;padding:16px;margin-top:14px;border-inline-start:6px solid var(--acc)}
+.word small{color:var(--soft);font-weight:700}
+.word h3{font-size:26px;font-weight:900;margin:4px 0}
+</style>
+
+<style>
+.list{display:grid;gap:12px}
+.item{background:var(--card);border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center;text-align:start;color:var(--ink);width:100%}
+.item .num{width:52px;height:52px;border-radius:16px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;flex:none}
+.item b{display:block;font-size:17px;font-weight:800}
+.item span{font-size:14px;color:var(--soft)}
+.bar{height:8px;background:var(--grey);border-radius:9px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:9px}
+.parts{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px}
+.parts button{flex:none;min-width:64px;height:44px;border-radius:12px;background:var(--card);color:var(--ink);font-weight:800}
+.parts button.on{background:var(--blue);color:#fff}
+.parts button.done:not(.on){box-shadow:inset 0 0 0 2px var(--ok)}
+.story{background:var(--card);border-radius:20px;padding:20px;font-size:21px;line-height:1.75;font-weight:600}
+.story .w{border-radius:6px;padding:0 2px;transition:background .1s}
+.story .w.hi{background:var(--acc);color:#111}
+.ctrl{display:flex;gap:10px;margin:14px 0}
+.ctrl button{flex:1;min-height:52px;border-radius:14px;font-weight:900;font-size:17px}
+.play{background:var(--blue);color:#fff}
+.slow{background:var(--card);color:var(--ink)}
+.answer{cursor:pointer}
+.wolof{background:var(--deep);color:#fff;border-radius:20px;padding:18px}
+.wolof h3{font-size:18px;font-weight:900;margin-bottom:10px}
+.kw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.kw div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px}
+.kw b{display:block;color:var(--acc);font-size:17px}
+.kw span{font-size:14px;opacity:.9}
+.player{background:rgba(255,255,255,.1);border-radius:14px;padding:14px;display:flex;gap:14px;align-items:center}
+.pbtn{width:56px;height:56px;border-radius:50%;background:var(--acc);display:grid;place-items:center;flex:none}
+.track{height:8px;background:rgba(255,255,255,.2);border-radius:9px;margin:8px 0 4px;overflow:hidden;cursor:pointer}
+.track i{display:block;height:100%;width:0;background:var(--acc)}
+.time{font-size:13px;opacity:.85}
+.next{width:100%;margin-top:14px;min-height:52px;border-radius:14px;background:var(--acc);color:#111;font-weight:900;font-size:17px}
+</style>
+
+<style>
+.q{background:var(--card);border-radius:20px;padding:20px}
+.q .count{color:var(--soft);font-weight:800;font-size:14px}
+.q h2{font-size:24px;font-weight:900;margin:8px 0 6px}
+.q .hint{color:var(--soft);margin:0 0 16px}
+.opt{display:block;width:100%;text-align:start;background:var(--bg);color:var(--ink);border-radius:14px;padding:14px 16px;margin-bottom:10px;font-size:18px;font-weight:700;min-height:52px;border:2px solid transparent}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.answer{margin-top:6px;padding:14px;border-radius:14px;background:var(--deep);color:#fff;font-size:20px;font-weight:900}
+.answer small{display:block;font-size:13px;font-weight:700;opacity:.8}
+.score{text-align:center;padding:30px 20px}
+.score .n{font-size:64px;font-weight:900;color:var(--blue);line-height:1}
+</style>
+
+<style>
+.promo{background:var(--deep);color:#fff;border-radius:22px;padding:22px}
+.promo h1{font-size:30px;font-weight:900}
+.promo p{font-size:18px;margin:12px 0 18px}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#08331a;font-weight:900;font-size:18px;border-radius:16px;min-height:56px;text-decoration:none}
+.phone{text-align:center;font-size:26px;font-weight:900;margin-top:12px;letter-spacing:.5px}
+.socials{display:grid;gap:10px;margin-top:14px}
+.socials a{background:var(--card);color:var(--ink);text-decoration:none;border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;min-height:56px}
+.socials a span{color:var(--soft);font-weight:700;font-size:14px}
+</style>
+
+<style>
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);box-shadow:0 -1px 0 var(--grey);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:520px}
+nav button{background:none;color:var(--soft);padding:8px 2px 10px;font-size:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:60px}
+nav button svg{width:26px;height:26px}
+nav button.on{color:var(--blue)}
+:root[data-theme=dark] nav button.on{color:#7fa8ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) nav button.on{color:#7fa8ff}}
+</style>
+<nav><div id="nav"></div></nav>
+
+<script>
+{
+const LOGO='<img class="logo" src="icon-192.png" alt="" style="border-radius:12px">';
+const MOTTO='Jàng Anglais Ci Yoon Wu Gaaw';
+const WA='https://wa.me/221781507271?text='+encodeURIComponent('Salam Prince, bëgg naa Formation Anglais bi.');
+
+const LESSONS=[
+ {title:"Awa Goes to the Market",level:"Beginner",parts:[
+  "Awa wakes up early on Saturday morning. She wants to go to the market with her mother.",
+  "They take a bus to the market. The bus is full of people, and it is very hot.",
+  "At the market, Awa sees fish, rice, onions and fresh mangoes. Everything looks good.",
+  "Her mother buys some fish and a big bag of rice. Awa carries the onions.",
+  "They go back home happy. In the evening, the whole family eats a delicious meal together."],
+  words:[["wake up","se réveiller"],["early","tôt"],["full of","plein de"],["fresh","frais"],["carry","porter"],["delicious","délicieux"]]},
+ {title:"Moussa and the Lost Phone",level:"Beginner",parts:[
+  "Moussa is a student. Every day he goes to school with his phone in his bag.",
+  "One afternoon, he opens his bag, but his phone is not there. He is very worried.",
+  "He looks under his desk and in the classroom, but he cannot find it.",
+  "Then his friend Ibou comes and says: I found a phone near the door. Is it yours?",
+  "Moussa smiles and says: Yes, it is mine! Thank you, my friend. You are very kind."],
+  words:[["student","élève, étudiant"],["worried","inquiet"],["look for / look under","chercher / regarder sous"],["find","trouver"],["mine","à moi"],["kind","gentil"]]}
+];
+const LESSONS2=[
+ {title:"Greetings",sub:"Saluer quelqu'un",rule:"Use these phrases to say hello, ask how someone is, and say goodbye.",
+  ex:[["Hello! / Hi!","Bonjour ! / Salut !"],["Good morning.","Bonjour (le matin)."],["How are you?","Comment vas-tu ?"],["I am fine, thank you.","Je vais bien, merci."],["What is your name?","Comment tu t'appelles ?"],["My name is Awa.","Je m'appelle Awa."],["See you later.","À plus tard."]],
+  qs:[["Morning, you meet your teacher. What do you say?",["Good night, teacher.","Good morning, teacher.","Goodbye, teacher."],1],
+   ["Someone asks: How are you?",["I am fine, thank you.","I am twenty years.","I am from fine."],0],
+   ["You want to know a name.",["How is your name?","What is your name?","Who your name?"],1],
+   ["You leave your friend.",["See you later.","Nice to meet you later.","Good morning later."],0]]},
+ {title:"I am, you are, he is",sub:"The verb to be",rule:"I → am. He, she, it → is. You, we, they → are.",
+  ex:[["I am a student.","Je suis élève."],["You are my friend.","Tu es mon ami."],["He is a teacher.","Il est professeur."],["She is happy.","Elle est contente."],["We are in Dakar.","Nous sommes à Dakar."],["They are at school.","Ils sont à l'école."]],
+  qs:[["Choose the correct sentence.",["I is a student.","I am a student.","I are a student."],1],
+   ["Choose the correct sentence.",["She is happy.","She are happy.","She am happy."],0],
+   ["Choose the correct sentence.",["They is at school.","They am at school.","They are at school."],2],
+   ["Choose the correct sentence.",["We are in Dakar.","We is in Dakar.","We am in Dakar."],0]]},
+ {title:"What is she doing?",sub:"Present continuous",rule:"am / is / are + verb + ing. We use it for actions happening now.",
+  ex:[["I am eating.","Je mange (maintenant)."],["She is cooking.","Elle cuisine."],["He is playing football.","Il joue au foot."],["They are sleeping.","Ils dorment."],["We are learning English.","Nous apprenons l'anglais."]],
+  qs:[["Mother · cook. What is she doing?",["She is cooking.","She cooks yesterday.","She cooking."],0],
+   ["Boy · play football. What is he doing?",["He play football.","He is playing football.","He are playing football."],1],
+   ["Children · sleep. What are they doing?",["They is sleeping.","They are sleeping.","They sleeping."],1],
+   ["Man · drive a car. What is he doing?",["He is drive a car.","He driving a car.","He is driving a car."],2]]},
+ {title:"Numbers 1 to 10",sub:"Counting",rule:"one, two, three, four, five, six, seven, eight, nine, ten.",
+  ex:[["one, two, three","un, deux, trois"],["four, five, six","quatre, cinq, six"],["seven, eight","sept, huit"],["nine, ten","neuf, dix"],["I have two brothers.","J'ai deux frères."],["She is ten years old.","Elle a dix ans."]],
+  qs:[["How do you say 3?",["I have three books.","I have tree books.","I have tri books."],0],
+   ["How do you say 8?",["She has eigt sisters.","She has eight sisters.","She has height sisters."],1],
+   ["Choose the correct sentence.",["He is ten years.","He has ten years old.","He is ten years old."],2],
+   ["How do you say 5?",["We are five in the family.","We are fife in the family.","We are faive in the family."],0]]},
+ {title:"Days of the week",sub:"Les jours",rule:"Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday. Always with a capital letter.",
+  ex:[["Today is Monday.","Aujourd'hui c'est lundi."],["I go to school on Tuesday.","Je vais à l'école mardi."],["Friday is a big day.","Vendredi est un grand jour."],["On Sunday, I rest.","Le dimanche, je me repose."]],
+  qs:[["Lundi in English?",["Today is Sunday.","Today is Monday.","Today is Tuesday."],1],
+   ["Vendredi in English?",["See you on Friday.","See you on Thursday.","See you on Saturday."],0],
+   ["Choose the correct sentence.",["I rest on sunday.","I rest in Sunday.","I rest on Sunday."],2],
+   ["Mercredi in English?",["The class is on Wednesday.","The class is on Wenesday.","The class is on Tuesday."],0]]}
+];
+const TIMING={"1-1": [0.05, 0.26, 0.59, 0.75, 1.07, 1.23, 1.71, 2.64, 2.79, 3.02, 3.13, 3.24, 3.36, 3.51, 3.77, 3.96, 4.11], "1-2": [0.05, 0.25, 0.45, 0.53, 0.69, 0.81, 0.98, 1.75, 1.95, 2.15, 2.3, 2.55, 2.71, 3.11, 3.31, 3.46, 3.61, 3.87], "1-3": [0.05, 0.24, 0.49, 1.0, 1.25, 1.57, 1.95, 2.33, 2.77, 3.03, 3.41, 4.43, 4.85, 5.08], "1-4": [0.05, 0.26, 0.62, 0.89, 1.15, 1.41, 1.62, 1.72, 1.93, 2.14, 2.3, 3.06, 3.31, 3.81, 4.06], "1-5": [0.05, 0.3, 0.45, 0.69, 0.94, 1.74, 1.88, 2.08, 2.53, 2.72, 3.02, 3.36, 3.61, 3.71, 4.2, 4.45], "2-1": [0.05, 0.43, 0.6, 0.71, 1.65, 1.95, 2.14, 2.29, 2.54, 2.68, 3.03, 3.27, 3.47, 3.76, 3.91, 4.11], "2-2": [0.05, 0.24, 0.76, 0.9, 1.19, 1.38, 1.62, 1.81, 2.0, 2.28, 2.42, 2.61, 3.4, 3.56, 3.73, 4.01], "2-3": [0.05, 0.18, 0.45, 0.72, 0.9, 1.12, 1.3, 1.43, 1.61, 2.1, 2.28, 2.42, 2.73, 2.95], "2-4": [0.05, 0.29, 0.48, 0.82, 1.06, 1.35, 1.54, 2.28, 2.36, 2.6, 2.68, 2.92, 3.13, 3.29, 3.98, 4.09, 4.2], "2-5": [0.05, 0.51, 0.96, 1.22, 2.06, 2.34, 2.51, 2.68, 3.47, 3.75, 3.99, 4.13, 4.95, 5.15, 5.34, 5.59]};
+const DAILY=[["Improve","améliorer","I want to improve my English."],["Practice","pratiquer","Practice every day."],["Understand","comprendre","I understand the lesson."],["Learn","apprendre","We learn English together."],["Speak","parler","I can speak English."]];
+
+let S={tab:'home',lesson:null,part:0,L:null,step:0,qi:0,picked:null,right:0};
+let P={read:{},best:{}};
+try{P=Object.assign(P,JSON.parse(localStorage.getItem('ewp2')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('ewp2',JSON.stringify(P))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+const ICON={home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',lessons:'<path d="M4 5h7v15H4zM13 5h7v15h-7z"/>',reading:'<path d="M4 6h16M4 11h16M4 16h10"/>',formation:'<path d="M5 19l1.3-3.6A7 7 0 1 1 9 18z"/>'};
+const TABS=[['home','Home'],['lessons','Lessons'],['reading','Reading'],['formation','Formation']];
+
+function header(title,back){
+ $('top').innerHTML=back?`<button class="back" id="back" aria-label="Back">‹</button><div><div class="name">${esc(title)}</div><div class="motto">E-School · English · Wolof</div></div>`
+ :`${LOGO}<div><div class="name">E-School</div><div class="motto">English · Wolof · with Prince</div></div>`;
+ if(back)$('back').onclick=back;
+}
+function nav(){
+ $('nav').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}" class="${S.tab===k?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${ICON[k]}</svg>${l}</button>`).join('');
+ $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{stop();S.tab=b.dataset.t;S.lesson=null;S.L=null;render();scrollTo(0,0)});
+}
+const readCount=()=>LESSONS.reduce((a,l,i)=>a+(P.read[i]||[]).length,0);
+const doneCount=()=>Object.keys(P.best).length;
+const nextLesson=()=>{const i=LESSONS2.findIndex((_,j)=>P.best[j]==null);return i<0?0:i};
+const openLesson=i=>{S.tab='lessons';S.L=i;S.step=0;S.qi=0;S.picked=null;S.right=0;render();scrollTo(0,0)};
+
+function home(){
+ header();
+ const d=DAILY[new Date().getDate()%DAILY.length],n=nextLesson();
+ return `<section class="hero"><h1>Learn English in Wolof.</h1><p style="margin-bottom:4px;opacity:.75">${MOTTO}</p><p>Next: Lesson ${n+1} · ${esc(LESSONS2[n].title)}</p>
+ <button class="big" id="go">Start lesson ${n+1}</button>
+ <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="30" width="44" height="62" rx="6" fill="#ffc828"/><rect x="62" y="30" width="44" height="62" rx="6" fill="#fff"/><path d="M20 44h30M20 54h30M20 64h22M68 44h30M68 54h30M68 64h22" stroke="#0a2e78" stroke-width="4" stroke-linecap="round"/><circle cx="92" cy="24" r="14" fill="#123d8c" stroke="#fff" stroke-width="3"/><path d="M86 24l4 4 8-8" stroke="#fff" stroke-width="3" fill="none"/></svg></section>
+ <div class="grid">
+  <button class="tile" data-t="lessons"><span class="n">${doneCount()}/${LESSONS2.length}</span><div><b>Lessons done</b><br><span>With exercises</span></div></button>
+  <button class="tile" data-t="reading"><span class="n">${readCount()}</span><div><b>Parts read</b><br><span>of ${LESSONS.length*5}</span></div></button>
+ </div>
+ <div class="word"><small>Word of the day</small><h3>${esc(d[0])}</h3><div>${esc(d[1])}</div><div style="color:var(--soft);margin-top:4px">${esc(d[2])}</div></div>
+ <div class="grid"><button class="tile" data-t="formation" style="grid-column:1/-1;background:var(--acc);color:#111"><b>Formation Anglais Wolof 100%</b><span style="color:#3a2a00">Speak English in 3 months · WhatsApp 78 150 72 71</span></button></div>`;
+}
+function lessonList(){
+ header();
+ return `<h2 style="font-size:28px;font-weight:900;margin:4px 0 4px">Lessons</h2><p class="note">Listen to the lesson in Wolof, study the examples, then do the exercise.</p>
+ <div class="list">${LESSONS2.map((l,i)=>{const b=P.best[i];return `<button class="item" data-L="${i}"><div class="num" style="${b!=null?'background:var(--ok)':''}">${b!=null?'✓':i+1}</div><div style="flex:1"><b>${esc(l.title)}</b><span>${esc(l.sub)}${b!=null?' · exercise '+b+'/'+l.qs.length:' · '+l.qs.length+' questions'}</span></div></button>`}).join('')}</div>
+ <p class="note">Sample lessons. Prince's own lessons will be added here.</p>`;
+}
+function steps(){return `<div class="parts" style="pointer-events:none"><button class="${S.step===0?'on':'done'}">1 · Lesson</button><button class="${S.step===1?'on':S.step>1?'done':''}">2 · Exercise</button><button class="${S.step===2?'on':''}">3 · Result</button></div>`}
+function lessonView(){
+ const L=LESSONS2[S.L];
+ header('Lesson '+(S.L+1)+' · '+L.title,()=>{stop();S.L=null;render()});
+ if(S.step===0) return steps()+`
+ <div class="wolof"><h3>Leçon bi ci Wolof</h3>
+  <div class="player"><button id="ap" class="pbtn" aria-label="Play Prince's explanation"><svg viewBox="0 0 24 24" width="24" height="24"><path id="apIcon" d="M7 4l13 8-13 8z" fill="#111"/></svg></button><div style="flex:1"><div style="font-weight:800">Prince explains in Wolof</div><div class="track"><i id="apBar"></i></div><div class="time" id="apTime">Tap play to listen</div></div></div>
+  <audio id="aud" preload="none" src="audio/lesson-${S.L+1}.mp3"></audio>
+  <p style="margin:14px 0 0;font-size:18px;font-weight:800">${esc(L.rule)}</p></div>
+ <h3 style="font-size:20px;font-weight:900;margin:18px 0 10px">Examples</h3>
+ <div class="list">${L.ex.map(([e,f],i)=>`<button class="item" data-say="${i}" style="padding:14px"><div class="num" style="width:44px;height:44px;border-radius:50%"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div><div><b style="font-size:19px">${esc(e)}</b><span>${esc(f)}</span></div></button>`).join('')}</div>
+ <p class="note">Tap a sentence to hear it in English.</p>
+ <button class="next" id="toEx">Start the exercise</button>`;
+ if(S.step===1){
+  const [ask,opts,ok]=L.qs[S.qi],pk=S.picked;
+  return steps()+`<div class="q"><div class="count">Question ${S.qi+1} of ${L.qs.length}</div><h2>${esc(ask)}</h2><p class="hint">Choose the correct sentence.</p>
+  ${opts.map((o,i)=>`<button class="opt ${pk!=null&&i===ok?'good':''} ${pk===i&&i!==ok?'wrong':''}" data-o="${i}" ${pk!=null?'disabled':''}>${esc(o)}</button>`).join('')}
+  ${pk!=null?`<div class="answer"><small>${pk===ok?'Correct!':'The correct answer is:'}</small>${esc(opts[ok])}</div><button class="next" id="qn">${S.qi<L.qs.length-1?'Next question':'See my result'}</button>`:''}</div>`;
+ }
+ const n=S.right,t=L.qs.length,last=S.L>=LESSONS2.length-1;
+ return steps()+`<div class="q score"><div class="n">${n}/${t}</div><h2 style="margin-top:12px">${n===t?'Excellent!':n>=t/2?'Good job!':'Keep practicing!'}</h2><p class="hint">Lesson ${S.L+1} complete.</p>
+ ${last?'':`<button class="next" id="nextL">Next lesson</button>`}<button class="next" id="again" style="background:var(--blue);color:#fff">Do the exercise again</button></div>`;
+}
+function reading(){
+ header();
+ return `<h2 style="font-size:28px;font-weight:900;margin:4px 0 4px">Reading</h2><p class="note">Each story has 5 parts. Listen, read, then learn the key words.</p>
+ <div class="list">${LESSONS.map((l,i)=>{const n=(P.read[i]||[]).length;return `<button class="item" data-l="${i}"><div class="num">${i+1}</div><div style="flex:1"><b>${esc(l.title)}</b><span>${l.level} · ${n}/5 parts</span><div class="bar"><i style="width:${n*20}%"></i></div></div></button>`}).join('')}</div>
+ <p class="note">Sample stories. Prince's own stories and audio will be added here.</p>`;
+}
+function story(){
+ const L=LESSONS[S.lesson],p=S.part,done=P.read[S.lesson]||[];
+ header(L.title,()=>{stop();S.lesson=null;render()});
+ const words=L.parts[p].split(' ');
+ return `<div class="parts">${L.parts.map((_,i)=>`<button data-p="${i}" class="${i===p?'on':''} ${done.includes(i)?'done':''}">Part ${i+1}</button>`).join('')}</div>
+ <div class="story" id="story">${words.map((w,i)=>`<span class="w" data-i="${i}">${esc(w)}</span>`).join(' ')}</div>
+ <div class="ctrl"><button class="play" id="play">Listen</button><button class="slow" id="slow">Slow</button></div>
+ <p class="note">Each word lights up as it is read.</p>
+ <div class="wolof"><h3>Key words · Baat yu am solo</h3><div class="kw">${L.words.map(([e,f])=>`<div><b>${esc(e)}</b><span>${esc(f)}</span></div>`).join('')}</div>
+ <p style="margin:12px 0 0;font-size:14px;opacity:.85">Wolof explanation: Prince's audio for part ${p+1} goes here.</p></div>
+ <button class="next" id="nx">${p<4?'Done · Next part':'Finish story'}</button>`;
+}
+function formation(){
+ header();
+ return `<section class="promo"><h1>Formation Anglais Wolof 100%</h1><p>Ci diirup ñatti weer nga dégg Anglais ci lu gaaw. Soo bëggee Formation bi, jëlël Numéro bii.</p>
+ <a class="wa" href="${WA}" target="_blank" rel="noopener">Write on WhatsApp</a><div class="phone">78 150 72 71</div>
+ <p style="font-size:14px;opacity:.8;margin:6px 0 0;text-align:center">On WhatsApp and Telegram</p></section>
+ <div class="socials">
+ <a href="https://www.youtube.com/@EnglishWithPrince1" target="_blank" rel="noopener">YouTube <span>@EnglishWithPrince1</span></a>
+ <a href="https://www.tiktok.com/@english_with_prince" target="_blank" rel="noopener">TikTok <span>@english_with_prince</span></a>
+ <a href="https://www.instagram.com/english.with.prince" target="_blank" rel="noopener">Instagram <span>@english.with.prince</span></a></div><p class="note" style="text-align:center"><a href="privacy.html" style="color:inherit">Privacy policy</a></p>`;
+}
+let timer=null;
+function stop(){try{EN.pause();EN.onplaying=null}catch(e){}cancelAnimationFrame(timer);const a=document.getElementById('aud');if(a&&!a.paused)a.pause();try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.w.hi').forEach(w=>w.classList.remove('hi'))}
+const EN=new Audio();EN.preload='auto';
+function playEn(file,fallback,rate){stop();EN.src='audio/en/'+file+'.mp3';EN.playbackRate=rate||1;EN.play().catch(()=>tts(fallback,rate||1))}
+function tts(t,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\//g,','));u.lang='en-US';u.rate=.9*rate;speechSynthesis.speak(u)}catch(e){}}
+function speak(rate){
+ const spans=[...document.querySelectorAll('#story .w')],times=TIMING[(S.lesson+1)+'-'+(S.part+1)]||[];
+ const hi=i=>spans.forEach((s,j)=>s.classList.toggle('hi',j===i));
+ playEn('story-'+(S.lesson+1)+'-part-'+(S.part+1),LESSONS[S.lesson].parts[S.part],rate);
+ const tick=()=>{if(EN.paused||EN.ended){hi(-1);return}let k=-1;for(let j=0;j<times.length;j++)if(EN.currentTime>=times[j])k=j;hi(k);timer=requestAnimationFrame(tick)};
+ EN.onplaying=()=>{cancelAnimationFrame(timer);tick()};EN.onended=()=>hi(-1);
+}
+function render(){
+ nav();
+ const v=$('view');
+ v.innerHTML=S.tab==='home'?home():S.tab==='lessons'?(S.L!=null?lessonView():lessonList()):S.tab==='reading'?(S.lesson!=null?story():reading()):formation();
+ v.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render();scrollTo(0,0)});
+ const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+ on('go',()=>openLesson(nextLesson()));
+ v.querySelectorAll('[data-L]').forEach(b=>b.onclick=()=>openLesson(+b.dataset.L));
+ v.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>playEn('lesson-'+(S.L+1)+'-ex-'+(+b.dataset.say+1),LESSONS2[S.L].ex[+b.dataset.say][0]));
+ const au=$('aud');if(au){const ic=$('apIcon'),bar=$('apBar'),tm=$('apTime'),f=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  $('ap').onclick=()=>{stop();if(au.paused){au.play().catch(()=>{tm.textContent='Audio coming soon'})}else au.pause()};
+  au.onplay=()=>ic.setAttribute('d','M6 4h4v16H6zM14 4h4v16h-4z');au.onpause=au.onended=()=>ic.setAttribute('d','M7 4l13 8-13 8z');
+  au.ontimeupdate=()=>{if(au.duration){bar.style.width=(au.currentTime/au.duration*100)+'%';tm.textContent=f(au.currentTime)+' / '+f(au.duration)}};
+  au.onwaiting=()=>tm.textContent='Loading…';au.onerror=()=>{tm.textContent='Audio coming soon'};
+  bar.parentElement.onclick=e=>{if(au.duration){const r=bar.parentElement.getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*au.duration}}}
+ on('toEx',()=>{stop();S.step=1;S.qi=0;S.picked=null;S.right=0;render();scrollTo(0,0)});
+ v.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{S.picked=+b.dataset.o;if(S.picked===LESSONS2[S.L].qs[S.qi][2])S.right++;render();const q=LESSONS2[S.L].qs[S.qi];playEn('lesson-'+(S.L+1)+'-q-'+(S.qi+1),q[1][q[2]])});
+ on('qn',()=>{S.qi++;S.picked=null;if(S.qi>=LESSONS2[S.L].qs.length){S.step=2;P.best[S.L]=Math.max(P.best[S.L]||0,S.right);save()}render()});
+ on('again',()=>{S.step=1;S.qi=0;S.picked=null;S.right=0;render()});
+ on('nextL',()=>openLesson(S.L+1));
+ v.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.lesson=+b.dataset.l;const d=P.read[S.lesson]||[];S.part=d.length<5?d.length:0;render()});
+ v.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{stop();S.part=+b.dataset.p;render()});
+ on('play',()=>speak(.9));on('slow',()=>speak(.6));
+ on('nx',()=>{stop();const d=P.read[S.lesson]=P.read[S.lesson]||[];if(!d.includes(S.part))d.push(S.part);save();if(S.part<4)S.part++;else S.lesson=null;render();scrollTo(0,0)});
+}
+
+window.claude?.hot?.snapshot(()=>S);
+const start=d=>{if(d&&d.tab)S=Object.assign(S,d);render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}</script>
+</body>
+</html>

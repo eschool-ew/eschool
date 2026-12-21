@@ -104,6 +104,16 @@ main{padding:16px}
 .ncard{margin-top:14px;display:flex;align-items:center;gap:12px;background:#fff;color:#0b2554;border-radius:20px;padding:14px;box-shadow:0 1px 0 #d7deea,0 4px 14px rgba(11,37,84,.06);border-left:5px solid #123d8c}
 .ncard[hidden]{display:none}.nbell{font-size:28px}.ntx{flex:1}.ntx b{display:block;font-size:16px}.ntx small{color:#5570a0;font-weight:700}
 .ncard button{background:#123d8c;color:#fff;font-weight:900;border-radius:12px;padding:10px 14px;min-height:44px}
+.stepper{display:flex;align-items:flex-start;margin:2px 6px 16px;pointer-events:none;user-select:none}
+.st{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;width:64px}
+.st .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;background:transparent;border:2px solid #4a5f88;color:#8a9bbd}
+.st small{font-size:12px;font-weight:800;color:#8a9bbd}
+.st.cur .dot{background:#ffc828;border-color:#ffc828;color:#0b2554;box-shadow:0 0 0 5px rgba(255,200,40,.2)}
+.st.cur small{color:var(--ink)}
+.st.done .dot{background:#12a150;border-color:#12a150;color:#fff}
+.st.done small{color:#12a150}
+.stepper .ln{flex:1;height:3px;border-radius:3px;background:#2a3d66;margin-top:16px}
+.stepper .ln.done{background:#12a150}
 .wdrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .wdplay{width:46px;height:46px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
 .wds{font-size:18px;font-weight:700;margin-top:4px}
@@ -385,7 +395,7 @@ function lessonList(){
  }
  return html;
 }
-function steps(){return `<div class="parts" style="pointer-events:none"><button class="${S.step===0?'on':'done'}">1 · Lesson</button><button class="${S.step===1?'on':S.step>1?'done':''}">2 · Exercise</button><button class="${S.step===2?'on':''}">3 · Result</button></div>`}
+function steps(){const L=['Lesson','Exercise','Result'];return `<div class="stepper" aria-label="Step ${S.step+1} of 3">${L.map((t,i)=>`<div class="st ${i<S.step?'done':i===S.step?'cur':''}"><span class="dot">${i<S.step?'✓':i+1}</span><small>${t}</small></div>${i<2?`<i class="ln ${i<S.step?'done':''}"></i>`:''}`).join('')}</div>`}
 function lessonView(){
  const L=LESSONS2[S.L];
  header('Lesson '+(S.L+1)+' · '+L.title,()=>{stop();S.L=null;render()});

@@ -63,6 +63,30 @@ main{padding:16px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tile .n{color:#7fa8ff}}
 .word{background:var(--card);border-radius:18px;padding:16px;margin-top:14px;border-inline-start:6px solid var(--acc)}
 .word small{color:var(--soft);font-weight:700}
+
+.hgreet{padding:4px 4px 14px}.hgreet h1{font-size:28px;font-weight:900}.hgreet p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.hero2{background:linear-gradient(135deg,#123d8c,#0b2554 70%);color:#fff;border-radius:24px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;box-shadow:0 10px 30px rgba(11,37,84,.25);position:relative;overflow:hidden}
+.hero2::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,200,40,.12)}
+.ring{position:relative;width:84px;height:84px}.ring svg{width:84px;height:84px;transform:rotate(-90deg)}
+.rbg{fill:none;stroke:rgba(255,255,255,.15);stroke-width:8}.rfg{fill:none;stroke:#ffc828;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .6s}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:19px;font-weight:900}
+.hinfo small{color:#ffc828;font-weight:800;font-size:13px}.hinfo h2{font-size:20px;font-weight:900;margin:2px 0}.hinfo p{margin:0;opacity:.8;font-size:14px}
+.big.wide{grid-column:1/-1;width:100%;font-size:17px;position:relative;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.stat{background:#fff;color:#0b2554;border-radius:18px;padding:14px 10px;text-align:center;box-shadow:0 1px 0 #d7deea,0 4px 14px rgba(11,37,84,.06)}
+.stat b{display:block;font-size:24px;font-weight:900;color:#123d8c}.stat b i{font-style:normal;font-size:14px;color:#8a9bbd}.stat span{font-size:13px;font-weight:700;color:#5570a0}
+.stat.fire b{color:#e08a00}
+.wcard{background:#fff;color:#0b2554;border-radius:22px;padding:18px;margin-top:14px;box-shadow:0 1px 0 #d7deea,0 4px 14px rgba(11,37,84,.06);border-top:5px solid #ffc828}
+.wtag{display:inline-block;background:#fff6d6;color:#8a6200;font-weight:800;font-size:12px;border-radius:999px;padding:4px 10px}
+.wcard h3{font-size:30px;font-weight:900;color:#0b2554;margin:6px 0 0}.wcard .wdwo{color:#123d8c}.wcard .wdfr{color:#5570a0}.wcard .wdlink{color:#123d8c}
+.htitle{font-size:19px;font-weight:900;margin:20px 4px 10px}
+.quick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.qa{background:#fff;color:#0b2554;border-radius:20px;padding:16px;text-align:start;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 0 #d7deea,0 4px 14px rgba(11,37,84,.06)}
+.qi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center}.qi svg{width:24px;height:24px}
+.qa b{font-size:17px;font-weight:900}.qa small{color:#5570a0;font-weight:700}
+.promo2{margin-top:14px;width:100%;display:flex;align-items:center;gap:14px;text-align:start;background:linear-gradient(135deg,#ffd451,#ffc828);color:#0b2554;border-radius:20px;padding:16px;box-shadow:0 8px 22px rgba(255,200,40,.3)}
+.pwa{width:48px;height:48px;border-radius:50%;background:#25d366;display:grid;place-items:center;flex:none}.pwa svg{width:24px;height:24px}
+.ptx{flex:1}.ptx b{display:block;font-size:16px;font-weight:900}.ptx small{font-weight:700;color:#5a4300}.parr{font-size:22px;font-weight:900}
 .wdrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .wdplay{width:46px;height:46px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
 .wds{font-size:18px;font-weight:700;margin-top:4px}
@@ -174,7 +198,7 @@ nav button.on{color:var(--blue)}
 </style>
 <nav><div id="nav"></div></nav>
 
-<script src="lessons.js?v=202612212120"></script>
+<script src="lessons.js?v=202612212129"></script>
 <script>
 {
 const LESSONS2=window.LESSONS2;
@@ -289,24 +313,40 @@ function wordOfDay(){
  const order=mix(pool.map((_,i)=>i),2026);
  return pool[order[day%pool.length]];
 }
+function streak(){
+ const t=new Date(),today=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate(),y=new Date(t-864e5),yest=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
+ if(P.lastDay!==today){P.streak=P.lastDay===yest?(P.streak||0)+1:1;P.lastDay=today;save()}
+ return P.streak||1;
+}
+function hello(){const h=new Date().getHours();return h<12?['Good morning','Jàmm nga fanaan?']:h<18?['Good afternoon','Naka bëccëg gi?']:['Good evening','Naka ngoon gi?']}
 function home(){
  header();
- const n=nextLesson(),wd=wordOfDay();
- const has=LESSONS2.length>0;
- return `<section class="hero"><h1>Learn English in Wolof.</h1><p style="margin-bottom:4px;opacity:.75">${MOTTO}</p>${has?`<p>Next: Lesson ${n+1} · ${esc(LESSONS2[n].title)}</p>
- <button class="big" id="go">Start lesson ${n+1}</button>`:`<p>New lessons are coming very soon.</p>
- <button class="big" data-t="reading">Read a story</button>`}
- <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="30" width="44" height="62" rx="6" fill="#ffc828"/><rect x="62" y="30" width="44" height="62" rx="6" fill="#fff"/><path d="M20 44h30M20 54h30M20 64h22M68 44h30M68 54h30M68 64h22" stroke="#0a2e78" stroke-width="4" stroke-linecap="round"/><circle cx="92" cy="24" r="14" fill="#123d8c" stroke="#fff" stroke-width="3"/><path d="M86 24l4 4 8-8" stroke="#fff" stroke-width="3" fill="none"/></svg></section>
- <div class="grid">
-  <button class="tile" data-t="lessons"><span class="n">${doneCount()}/${LESSONS2.length}</span><div><b>Lessons done</b><br><span>With exercises</span></div></button>
-  <button class="tile" data-t="reading"><span class="n">${readCount()}</span><div><b>Parts read</b><br><span>of ${LESSONS.length*5}</span></div></button>
+ const n=nextLesson(),wd=wordOfDay(),has=LESSONS2.length>0,done=doneCount(),tot=LESSONS2.length||1,pct=Math.round(done/tot*100),st=streak(),[hi,hiWo]=hello();
+ const R=34,C=2*Math.PI*R;
+ return `<section class="hgreet"><div><h1>${hi}! 👋</h1><p>${hiWo} · ${MOTTO}</p></div></section>
+ <section class="hero2">
+  <div class="ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="${R}" class="rbg"/><circle cx="42" cy="42" r="${R}" class="rfg" style="stroke-dasharray:${C};stroke-dashoffset:${C*(1-done/tot)}"/></svg><b>${pct}%</b></div>
+  <div class="hinfo"><small>${has?'Continue learning':'Coming soon'}</small>
+   ${has?`<h2>Lesson ${n+1} · ${esc(LESSONS2[n].title)}</h2><p>${esc(LESSONS2[n].sub||'')}</p>`:`<h2>New lessons are coming</h2>`}
+  </div>
+  ${has?`<button class="big wide" id="go">${done?'Continue':'Start'} lesson ${n+1} →</button>`:''}
+ </section>
+ <div class="stats">
+  <button class="stat" data-t="lessons"><b>${done}<i>/${LESSONS2.length}</i></b><span>Lessons</span></button>
+  <button class="stat" data-t="reading"><b>${readCount()}<i>/${LESSONS.length*5}</i></b><span>Story parts</span></button>
+  <div class="stat fire"><b>${st}</b><span>Day streak 🔥</span></div>
  </div>
- ${wd?`<div class="word"><small>Word of the day · Baat bu bés bi</small>
+ ${wd?`<div class="wcard"><div class="wtag">⭐ Word of the day · Baat bu bés bi</div>
  <div class="wdrow"><h3>${esc(wd.word)}</h3><button class="wdplay" id="wdp" aria-label="Listen"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></button></div>
  <div class="wds">${esc(wd.en).replace(/\*(.+?)\*/g,'<em class="k">$1</em>')}</div>
  ${wd.wo?`<div class="wdwo">${esc(wd.wo)}</div>`:''}<div class="wdfr">${esc(wd.fr)}</div>
  <button class="wdlink" id="wdl">From Lesson ${wd.L+1} · ${esc(wd.title)} →</button></div>`:''}
- <div class="grid"><button class="tile" data-t="formation" style="grid-column:1/-1;background:var(--acc);color:#111"><b>Formation Anglais Wolof 100%</b><span style="color:#3a2a00">Speak English in 3 months · WhatsApp 78 150 72 71</span></button></div>`;
+ <h3 class="htitle">Explore</h3>
+ <div class="quick">
+  <button class="qa" data-t="lessons"><span class="qi" style="background:#123d8c"><svg viewBox="0 0 24 24"><path d="M4 5h7v15H4zM13 5h7v15h-7z" fill="none" stroke="#fff" stroke-width="2"/></svg></span><b>Lessons</b><small>${LESSONS2.length} lessons</small></button>
+  <button class="qa" data-t="reading"><span class="qi" style="background:#ffc828"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h10" fill="none" stroke="#0b2554" stroke-width="2.4" stroke-linecap="round"/></svg></span><b>Reading</b><small>${LESSONS.length} stories</small></button>
+ </div>
+ <button class="promo2" data-t="formation"><span class="pwa"><svg viewBox="0 0 24 24"><path d="M5 19l1.3-3.6A7 7 0 1 1 9 18z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="ptx"><b>Formation Anglais Wolof 100%</b><small>Speak English in 3 months · 78 150 72 71</small></span><span class="parr">→</span></button>`;
 }
 function answerOf(q){return q[0]==='fill'?q[3]:q[0]==='choose'?q[2][0]:q[1]}
 function mix(arr,seed){const a=arr.slice();let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.length>1&&a.every((v,i)=>v===arr[i]))a.push(a.shift());return a}

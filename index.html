@@ -9,6 +9,17 @@
 <meta name="theme-color" content="#0b2554">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+OneSignalDeferred.push(async function(OneSignal){
+ try{
+  await OneSignal.init({appId:"d6ede7fb-8d6e-4b94-b106-c5bf7f562321",serviceWorkerPath:"eschool/sw.js",serviceWorkerParam:{scope:"/eschool/"},notifyButton:{enable:false}});
+  window.__os=OneSignal;window.dispatchEvent(new Event('os-ready'));
+  OneSignal.Notifications.addEventListener('permissionChange',()=>window.dispatchEvent(new Event('os-ready')));
+ }catch(e){}
+});
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -87,6 +98,9 @@ main{padding:16px}
 .promo2{margin-top:14px;width:100%;display:flex;align-items:center;gap:14px;text-align:start;background:linear-gradient(135deg,#ffd451,#ffc828);color:#0b2554;border-radius:20px;padding:16px;box-shadow:0 8px 22px rgba(255,200,40,.3)}
 .pwa{width:48px;height:48px;border-radius:50%;background:#25d366;display:grid;place-items:center;flex:none}.pwa svg{width:24px;height:24px}
 .ptx{flex:1}.ptx b{display:block;font-size:16px;font-weight:900}.ptx small{font-weight:700;color:#5a4300}.parr{font-size:22px;font-weight:900}
+.ncard{margin-top:14px;display:flex;align-items:center;gap:12px;background:#fff;color:#0b2554;border-radius:20px;padding:14px;box-shadow:0 1px 0 #d7deea,0 4px 14px rgba(11,37,84,.06);border-left:5px solid #123d8c}
+.ncard[hidden]{display:none}.nbell{font-size:28px}.ntx{flex:1}.ntx b{display:block;font-size:16px}.ntx small{color:#5570a0;font-weight:700}
+.ncard button{background:#123d8c;color:#fff;font-weight:900;border-radius:12px;padding:10px 14px;min-height:44px}
 .wdrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .wdplay{width:46px;height:46px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
 .wds{font-size:18px;font-weight:700;margin-top:4px}
@@ -198,7 +212,7 @@ nav button.on{color:var(--blue)}
 </style>
 <nav><div id="nav"></div></nav>
 
-<script src="lessons.js?v=202612212129"></script>
+<script src="lessons.js?v=202612212229"></script>
 <script>
 {
 const LESSONS2=window.LESSONS2;
@@ -319,6 +333,12 @@ function streak(){
  return P.streak||1;
 }
 function hello(){const h=new Date().getHours();return h<12?['Good morning','Jàmm nga fanaane?']:h<18?['Good afternoon','Naka bëccëg gi?']:['Good evening','Naka ngoon gi?']}
+function notifCard(){
+ const c=document.getElementById('ncard');if(!c)return;const OS=window.__os;
+ try{if(!OS||!OS.Notifications.isPushSupported()||OS.Notifications.permission){c.hidden=true;return}}catch(e){c.hidden=true;return}
+ c.hidden=false;document.getElementById('non').onclick=async()=>{try{await OS.Notifications.requestPermission()}catch(e){}notifCard()};
+}
+addEventListener('os-ready',()=>{if(S.tab==='home')notifCard()});
 function home(){
  header();
  const n=nextLesson(),wd=wordOfDay(),has=LESSONS2.length>0,done=doneCount(),tot=LESSONS2.length||1,pct=Math.round(done/tot*100),st=streak(),[hi,hiWo]=hello();
@@ -336,6 +356,8 @@ function home(){
   <button class="stat" data-t="reading"><b>${readCount()}<i>/${LESSONS.length*5}</i></b><span>Story parts</span></button>
   <div class="stat fire"><b>${st}</b><span>Day streak 🔥</span></div>
  </div>
+
+ <div class="ncard" id="ncard" hidden><span class="nbell">🔔</span><span class="ntx"><b>Get your word of the day</b><small>A notification every morning · Baatu bës bi</small></span><button id="non">Turn on</button></div>
  ${wd?`<div class="wcard"><div class="wtag">⭐ Word of the day · Baatu bës bi</div>
  <div class="wdrow"><h3>${esc(wd.word)}</h3><button class="wdplay" id="wdp" aria-label="Listen"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></button></div>
  <div class="wds">${esc(wd.en).replace(/\*(.+?)\*/g,'<em class="k">$1</em>')}</div>
@@ -440,6 +462,7 @@ function render(){
  v.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render();scrollTo(0,0)});
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
  on('go',()=>openLesson(nextLesson()));
+ if(S.tab==='home')notifCard();
  if(S.tab==='home'){const wd=wordOfDay();if(wd){on('wdp',()=>playEn('lesson-'+(wd.L+1)+'-ex-'+wd.k,wd.en.replace(/\*/g,'')));on('wdl',()=>openLesson(wd.L))}}
  v.querySelectorAll('[data-les]').forEach(b=>b.onclick=()=>openLesson(+b.dataset.les));
  v.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>playEn('lesson-'+(S.L+1)+'-ex-'+(+b.dataset.say+1),LESSONS2[S.L].ex.filter(x=>typeof x!=='string')[+b.dataset.say][0].replace(/\*/g,'')));
@@ -473,6 +496,5 @@ const start=d=>{if(d&&d.tab)S=Object.assign(S,d);render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}</script>
 </body>
 </html>

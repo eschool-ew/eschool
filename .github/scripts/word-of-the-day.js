@@ -1,0 +1,27 @@
+// Sends the E-School word of the day as a push notification (OneSignal).
+// Uses the same rules as the app, so the notification matches the word on the home screen.
+const fs = require('fs'), vm = require('vm');
+const ctx = { window: {} };
+vm.runInNewContext(fs.readFileSync('lessons.js', 'utf8'), ctx);
+const LESSONS2 = ctx.window.LESSONS2;
+
+function mix(arr, seed) { const a = arr.slice(); let x = seed * 9301 + 49297; for (let i = a.length - 1; i > 0; i--) { x = (x * 9301 + 49297) % 233280; const j = Math.floor(x / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if (a.length > 1 && a.every((v, i) => v === arr[i])) a.push(a.shift()); return a; }
+
+const pool = [];
+LESSONS2.forEach((l, L) => { let k = 0; l.ex.forEach(x => { if (typeof x === 'string') return; k++; const m = x[0].match(/\*(.+?)\*/); if (m && !/^(i|you|he|she|it|we|they|too)$/i.test(m[1])) pool.push({ word: m[1].replace(/^./, c => c.toUpperCase()), en: x[0].replace(/\*/g, ''), wo: x[2], L, title: l.title }); }); });
+if (!pool.length) { console.log('No words yet'); process.exit(0); }
+const t = new Date(), day = Math.floor(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()) / 864e5);
+const wd = pool[mix(pool.map((_, i) => i), 2026)[day % pool.length]];
+
+const body = {
+  app_id: 'd6ede7fb-8d6e-4b94-b106-c5bf7f562321',
+  included_segments: ['Total Subscriptions'],
+  headings: { en: '⭐ Word of the day: ' + wd.word },
+  contents: { en: wd.en + (wd.wo ? '  ·  ' + wd.wo : '') + '  👉 Tap to listen!' },
+  url: 'https://eschool-ew.github.io/eschool/',
+  chrome_web_icon: 'https://eschool-ew.github.io/eschool/icon-192.png'
+};
+console.log(JSON.stringify(body, null, 1));
+if (process.argv.includes('--dry')) process.exit(0);
+fetch('https://api.onesignal.com/notifications', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Key ' + process.env.ONESIGNAL_REST_API_KEY }, body: JSON.stringify(body) })
+  .then(async r => { const txt = await r.text(); console.log(r.status, txt); if (!r.ok) process.exit(1); });

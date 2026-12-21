@@ -104,7 +104,11 @@ main{padding:16px}
 .ncard{margin-top:14px;display:flex;align-items:center;gap:12px;background:#fff;color:#0b2554;border-radius:20px;padding:14px;box-shadow:0 1px 0 #d7deea,0 4px 14px rgba(11,37,84,.06);border-left:5px solid #123d8c}
 .ncard[hidden]{display:none}.nbell{font-size:28px}.ntx{flex:1}.ntx b{display:block;font-size:16px}.ntx small{color:#5570a0;font-weight:700}
 .ncard button{background:#123d8c;color:#fff;font-weight:900;border-radius:12px;padding:10px 14px;min-height:44px}
-.stepper{display:flex;align-items:flex-start;margin:2px 6px 16px;pointer-events:none;user-select:none}
+.stepper{display:flex;align-items:flex-start;margin:2px 6px 16px;user-select:none}
+.st{background:none;padding:0;border-radius:12px;min-height:60px}
+.st:active .dot{transform:scale(.9)}
+.st .dot{transition:transform .15s}
+.nores{background:#fff6d6;color:#6b4c00;font-weight:800;border-radius:14px;padding:12px 14px;margin:-6px 0 14px;text-align:center}
 .st{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;width:64px}
 .st .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;background:transparent;border:2px solid #4a5f88;color:#8a9bbd}
 .st small{font-size:12px;font-weight:800;color:#8a9bbd}
@@ -332,7 +336,7 @@ function nav(){
 const readCount=()=>LESSONS.reduce((a,l,i)=>a+(P.read[i]||[]).length,0);
 const doneCount=()=>Object.keys(P.best).length;
 const nextLesson=()=>{const i=LESSONS2.findIndex((_,j)=>P.best[j]==null);return i<0?0:i};
-const openLesson=i=>{S.tab='lessons';S.L=i;S.step=0;S.qi=0;S.picked=null;S.right=0;S.built=[];render();scrollTo(0,0)};
+const openLesson=i=>{S.noRes=false;S.showBest=false;S.tab='lessons';S.L=i;S.step=0;S.qi=0;S.picked=null;S.right=0;S.built=[];render();scrollTo(0,0)};
 
 function wordOfDay(){
  const pool=[];LESSONS2.forEach((l,L)=>{let k=0;l.ex.forEach(x=>{if(typeof x==='string')return;k++;const m=x[0].match(/\*(.+?)\*/);if(m&&!/^(i|you|he|she|it|we|they|too)$/i.test(m[1]))pool.push({word:m[1].replace(/^./,c=>c.toUpperCase()),en:x[0],fr:x[1],wo:x[2],L,k,title:l.title})})});
@@ -395,7 +399,7 @@ function lessonList(){
  }
  return html;
 }
-function steps(){const L=['Lesson','Exercise','Result'];return `<div class="stepper" aria-label="Step ${S.step+1} of 3">${L.map((t,i)=>`<div class="st ${i<S.step?'done':i===S.step?'cur':''}"><span class="dot">${i<S.step?'✓':i+1}</span><small>${t}</small></div>${i<2?`<i class="ln ${i<S.step?'done':''}"></i>`:''}`).join('')}</div>`}
+function steps(){const L=['Lesson','Exercise','Result'];return `<div class="stepper" role="tablist">${L.map((t,i)=>`<button class="st ${i<S.step?'done':i===S.step?'cur':''}" data-step="${i}" aria-label="${t}"><span class="dot">${i<S.step?'✓':i+1}</span><small>${t}</small></button>${i<2?`<i class="ln ${i<S.step?'done':''}"></i>`:''}`).join('')}</div>${S.noRes?`<div class="nores">📭 No result yet. Do the exercise first!</div>`:''}`}
 function lessonView(){
  const L=LESSONS2[S.L];
  header('Lesson '+(S.L+1)+' · '+L.title,()=>{stop();S.L=null;render()});
@@ -425,8 +429,8 @@ function lessonView(){
   return steps()+`<div class="q"><div class="count">Question ${S.qi+1} of ${L.qs.length}</div><h2>${title}</h2>${hint?`<p class="hint">${hint}</p>`:''}${body}
   ${done?`<button class="answer" id="say"><small>${ok?'Correct!':'The correct answer is:'}</small>${esc(ans)}</button><button class="next" id="qn">${S.qi<L.qs.length-1?'Next question':'See my result'}</button>`:''}</div>`;
  }
- const n=S.right,t=L.qs.length,last=S.L>=LESSONS2.length-1;
- return steps()+`<div class="q score"><div class="n">${n}/${t}</div><h2 style="margin-top:12px">${n===t?'Excellent!':n>=t/2?'Good job!':'Keep practicing!'}</h2><p class="hint">Lesson ${S.L+1} complete.</p>
+ const n=S.showBest?(P.best[S.L]||0):S.right,t=L.qs.length,last=S.L>=LESSONS2.length-1;
+ return steps()+`<div class="q score"><div class="n">${n}/${t}</div><h2 style="margin-top:12px">${n===t?'Excellent!':n>=t/2?'Good job!':'Keep practicing!'}</h2><p class="hint">${S.showBest?'Your best score for this lesson.':'Lesson '+(S.L+1)+' complete.'}</p>
  ${last?'':`<button class="next" id="nextL">Next lesson</button>`}<button class="next" id="again" style="background:var(--blue);color:#fff">Do the exercise again</button></div>`;
 }
 function reading(){
@@ -487,7 +491,12 @@ function render(){
   au.onwaiting=()=>tm.textContent='Loading…';au.onerror=()=>{tm.textContent='Audio coming soon'};
   bar.parentElement.onclick=e=>{if(au.duration){const r=bar.parentElement.getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*au.duration}}}
  v.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>{const L=LESSONS2[S.L],all=(L.chart||[]).concat(...(L.charts||[]).map(c=>c.items)),it=all[+b.dataset.cs],t=it[0].includes('·')?it[0].split('·')[1].trim():it[0];playEn('lesson-'+(S.L+1)+'-c-'+(+b.dataset.cs+1),t)});
- on('toEx',()=>{stop();S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[];render();scrollTo(0,0)});
+ v.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{stop();const k=+b.dataset.step;S.noRes=false;S.showBest=false;
+  if(k===0){S.step=0}
+  else if(k===1){S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[]}
+  else{if(P.best[S.L]!=null){S.step=2;S.showBest=true}else{S.noRes=true}}
+  render();scrollTo(0,0)});
+ on('toEx',()=>{stop();S.noRes=false;S.showBest=false;S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[];render();scrollTo(0,0)});
  const Q=S.L!=null&&S.step===1?LESSONS2[S.L].qs[S.qi]:null,qfile=()=>'lesson-'+(S.L+1)+'-q-'+(S.qi+1);
  const finish=good=>{if(good)S.right++;S.picked=good?true:false;render();playEn(qfile(),answerOf(Q))};
  v.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const i=+b.dataset.o;if(i===0)S.right++;S.picked=i;render();playEn(qfile(),answerOf(Q))});
@@ -496,8 +505,8 @@ function render(){
  v.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{S.built=(S.built||[]).concat(+b.dataset.add);render()});
  v.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.built.splice(+b.dataset.rm,1);render()});
  on('chk',()=>{const w=answerOf(Q).split(' ');finish(S.built.map(i=>w[i]).join(' ')===w.join(' '))});
- on('qn',()=>{stop();S.qi++;S.picked=null;S.built=[];if(S.qi>=LESSONS2[S.L].qs.length){S.step=2;P.best[S.L]=Math.max(P.best[S.L]||0,S.right);save()}render();scrollTo(0,0)});
- on('again',()=>{S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[];render()});
+ on('qn',()=>{stop();S.qi++;S.picked=null;S.built=[];if(S.qi>=LESSONS2[S.L].qs.length){S.step=2;S.showBest=false;P.best[S.L]=Math.max(P.best[S.L]||0,S.right);save()}render();scrollTo(0,0)});
+ on('again',()=>{S.showBest=false;S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[];render()});
  on('nextL',()=>openLesson(S.L+1));
  v.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.lesson=+b.dataset.l;const d=P.read[S.lesson]||[];S.part=d.length<5?d.length:0;render()});
  v.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{stop();S.part=+b.dataset.p;render()});

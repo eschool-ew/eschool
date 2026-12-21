@@ -49,7 +49,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 .top{background:var(--deep);color:#fff;padding:18px 18px 22px;display:flex;align-items:center;gap:12px}
 .top .name{font-weight:900;font-size:19px;line-height:1.1}
 .top .motto{font-size:13px;opacity:.85}
-.top .back{background:rgba(255,255,255,.16);color:#fff;width:44px;height:44px;border-radius:14px;font-size:22px;font-weight:900;flex:none}
+.top .back{background:#ffc828;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:transform .15s}
+.top .back:active{transform:scale(.92)}
+.top>div{min-width:0;flex:1}
+.top .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .logo{width:46px;height:46px;flex:none}
 main{padding:16px}
 .note{font-size:13px;color:var(--soft);margin:6px 2px 14px}
@@ -307,7 +310,7 @@ const ICON={home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',lessons:'<path d="M4
 const TABS=[['home','Home'],['lessons','Lessons'],['reading','Reading'],['formation','Formation']];
 
 function header(title,back){
- $('top').innerHTML=back?`<button class="back" id="back" aria-label="Back">‹</button><div><div class="name">${esc(title)}</div><div class="motto">E-School · English · Wolof</div></div>`
+ $('top').innerHTML=back?`<button class="back" id="back" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#0b2554" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><div class="name">${esc(title)}</div><div class="motto">E-School · English · Wolof</div></div>`
  :`${LOGO}<div><div class="name">E-School</div><div class="motto">English · Wolof · with Prince</div></div>`;
  if(back)$('back').onclick=back;
 }

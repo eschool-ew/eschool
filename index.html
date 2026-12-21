@@ -63,6 +63,13 @@ main{padding:16px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tile .n{color:#7fa8ff}}
 .word{background:var(--card);border-radius:18px;padding:16px;margin-top:14px;border-inline-start:6px solid var(--acc)}
 .word small{color:var(--soft);font-weight:700}
+.wdrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wdplay{width:46px;height:46px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
+.wds{font-size:18px;font-weight:700;margin-top:4px}
+.wds em.k{font-style:normal;color:var(--blue);background:color-mix(in srgb,var(--acc) 45%,transparent);border-radius:5px;padding:0 3px}
+.wdwo{font-weight:800;margin-top:6px}
+.wdfr{color:var(--soft);font-size:15px}
+.wdlink{background:none;color:var(--blue);font-weight:800;padding:10px 0 0;font-size:15px;min-height:44px}
 .word h3{font-size:26px;font-weight:900;margin:4px 0}
 </style>
 
@@ -206,9 +213,16 @@ const doneCount=()=>Object.keys(P.best).length;
 const nextLesson=()=>{const i=LESSONS2.findIndex((_,j)=>P.best[j]==null);return i<0?0:i};
 const openLesson=i=>{S.tab='lessons';S.L=i;S.step=0;S.qi=0;S.picked=null;S.right=0;S.built=[];render();scrollTo(0,0)};
 
+function wordOfDay(){
+ const pool=[];LESSONS2.forEach((l,L)=>{let k=0;l.ex.forEach(x=>{if(typeof x==='string')return;k++;const m=x[0].match(/\*(.+?)\*/);if(m)pool.push({word:m[1].replace(/^./,c=>c.toUpperCase()),en:x[0],fr:x[1],wo:x[2],L,k,title:l.title})})});
+ if(!pool.length)return null;
+ const t=new Date(),day=Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5);
+ const order=mix(pool.map((_,i)=>i),2026);
+ return pool[order[day%pool.length]];
+}
 function home(){
  header();
- const d=DAILY[new Date().getDate()%DAILY.length],n=nextLesson();
+ const n=nextLesson(),wd=wordOfDay();
  const has=LESSONS2.length>0;
  return `<section class="hero"><h1>Learn English in Wolof.</h1><p style="margin-bottom:4px;opacity:.75">${MOTTO}</p>${has?`<p>Next: Lesson ${n+1} · ${esc(LESSONS2[n].title)}</p>
  <button class="big" id="go">Start lesson ${n+1}</button>`:`<p>New lessons are coming very soon.</p>
@@ -218,7 +232,11 @@ function home(){
   <button class="tile" data-t="lessons"><span class="n">${doneCount()}/${LESSONS2.length}</span><div><b>Lessons done</b><br><span>With exercises</span></div></button>
   <button class="tile" data-t="reading"><span class="n">${readCount()}</span><div><b>Parts read</b><br><span>of ${LESSONS.length*5}</span></div></button>
  </div>
- <div class="word"><small>Word of the day</small><h3>${esc(d[0])}</h3><div>${esc(d[1])}</div><div style="color:var(--soft);margin-top:4px">${esc(d[2])}</div></div>
+ ${wd?`<div class="word"><small>Word of the day · Baat bu bés bi</small>
+ <div class="wdrow"><h3>${esc(wd.word)}</h3><button class="wdplay" id="wdp" aria-label="Listen"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></button></div>
+ <div class="wds">${esc(wd.en).replace(/\*(.+?)\*/g,'<em class="k">$1</em>')}</div>
+ ${wd.wo?`<div class="wdwo">${esc(wd.wo)}</div>`:''}<div class="wdfr">${esc(wd.fr)}</div>
+ <button class="wdlink" id="wdl">From Lesson ${wd.L+1} · ${esc(wd.title)} →</button></div>`:''}
  <div class="grid"><button class="tile" data-t="formation" style="grid-column:1/-1;background:var(--acc);color:#111"><b>Formation Anglais Wolof 100%</b><span style="color:#3a2a00">Speak English in 3 months · WhatsApp 78 150 72 71</span></button></div>`;
 }
 function answerOf(q){return q[0]==='fill'?q[3]:q[0]==='choose'?q[2][0]:q[1]}
@@ -313,6 +331,7 @@ function render(){
  v.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render();scrollTo(0,0)});
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
  on('go',()=>openLesson(nextLesson()));
+ if(S.tab==='home'){const wd=wordOfDay();if(wd){on('wdp',()=>playEn('lesson-'+(wd.L+1)+'-ex-'+wd.k,wd.en.replace(/\*/g,'')));on('wdl',()=>openLesson(wd.L))}}
  v.querySelectorAll('[data-les]').forEach(b=>b.onclick=()=>openLesson(+b.dataset.les));
  v.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>playEn('lesson-'+(S.L+1)+'-ex-'+(+b.dataset.say+1),LESSONS2[S.L].ex.filter(x=>typeof x!=='string')[+b.dataset.say][0].replace(/\*/g,'')));
  const au=$('aud');if(au){const ic=$('apIcon'),bar=$('apBar'),tm=$('apTime'),f=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');

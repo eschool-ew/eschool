@@ -186,7 +186,42 @@ window.COURSE = [
    ["fill","There are ___ months in a year. (12)",["twelve","twenty","two"],"There are twelve months in a year."],
    ["choose","Room 101. Choose the correct sentence.",["The room number is one hundred and one.","The room number is one hundred and ten.","The room number is one thousand and one."]],
    ["listen","There are thirty students in my class.",["There are thirty students in my class.","There are thirteen students in my class.","There are three students in my class."]],
-   ["order","How much is it?"]]}
+   ["order","How much is it?"]]},
+ {title:"Days, months and time", sub:"Bés yi, weer yi · Les jours et les mois",
+  rule:"Days and months always start with a capital letter. Use ON with days (on Monday), IN with months (in May), IN the morning / afternoon / evening, and AT night.",
+  charts:[
+   {title:"The months of the year · Weer yi ci at mi",items:[["January","Janvier",""],["February","Février",""],["March","Mars",""],["April","Avril",""],["May","Mai",""],["June","Juin",""],["July","Juillet",""],["August","Août",""],["September","Septembre",""],["October","Octobre",""],["November","Novembre",""],["December","Décembre",""]]},
+   {title:"The days of the week · Bés yi ci ayu-bés bi",items:[["Monday","Altine","Lundi"],["Tuesday","Talaata","Mardi"],["Wednesday","Àllarba","Mercredi"],["Thursday","Alxames","Jeudi"],["Friday","Àjjuma","Vendredi"],["Saturday","Gaawu","Samedi"],["Sunday","Dibéer","Dimanche"]]},
+   {title:"Time words · Baati jamono",items:[["A year","Am at","Une année"],["A month","Weer","Un mois"],["A week","Ayu-bés","Une semaine"],["A day","Bis","Un jour"],["Yesterday","Demb","Hier"],["Today","Tay","Aujourd'hui"],["Tomorrow","Suba / Ëllëg","Demain"],["Morning","Suba gi","Le matin"],["Afternoon","Bëccëg gi","L'après-midi"],["Evening","Ngoon gi","Le soir"],["Night","Guddi gi","La nuit"]]}],
+  ex:[
+   "#Months · Les mois",
+   ["My birthday is in *May*.","Mon anniversaire est en mai.","Sama bésu juddu ci weeru mee la."],
+   ["School starts in *October*.","L'école commence en octobre.","Lekkool bi dafay tàmbali ci weeru oktoobar."],
+   ["It rains a lot in *August*.","Il pleut beaucoup en août.","Dafay taw lu bari ci weeru ut."],
+   ["*December* is the last month of the year.","Décembre est le dernier mois de l'année.","Desàmbar mooy weer wu mujj ci at mi."],
+   "#Days · Les jours",
+   ["Today is *Monday*.","Aujourd'hui, c'est lundi.","Tay altine la."],
+   ["I go to the market on *Saturday*.","Je vais au marché le samedi.","Damay dem ja ba gaawu."],
+   ["*Friday* is a special day.","Le vendredi est un jour spécial.","Àjjuma bés bu màgg la."],
+   ["We rest on *Sunday*.","Nous nous reposons le dimanche.","Dibéer lanuy noppalu."],
+   "#Time words · Les mots du temps",
+   ["I was at home *yesterday*.","J'étais à la maison hier.","Demb damaa nekkoon ca kër ga."],
+   ["*Today* is a good day.","Aujourd'hui est une bonne journée.","Tay bés bu baax la."],
+   ["See you *tomorrow*!","À demain !","Ba suba!"],
+   ["I study English in the *morning*.","J'étudie l'anglais le matin.","Damay jàng àngale suba si."],
+   ["I rest in the *afternoon*.","Je me repose l'après-midi.","Damay nopalu ci bëccëg gi."],
+   ["We eat together in the *evening*.","Nous mangeons ensemble le soir.","Dañuy lekkandoo ci ngoon gi."],
+   ["I sleep at *night*.","Je dors la nuit.","Damay nelaw guddi."],
+   ["A *week* has seven days.","Une semaine a sept jours.","Ayu-bés am na juróom ñaari bés."],
+   ["A *year* has twelve months.","Une année a douze mois.","At am na fukk ak ñaari weer."]],
+  qs:[["fill","My birthday is ___ May.",["in","on","at"],"My birthday is in May."],
+   ["fill","I go to the market ___ Saturday.",["on","in","at"],"I go to the market on Saturday."],
+   ["choose","Which day comes after Monday?",["Tuesday comes after Monday.","Thursday comes after Monday.","Sunday comes after Monday."]],
+   ["choose","Which month comes after June?",["July comes after June.","January comes after June.","May comes after June."]],
+   ["fill","I sleep ___ night.",["at","in","on"],"I sleep at night."],
+   ["fill","See you ___! (demain)",["tomorrow","yesterday","today"],"See you tomorrow!"],
+   ["listen","Today is Wednesday.",["Today is Wednesday.","Today is Tuesday.","Today is Thursday."]],
+   ["order","We rest on Sunday."]]}
 ]}
 ];
 window.LESSONS2 = window.COURSE.flatMap(u => u.lessons.map(l => Object.assign({unit:u.unit}, l)));

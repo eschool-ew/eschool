@@ -172,7 +172,7 @@ nav button.on{color:var(--blue)}
 </style>
 <nav><div id="nav"></div></nav>
 
-<script src="lessons.js?v=202612211932"></script>
+<script src="lessons.js?v=202612212017"></script>
 <script>
 {
 const LESSONS2=window.LESSONS2;
@@ -194,10 +194,52 @@ const LESSONS=[
   "He looks under his desk and in the classroom, but he cannot find it.",
   "Then his friend Ibou comes and says: I found a phone near the door. Is it yours?",
   "Moussa smiles and says: Yes, it is mine! Thank you, my friend. You are very kind."],
-  words:[["student","élève, étudiant"],["worried","inquiet"],["look for / look under","chercher / regarder sous"],["find","trouver"],["mine","à moi"],["kind","gentil"]]}
+  words:[["student","élève, étudiant"],["worried","inquiet"],["look for / look under","chercher / regarder sous"],["find","trouver"],["mine","à moi"],["kind","gentil"]]},
+ {title:"A Visit to the Doctor",level:"Beginner",parts:[
+  "Fatou wakes up on Monday morning. She has a headache, and she feels very tired.",
+  "Her mother touches her head and says: You are sick. We go to the hospital now.",
+  "At the hospital, they wait for thirty minutes. Then the doctor calls Fatou.",
+  "The doctor asks: Where does it hurt? Fatou answers: My head hurts, and I have a fever.",
+  "The doctor gives her some medicine. He says: Drink a lot of water and rest. Get well soon!"],
+  words:[["headache","mal de tête"],["tired","fatigué(e)"],["sick","malade"],["wait","attendre"],["hurt","faire mal"],["fever","fièvre"],["medicine","médicament"],["rest","se reposer"]]},
+ {title:"Taking a Taxi in Dakar",level:"Beginner",parts:[
+  "Ibrahima has a meeting in Plateau at ten o'clock. He stops a yellow and black taxi.",
+  "He asks the driver: How much is it to Plateau? The driver says: Three thousand francs.",
+  "Ibrahima says: That is too expensive. Two thousand francs, please. The driver smiles.",
+  "They agree on two thousand five hundred francs. The traffic is very heavy today.",
+  "Ibrahima arrives at nine fifty. He pays the driver and says: Thank you, have a nice day!"],
+  words:[["meeting","réunion"],["driver","chauffeur"],["How much is it?","C'est combien ?"],["too expensive","trop cher"],["agree","se mettre d'accord"],["traffic","circulation"],["arrive","arriver"],["pay","payer"]]},
+ {title:"At the Restaurant",level:"Beginner",parts:[
+  "It is Friday evening. Khady and her friend Aida go to a small restaurant near the beach.",
+  "The waiter brings the menu. He asks: What would you like to eat?",
+  "Khady orders grilled fish with rice. Aida wants chicken yassa and a cold juice.",
+  "The food is delicious. The two friends talk and laugh for a long time.",
+  "At the end, Aida asks: Can we have the bill, please? They pay and go home happy."],
+  words:[["waiter","serveur"],["menu","menu, carte"],["What would you like?","Que voulez-vous ?"],["order","commander"],["delicious","délicieux"],["laugh","rire"],["the bill","l'addition"]]},
+ {title:"Asking for Directions",level:"Beginner",parts:[
+  "Mamadou is new in Saint-Louis. He wants to go to the post office, but he is lost.",
+  "He sees a woman and says: Excuse me, where is the post office, please?",
+  "The woman smiles and answers: Go straight, then turn left at the big mosque.",
+  "The post office is next to the bank, on your right. It is not far.",
+  "Mamadou says: Thank you very much! He follows the directions and finds the post office."],
+  words:[["lost","perdu"],["Excuse me","Excusez-moi"],["go straight","allez tout droit"],["turn left","tournez à gauche"],["next to","à côté de"],["on your right","à votre droite"],["far","loin"]]},
+ {title:"A Job Interview",level:"Beginner",parts:[
+  "Ousmane has a job interview today. He wears a clean white shirt and arrives early.",
+  "The manager says: Good morning. Please sit down. Tell me about yourself.",
+  "Ousmane answers: My name is Ousmane. I am twenty-five years old. I speak Wolof, French and English.",
+  "The manager asks: Why do you want this job? Ousmane says: I like to work with people, and I learn fast.",
+  "After the interview, the manager smiles and says: Welcome to our team. You start on Monday!"],
+  words:[["job interview","entretien d'embauche"],["wear","porter (un vêtement)"],["early","tôt, en avance"],["manager","responsable"],["Tell me about yourself","Parlez-moi de vous"],["learn fast","apprendre vite"],["team","équipe"]]},
+ {title:"A Call from Paris",level:"Beginner",parts:[
+  "Every Sunday, Aminata calls her brother Lamine. He lives and works in Paris.",
+  "Lamine says: Hello, little sister! How is everybody at home?",
+  "Aminata answers: Everybody is fine. Mom and Dad say hello. We miss you a lot.",
+  "Lamine says: I miss you too. It is very cold here in winter. I want to visit you in August.",
+  "Aminata is very happy. She says: We are waiting for you. Take care of yourself!"],
+  words:[["every Sunday","chaque dimanche"],["call","appeler"],["everybody","tout le monde"],["miss","manquer"],["cold","froid"],["visit","rendre visite"],["Take care of yourself","Prends soin de toi"]]}
 ];
 
-const TIMING={"1-1": [0.05, 0.26, 0.59, 0.75, 1.07, 1.23, 1.71, 2.64, 2.79, 3.02, 3.13, 3.24, 3.36, 3.51, 3.77, 3.96, 4.11], "1-2": [0.05, 0.25, 0.45, 0.53, 0.69, 0.81, 0.98, 1.75, 1.95, 2.15, 2.3, 2.55, 2.71, 3.11, 3.31, 3.46, 3.61, 3.87], "1-3": [0.05, 0.24, 0.49, 1.0, 1.25, 1.57, 1.95, 2.33, 2.77, 3.03, 3.41, 4.43, 4.85, 5.08], "1-4": [0.05, 0.26, 0.62, 0.89, 1.15, 1.41, 1.62, 1.72, 1.93, 2.14, 2.3, 3.06, 3.31, 3.81, 4.06], "1-5": [0.05, 0.3, 0.45, 0.69, 0.94, 1.74, 1.88, 2.08, 2.53, 2.72, 3.02, 3.36, 3.61, 3.71, 4.2, 4.45], "2-1": [0.05, 0.43, 0.6, 0.71, 1.65, 1.95, 2.14, 2.29, 2.54, 2.68, 3.03, 3.27, 3.47, 3.76, 3.91, 4.11], "2-2": [0.05, 0.24, 0.76, 0.9, 1.19, 1.38, 1.62, 1.81, 2.0, 2.28, 2.42, 2.61, 3.4, 3.56, 3.73, 4.01], "2-3": [0.05, 0.18, 0.45, 0.72, 0.9, 1.12, 1.3, 1.43, 1.61, 2.1, 2.28, 2.42, 2.73, 2.95], "2-4": [0.05, 0.29, 0.48, 0.82, 1.06, 1.35, 1.54, 2.28, 2.36, 2.6, 2.68, 2.92, 3.13, 3.29, 3.98, 4.09, 4.2], "2-5": [0.05, 0.51, 0.96, 1.22, 2.06, 2.34, 2.51, 2.68, 3.47, 3.75, 3.99, 4.13, 4.95, 5.15, 5.34, 5.59]};
+const TIMING={"1-1": [0.05, 0.26, 0.58, 0.74, 1.06, 1.22, 1.7, 2.63, 2.78, 3.01, 3.13, 3.24, 3.36, 3.51, 3.78, 3.98, 4.13], "1-2": [0.05, 0.26, 0.46, 0.54, 0.71, 0.83, 0.99, 1.77, 1.99, 2.22, 2.38, 2.66, 2.82, 3.27, 3.49, 3.65, 3.82, 4.1], "1-3": [0.05, 0.24, 0.49, 1.0, 1.25, 1.57, 1.95, 2.33, 2.78, 3.03, 3.41, 4.43, 4.97, 5.26], "1-4": [0.05, 0.27, 0.66, 0.93, 1.21, 1.48, 1.7, 1.82, 2.04, 2.26, 2.42, 3.2, 3.43, 3.88, 4.1], "1-5": [0.05, 0.31, 0.46, 0.72, 0.98, 1.79, 1.94, 2.14, 2.58, 2.78, 3.08, 3.43, 3.68, 3.77, 4.27, 4.52], "2-1": [0.05, 0.44, 0.6, 0.71, 1.66, 1.95, 2.14, 2.29, 2.53, 2.68, 3.02, 3.26, 3.45, 3.74, 3.89, 4.08], "2-2": [0.05, 0.27, 0.88, 1.05, 1.38, 1.6, 1.87, 2.1, 2.32, 2.65, 2.81, 3.04, 3.87, 4.02, 4.18, 4.43], "2-3": [0.05, 0.19, 0.48, 0.77, 0.96, 1.2, 1.4, 1.54, 1.73, 2.26, 2.46, 2.6, 2.94, 3.18], "2-4": [0.05, 0.33, 0.56, 0.96, 1.25, 1.59, 1.82, 2.61, 2.7, 2.98, 3.07, 3.34, 3.57, 3.76, 4.48, 4.63, 4.79], "2-5": [0.05, 0.46, 0.87, 1.11, 1.91, 2.25, 2.46, 2.66, 3.52, 3.78, 3.99, 4.11, 4.9, 5.09, 5.29, 5.54], "3-1": [0.05, 0.35, 0.64, 0.79, 0.94, 1.29, 2.19, 2.38, 2.57, 2.67, 3.15, 3.34, 3.54, 3.83, 4.07], "3-2": [0.05, 0.26, 0.62, 1.04, 1.25, 1.51, 1.72, 2.49, 2.65, 2.82, 3.52, 3.66, 3.8, 3.94, 4.12, 4.54], "3-3": [0.05, 0.19, 0.37, 0.83, 1.06, 1.29, 1.47, 1.79, 2.66, 2.9, 3.09, 3.43, 3.72], "3-4": [0.05, 0.27, 0.65, 1.42, 1.68, 1.89, 2.02, 2.73, 3.03, 3.93, 4.08, 4.34, 4.71, 4.92, 5.02, 5.28, 5.39], "3-5": [0.05, 0.22, 0.52, 0.77, 0.94, 1.15, 2.02, 2.22, 3.08, 3.4, 3.51, 3.72, 3.88, 4.2, 4.42, 5.19, 5.42, 5.71], "4-1": [0.05, 0.49, 0.69, 0.79, 1.18, 1.33, 1.73, 1.87, 2.07, 2.96, 3.12, 3.45, 3.55, 3.93, 4.14, 4.46], "4-2": [0.05, 0.2, 0.46, 0.67, 1.53, 1.7, 1.92, 2.05, 2.18, 2.31, 3.15, 3.35, 3.7, 4.46, 4.77, 5.23], "4-3": [0.05, 0.63, 1.47, 1.71, 1.85, 2.05, 3.02, 3.23, 3.7, 4.13, 5.0, 5.21, 5.58], "4-4": [0.05, 0.28, 0.55, 0.68, 0.86, 1.27, 1.5, 1.86, 2.67, 2.85, 3.21, 3.35, 3.58, 3.85], "4-5": [0.05, 0.61, 1.1, 1.29, 1.6, 2.48, 2.64, 2.91, 3.12, 3.5, 3.71, 4.48, 4.8, 5.07, 5.34, 5.45, 5.72], "5-1": [0.05, 0.19, 0.34, 0.68, 1.56, 1.84, 2.03, 2.22, 2.55, 2.78, 2.92, 3.07, 3.16, 3.44, 3.96, 4.19, 4.38], "5-2": [0.05, 0.21, 0.48, 0.75, 0.91, 1.59, 1.79, 2.63, 2.83, 3.06, 3.22, 3.42, 3.53], "5-3": [0.05, 0.35, 0.7, 1.1, 1.34, 1.59, 2.34, 2.61, 2.93, 3.36, 3.68, 3.89, 4.0, 4.27], "5-4": [0.05, 0.24, 0.49, 0.63, 1.62, 1.8, 1.99, 2.36, 2.59, 2.77, 3.05, 3.24, 3.33, 3.56], "5-5": [0.05, 0.25, 0.52, 0.86, 1.2, 2.06, 2.24, 2.37, 2.6, 2.78, 3.06, 3.87, 4.14, 4.36, 4.57, 4.74, 5.01], "6-1": [0.05, 0.54, 0.72, 0.97, 1.15, 2.39, 2.56, 2.88, 3.05, 3.21, 3.37, 3.59, 3.86, 4.29, 4.51, 4.67, 4.84], "6-2": [0.05, 0.21, 0.47, 0.58, 0.9, 1.11, 1.88, 2.35, 2.61, 3.02, 3.22, 3.48, 3.82, 4.35], "6-3": [0.05, 0.27, 0.59, 0.97, 1.18, 2.12, 2.28, 2.82, 3.08, 3.35, 3.62, 3.78, 4.0, 4.21], "6-4": [0.05, 0.24, 0.49, 0.83, 0.97, 1.22, 1.36, 1.56, 1.85, 2.0, 2.24, 3.03, 3.19, 3.35, 3.56], "6-5": [0.05, 0.54, 1.36, 1.64, 1.82, 2.05, 2.77, 2.91, 3.28, 3.47, 3.98, 4.16, 4.44, 4.62, 4.85], "7-1": [0.05, 0.47, 0.68, 0.79, 1.0, 1.52, 2.34, 2.48, 2.76, 2.86, 3.14, 3.42, 3.71, 3.89, 4.27], "7-2": [0.05, 0.25, 0.64, 1.39, 1.59, 2.42, 2.7, 2.86, 3.56, 3.81, 3.96, 4.25], "7-3": [0.05, 0.46, 1.37, 1.53, 1.8, 1.96, 2.89, 2.99, 3.14, 3.74, 4.04, 4.74, 4.87, 5.26, 5.72, 6.18, 6.44], "7-4": [0.05, 0.27, 0.71, 1.48, 1.67, 1.82, 2.01, 2.24, 2.48, 3.17, 3.7, 4.54, 4.66, 4.94, 5.11, 5.4, 5.68, 6.14, 6.37, 6.48, 6.82], "7-5": [0.05, 0.39, 0.62, 1.24, 1.47, 1.92, 2.32, 2.55, 3.34, 3.79, 3.96, 4.18, 4.97, 5.17, 5.47, 5.62], "8-1": [0.05, 0.42, 0.91, 1.4, 1.77, 2.01, 2.51, 3.45, 3.61, 3.93, 4.15, 4.47, 4.63], "8-2": [0.05, 0.53, 1.38, 1.78, 2.18, 3.09, 3.31, 3.47, 4.03, 4.19], "8-3": [0.05, 0.52, 1.5, 2.13, 2.31, 3.14, 3.39, 3.64, 3.89, 4.14, 5.03, 5.16, 5.39, 5.57, 5.66], "8-4": [0.05, 0.46, 1.26, 1.36, 1.62, 1.82, 2.53, 2.69, 2.85, 3.11, 3.37, 3.63, 3.79, 4.66, 4.75, 4.98, 5.12, 5.39, 5.57, 5.71], "8-5": [0.05, 0.55, 0.74, 1.05, 1.94, 2.16, 2.93, 3.06, 3.23, 3.57, 3.74, 4.4, 4.62, 4.84, 4.98]};
 const DAILY=[["Improve","améliorer","I want to improve my English."],["Practice","pratiquer","Practice every day."],["Understand","comprendre","I understand the lesson."],["Learn","apprendre","We learn English together."],["Speak","parler","I can speak English."]];
 
 let S={tab:'home',lesson:null,part:0,L:null,step:0,qi:0,picked:null,right:0};

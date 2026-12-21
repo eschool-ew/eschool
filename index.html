@@ -214,7 +214,7 @@ const nextLesson=()=>{const i=LESSONS2.findIndex((_,j)=>P.best[j]==null);return 
 const openLesson=i=>{S.tab='lessons';S.L=i;S.step=0;S.qi=0;S.picked=null;S.right=0;S.built=[];render();scrollTo(0,0)};
 
 function wordOfDay(){
- const pool=[];LESSONS2.forEach((l,L)=>{let k=0;l.ex.forEach(x=>{if(typeof x==='string')return;k++;const m=x[0].match(/\*(.+?)\*/);if(m)pool.push({word:m[1].replace(/^./,c=>c.toUpperCase()),en:x[0],fr:x[1],wo:x[2],L,k,title:l.title})})});
+ const pool=[];LESSONS2.forEach((l,L)=>{let k=0;l.ex.forEach(x=>{if(typeof x==='string')return;k++;const m=x[0].match(/\*(.+?)\*/);if(m&&!/^(i|you|he|she|it|we|they|too)$/i.test(m[1]))pool.push({word:m[1].replace(/^./,c=>c.toUpperCase()),en:x[0],fr:x[1],wo:x[2],L,k,title:l.title})})});
  if(!pool.length)return null;
  const t=new Date(),day=Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5);
  const order=mix(pool.map((_,i)=>i),2026);

@@ -112,6 +112,12 @@ main{padding:16px}
 .answer small{display:block;font-size:13px;font-weight:700;opacity:.8}
 .score{text-align:center;padding:30px 20px}
 .item em.k{font-style:normal;color:var(--blue);background:color-mix(in srgb,var(--acc) 45%,transparent);border-radius:5px;padding:0 3px}
+.sec{font-size:16px;font-weight:900;color:var(--soft);margin:10px 2px -2px;text-transform:none}
+.chart{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.chart div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px;border-top:4px solid var(--acc)}
+.chart b{display:block;color:var(--acc);font-size:17px}
+.chart span{display:block;font-size:14px}
+.chart small{opacity:.75;font-size:13px}
 .item .wo{display:block;color:var(--ink);font-weight:700;font-size:15px}
 .unit{font-size:18px;font-weight:900;margin:22px 2px 10px;color:var(--soft)}
 .blank{display:inline-block;min-width:70px;border-bottom:3px solid var(--acc);color:var(--blue);text-align:center}
@@ -234,9 +240,9 @@ function lessonView(){
  <div class="wolof"><h3>Leçon bi ci Wolof</h3>
   <div class="player"><button id="ap" class="pbtn" aria-label="Play Prince's explanation"><svg viewBox="0 0 24 24" width="24" height="24"><path id="apIcon" d="M7 4l13 8-13 8z" fill="#111"/></svg></button><div style="flex:1"><div style="font-weight:800">Prince explains in Wolof</div><div class="track"><i id="apBar"></i></div><div class="time" id="apTime">Tap play to listen</div></div></div>
   <audio id="aud" preload="none" src="audio/lesson-${S.L+1}.mp3"></audio>
-  <p style="margin:14px 0 0;font-size:18px;font-weight:800">${esc(L.rule)}</p></div>
+  <p style="margin:14px 0 0;font-size:18px;font-weight:800">${esc(L.rule)}</p>${L.chart?`<div class="chart">${L.chart.map(([a,b,c])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span><small>${esc(c)}</small></div>`).join('')}</div>`:''}</div>
  <h3 style="font-size:20px;font-weight:900;margin:18px 0 10px">Examples</h3>
- <div class="list">${L.ex.map(([e,f,w],i)=>`<button class="item" data-say="${i}" style="padding:14px"><div class="num" style="width:44px;height:44px;border-radius:50%"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div><div><b style="font-size:19px">${esc(e).replace(/\*(.+?)\*/g,'<em class="k">$1</em>')}</b>${w?`<span class="wo">${esc(w)}</span>`:''}<span>${esc(f)}</span></div></button>`).join('')}</div>
+ <div class="list">${(()=>{let k=0;return L.ex.map(x=>{if(typeof x==='string')return `<h4 class="sec">${esc(x.slice(1))}</h4>`;const [e,f,w]=x,i=k++;return `<button class="item" data-say="${i}" style="padding:14px"><div class="num" style="width:44px;height:44px;border-radius:50%"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div><div><b style="font-size:19px">${esc(e).replace(/\*(.+?)\*/g,'<em class="k">$1</em>')}</b>${w?`<span class="wo">${esc(w)}</span>`:''}<span>${esc(f)}</span></div></button>`}).join('')})()}</div>
  <p class="note">Tap a sentence to hear it in English.</p>
  <button class="next" id="toEx">Start the exercise</button>`;
  if(S.step===1){
@@ -308,7 +314,7 @@ function render(){
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
  on('go',()=>openLesson(nextLesson()));
  v.querySelectorAll('[data-les]').forEach(b=>b.onclick=()=>openLesson(+b.dataset.les));
- v.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>playEn('lesson-'+(S.L+1)+'-ex-'+(+b.dataset.say+1),LESSONS2[S.L].ex[+b.dataset.say][0].replace(/\*/g,'')));
+ v.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>playEn('lesson-'+(S.L+1)+'-ex-'+(+b.dataset.say+1),LESSONS2[S.L].ex.filter(x=>typeof x!=='string')[+b.dataset.say][0].replace(/\*/g,'')));
  const au=$('aud');if(au){const ic=$('apIcon'),bar=$('apBar'),tm=$('apTime'),f=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
   $('ap').onclick=()=>{stop();if(au.paused){au.play().catch(()=>{tm.textContent='Audio coming soon'})}else au.pause()};
   au.onplay=()=>ic.setAttribute('d','M6 4h4v16H6zM14 4h4v16h-4z');au.onpause=au.onended=()=>ic.setAttribute('d','M7 4l13 8-13 8z');

@@ -153,7 +153,40 @@ window.COURSE = [
    ["choose","Choose the correct sentence.",["He has two brothers.","He have two brothers.","He is two brothers."]],
    ["choose","Choose the correct sentence.",["It is hot today.","It are hot today.","It am hot today."]],
    ["listen","You have a nice house.",["You have a nice house.","You are a nice house.","You had a nice house."]],
-   ["order","We are ready."]]}
+   ["order","We are ready."]]},
+ {title:"Numbers 1 to 1000", sub:"Lim yi · Les nombres",
+  rule:"1 to 12 have their own names. 13 to 19 end in -teen. The tens end in -ty. Join tens and units with a hyphen: twenty-one. After hundred, say \"and\": one hundred and five.",
+  charts:[
+   {title:"1 to 10",items:[["1 · one","benn","un"],["2 · two","ñaar","deux"],["3 · three","ñett","trois"],["4 · four","ñeent","quatre"],["5 · five","juróom","cinq"],["6 · six","juróom benn","six"],["7 · seven","juróom ñaar","sept"],["8 · eight","juróom ñett","huit"],["9 · nine","juróom ñeent","neuf"],["10 · ten","fukk","dix"]]},
+   {title:"11 to 20",items:[["11 · eleven","fukk ak benn","onze"],["12 · twelve","fukk ak ñaar","douze"],["13 · thirteen","fukk ak ñett","treize"],["14 · fourteen","fukk ak ñeent","quatorze"],["15 · fifteen","fukk ak juróom","quinze"],["16 · sixteen","fukk ak juróom benn","seize"],["17 · seventeen","fukk ak juróom ñaar","dix-sept"],["18 · eighteen","fukk ak juróom ñett","dix-huit"],["19 · nineteen","fukk ak juróom ñeent","dix-neuf"],["20 · twenty","ñaar-fukk","vingt"]]},
+   {title:"The tens",items:[["30 · thirty","ñett-fukk","trente"],["40 · forty","ñeent-fukk","quarante"],["50 · fifty","juróom-fukk","cinquante"],["60 · sixty","juróom benn fukk","soixante"],["70 · seventy","juróom ñaar fukk","soixante-dix"],["80 · eighty","juróom ñett fukk","quatre-vingts"],["90 · ninety","juróom ñeent fukk","quatre-vingt-dix"],["100 · one hundred","téeméer","cent"]]},
+   {title:"Big numbers",items:[["101 · one hundred and one","téeméer ak benn","cent un"],["150 · one hundred and fifty","téeméer ak juróom-fukk","cent cinquante"],["200 · two hundred","ñaari téeméer","deux cents"],["500 · five hundred","juróomi téeméer","cinq cents"],["999 · nine hundred and ninety-nine","juróom ñeenti téeméer ak juróom ñeent fukk ak juróom ñeent","neuf cent quatre-vingt-dix-neuf"],["1000 · one thousand","junni","mille"]]}],
+  ex:[
+   "#Age · L'âge",
+   ["I am *twenty* years old.","J'ai vingt ans.","Man ñaar-fukki at laa am."],
+   ["My grandmother is *seventy-five* years old.","Ma grand-mère a soixante-quinze ans.","Sama maam juróom ñaar fukk ak juróomi at la am."],
+   "#Phone numbers · Les numéros",
+   ["My phone number is *seven eight, one five zero, seven two, seven one*.","Mon numéro est le 78 150 72 71.","Sama nimero mooy 78 150 72 71."],
+   "#Prices · Les prix",
+   ["How *much* is it?","C'est combien ?","Ñaata la?"],
+   ["It is *five hundred* francs.","C'est cinq cents francs.","Juróomi téeméer la."],
+   ["The bread costs *one hundred and fifty* francs.","Le pain coûte cent cinquante francs.","Mburu mi téeméer ak juróom-fukk la."],
+   ["This shirt costs *one thousand* francs.","Cette chemise coûte mille francs.","Simis bii junni la."],
+   "#Counting things · Compter",
+   ["There are *thirty* students in my class.","Il y a trente élèves dans ma classe.","Ñett-fukki ndongo ñoo nekk ci sama kalaas."],
+   ["I have *two* brothers and *three* sisters.","J'ai deux frères et trois sœurs.","Am naa ñaari mbokk yu góor ak ñett yu jigéen."],
+   ["There are *seven* days in a week.","Il y a sept jours dans une semaine.","Ayu-bés am na juróom ñaari fan."],
+   ["There are *twelve* months in a year.","Il y a douze mois dans une année.","At am na fukk ak ñaari weer."],
+   ["A year has *three hundred and sixty-five* days.","Une année a trois cent soixante-cinq jours.","At am na ñetti téeméer ak juróom benn fukk ak juróomi fan."],
+   ["I live at number *fifteen*.","J'habite au numéro quinze.","Maa ngi dëkk ci nimero fukk ak juróom."]],
+  qs:[["fill","I am ___ years old. (15)",["fifteen","fifty","five"],"I am fifteen years old."],
+   ["fill","There are ___ days in a week. (7)",["seven","seventeen","seventy"],"There are seven days in a week."],
+   ["listen","It is five hundred francs.",["It is five hundred francs.","It is five thousand francs.","It is fifty francs."]],
+   ["choose","She is 13. Choose the correct sentence.",["She is thirteen years old.","She is thirty years old.","She is three years old."]],
+   ["fill","There are ___ months in a year. (12)",["twelve","twenty","two"],"There are twelve months in a year."],
+   ["choose","Room 101. Choose the correct sentence.",["The room number is one hundred and one.","The room number is one hundred and ten.","The room number is one thousand and one."]],
+   ["listen","There are thirty students in my class.",["There are thirty students in my class.","There are thirteen students in my class.","There are three students in my class."]],
+   ["order","How much is it?"]]}
 ]}
 ];
 window.LESSONS2 = window.COURSE.flatMap(u => u.lessons.map(l => Object.assign({unit:u.unit}, l)));

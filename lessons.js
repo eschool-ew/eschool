@@ -94,7 +94,7 @@ window.COURSE = [
    ["*Sit down* here.","Assieds-toi ici.","Toogal fii."],
    "#My day · Ma journée",
    ["I *wake up* at 6 a.m.","Je me réveille à 6 heures.","Damay yewwu si juroom benni waxtu ci suba."],
-   ["I *get up* early.","Je me lève tôt.","Damay teel a toog."],
+   ["I *get up* early.","Je me lève tôt.","Damay teel a jug."],
    ["We *eat* rice at lunch.","Nous mangeons du riz à midi.","Ñun ceep laniy añee."],
    ["*Drink* some water.","Bois de l'eau.","Naanal ndox."],
    ["My father *works* in Dakar.","Mon père travaille à Dakar.","Sama baay Dakar lay liggéeye."],

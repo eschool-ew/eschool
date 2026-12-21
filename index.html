@@ -111,6 +111,17 @@ main{padding:16px}
 .answer{margin-top:6px;padding:14px;border-radius:14px;background:var(--deep);color:#fff;font-size:20px;font-weight:900}
 .answer small{display:block;font-size:13px;font-weight:700;opacity:.8}
 .score{text-align:center;padding:30px 20px}
+.item .wo{display:block;color:var(--ink);font-weight:700;font-size:15px}
+.unit{font-size:18px;font-weight:900;margin:22px 2px 10px;color:var(--soft)}
+.blank{display:inline-block;min-width:70px;border-bottom:3px solid var(--acc);color:var(--blue);text-align:center}
+.listen{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border-radius:16px;background:var(--acc);color:#111;font-weight:900;font-size:18px;margin-bottom:14px}
+.built{min-height:64px;border-bottom:2px dashed var(--grey);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;margin-bottom:14px;align-items:center}
+.built .ph{color:var(--soft)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:800;font-size:18px;min-height:46px;border:2px solid var(--grey)}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.chip.ghost{opacity:.25}
+button.answer{display:block;width:100%;text-align:start;border:0}
 .score .n{font-size:64px;font-weight:900;color:var(--blue);line-height:1}
 </style>
 
@@ -136,8 +147,10 @@ nav button.on{color:var(--blue)}
 </style>
 <nav><div id="nav"></div></nav>
 
+<script src="lessons.js"></script>
 <script>
 {
+const LESSONS2=window.LESSONS2;
 const LOGO='<img class="logo" src="icon-192.png" alt="" style="border-radius:12px">';
 const MOTTO='Jàng Anglais Ci Yoon Wu Gaaw';
 const WA='https://wa.me/221781507271?text='+encodeURIComponent('Salam Prince, bëgg naa Formation Anglais bi.');
@@ -158,45 +171,14 @@ const LESSONS=[
   "Moussa smiles and says: Yes, it is mine! Thank you, my friend. You are very kind."],
   words:[["student","élève, étudiant"],["worried","inquiet"],["look for / look under","chercher / regarder sous"],["find","trouver"],["mine","à moi"],["kind","gentil"]]}
 ];
-const LESSONS2=[
- {title:"Greetings",sub:"Saluer quelqu'un",rule:"Use these phrases to say hello, ask how someone is, and say goodbye.",
-  ex:[["Hello! / Hi!","Bonjour ! / Salut !"],["Good morning.","Bonjour (le matin)."],["How are you?","Comment vas-tu ?"],["I am fine, thank you.","Je vais bien, merci."],["What is your name?","Comment tu t'appelles ?"],["My name is Awa.","Je m'appelle Awa."],["See you later.","À plus tard."]],
-  qs:[["Morning, you meet your teacher. What do you say?",["Good night, teacher.","Good morning, teacher.","Goodbye, teacher."],1],
-   ["Someone asks: How are you?",["I am fine, thank you.","I am twenty years.","I am from fine."],0],
-   ["You want to know a name.",["How is your name?","What is your name?","Who your name?"],1],
-   ["You leave your friend.",["See you later.","Nice to meet you later.","Good morning later."],0]]},
- {title:"I am, you are, he is",sub:"The verb to be",rule:"I → am. He, she, it → is. You, we, they → are.",
-  ex:[["I am a student.","Je suis élève."],["You are my friend.","Tu es mon ami."],["He is a teacher.","Il est professeur."],["She is happy.","Elle est contente."],["We are in Dakar.","Nous sommes à Dakar."],["They are at school.","Ils sont à l'école."]],
-  qs:[["Choose the correct sentence.",["I is a student.","I am a student.","I are a student."],1],
-   ["Choose the correct sentence.",["She is happy.","She are happy.","She am happy."],0],
-   ["Choose the correct sentence.",["They is at school.","They am at school.","They are at school."],2],
-   ["Choose the correct sentence.",["We are in Dakar.","We is in Dakar.","We am in Dakar."],0]]},
- {title:"What is she doing?",sub:"Present continuous",rule:"am / is / are + verb + ing. We use it for actions happening now.",
-  ex:[["I am eating.","Je mange (maintenant)."],["She is cooking.","Elle cuisine."],["He is playing football.","Il joue au foot."],["They are sleeping.","Ils dorment."],["We are learning English.","Nous apprenons l'anglais."]],
-  qs:[["Mother · cook. What is she doing?",["She is cooking.","She cooks yesterday.","She cooking."],0],
-   ["Boy · play football. What is he doing?",["He play football.","He is playing football.","He are playing football."],1],
-   ["Children · sleep. What are they doing?",["They is sleeping.","They are sleeping.","They sleeping."],1],
-   ["Man · drive a car. What is he doing?",["He is drive a car.","He driving a car.","He is driving a car."],2]]},
- {title:"Numbers 1 to 10",sub:"Counting",rule:"one, two, three, four, five, six, seven, eight, nine, ten.",
-  ex:[["one, two, three","un, deux, trois"],["four, five, six","quatre, cinq, six"],["seven, eight","sept, huit"],["nine, ten","neuf, dix"],["I have two brothers.","J'ai deux frères."],["She is ten years old.","Elle a dix ans."]],
-  qs:[["How do you say 3?",["I have three books.","I have tree books.","I have tri books."],0],
-   ["How do you say 8?",["She has eigt sisters.","She has eight sisters.","She has height sisters."],1],
-   ["Choose the correct sentence.",["He is ten years.","He has ten years old.","He is ten years old."],2],
-   ["How do you say 5?",["We are five in the family.","We are fife in the family.","We are faive in the family."],0]]},
- {title:"Days of the week",sub:"Les jours",rule:"Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday. Always with a capital letter.",
-  ex:[["Today is Monday.","Aujourd'hui c'est lundi."],["I go to school on Tuesday.","Je vais à l'école mardi."],["Friday is a big day.","Vendredi est un grand jour."],["On Sunday, I rest.","Le dimanche, je me repose."]],
-  qs:[["Lundi in English?",["Today is Sunday.","Today is Monday.","Today is Tuesday."],1],
-   ["Vendredi in English?",["See you on Friday.","See you on Thursday.","See you on Saturday."],0],
-   ["Choose the correct sentence.",["I rest on sunday.","I rest in Sunday.","I rest on Sunday."],2],
-   ["Mercredi in English?",["The class is on Wednesday.","The class is on Wenesday.","The class is on Tuesday."],0]]}
-];
+
 const TIMING={"1-1": [0.05, 0.26, 0.59, 0.75, 1.07, 1.23, 1.71, 2.64, 2.79, 3.02, 3.13, 3.24, 3.36, 3.51, 3.77, 3.96, 4.11], "1-2": [0.05, 0.25, 0.45, 0.53, 0.69, 0.81, 0.98, 1.75, 1.95, 2.15, 2.3, 2.55, 2.71, 3.11, 3.31, 3.46, 3.61, 3.87], "1-3": [0.05, 0.24, 0.49, 1.0, 1.25, 1.57, 1.95, 2.33, 2.77, 3.03, 3.41, 4.43, 4.85, 5.08], "1-4": [0.05, 0.26, 0.62, 0.89, 1.15, 1.41, 1.62, 1.72, 1.93, 2.14, 2.3, 3.06, 3.31, 3.81, 4.06], "1-5": [0.05, 0.3, 0.45, 0.69, 0.94, 1.74, 1.88, 2.08, 2.53, 2.72, 3.02, 3.36, 3.61, 3.71, 4.2, 4.45], "2-1": [0.05, 0.43, 0.6, 0.71, 1.65, 1.95, 2.14, 2.29, 2.54, 2.68, 3.03, 3.27, 3.47, 3.76, 3.91, 4.11], "2-2": [0.05, 0.24, 0.76, 0.9, 1.19, 1.38, 1.62, 1.81, 2.0, 2.28, 2.42, 2.61, 3.4, 3.56, 3.73, 4.01], "2-3": [0.05, 0.18, 0.45, 0.72, 0.9, 1.12, 1.3, 1.43, 1.61, 2.1, 2.28, 2.42, 2.73, 2.95], "2-4": [0.05, 0.29, 0.48, 0.82, 1.06, 1.35, 1.54, 2.28, 2.36, 2.6, 2.68, 2.92, 3.13, 3.29, 3.98, 4.09, 4.2], "2-5": [0.05, 0.51, 0.96, 1.22, 2.06, 2.34, 2.51, 2.68, 3.47, 3.75, 3.99, 4.13, 4.95, 5.15, 5.34, 5.59]};
 const DAILY=[["Improve","améliorer","I want to improve my English."],["Practice","pratiquer","Practice every day."],["Understand","comprendre","I understand the lesson."],["Learn","apprendre","We learn English together."],["Speak","parler","I can speak English."]];
 
 let S={tab:'home',lesson:null,part:0,L:null,step:0,qi:0,picked:null,right:0};
 let P={read:{},best:{}};
-try{P=Object.assign(P,JSON.parse(localStorage.getItem('ewp2')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('ewp2',JSON.stringify(P))}catch(e){}};
+try{P=Object.assign(P,JSON.parse(localStorage.getItem('ewp3')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('ewp3',JSON.stringify(P))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 
@@ -215,7 +197,7 @@ function nav(){
 const readCount=()=>LESSONS.reduce((a,l,i)=>a+(P.read[i]||[]).length,0);
 const doneCount=()=>Object.keys(P.best).length;
 const nextLesson=()=>{const i=LESSONS2.findIndex((_,j)=>P.best[j]==null);return i<0?0:i};
-const openLesson=i=>{S.tab='lessons';S.L=i;S.step=0;S.qi=0;S.picked=null;S.right=0;render();scrollTo(0,0)};
+const openLesson=i=>{S.tab='lessons';S.L=i;S.step=0;S.qi=0;S.picked=null;S.right=0;S.built=[];render();scrollTo(0,0)};
 
 function home(){
  header();
@@ -230,11 +212,15 @@ function home(){
  <div class="word"><small>Word of the day</small><h3>${esc(d[0])}</h3><div>${esc(d[1])}</div><div style="color:var(--soft);margin-top:4px">${esc(d[2])}</div></div>
  <div class="grid"><button class="tile" data-t="formation" style="grid-column:1/-1;background:var(--acc);color:#111"><b>Formation Anglais Wolof 100%</b><span style="color:#3a2a00">Speak English in 3 months · WhatsApp 78 150 72 71</span></button></div>`;
 }
+function answerOf(q){return q[0]==='fill'?q[3]:q[0]==='choose'?q[2][0]:q[1]}
+function mix(arr,seed){const a=arr.slice();let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.length>1&&a.every((v,i)=>v===arr[i]))a.push(a.shift());return a}
 function lessonList(){
  header();
- return `<h2 style="font-size:28px;font-weight:900;margin:4px 0 4px">Lessons</h2><p class="note">Listen to the lesson in Wolof, study the examples, then do the exercise.</p>
- <div class="list">${LESSONS2.map((l,i)=>{const b=P.best[i];return `<button class="item" data-L="${i}"><div class="num" style="${b!=null?'background:var(--ok)':''}">${b!=null?'✓':i+1}</div><div style="flex:1"><b>${esc(l.title)}</b><span>${esc(l.sub)}${b!=null?' · exercise '+b+'/'+l.qs.length:' · '+l.qs.length+' questions'}</span></div></button>`}).join('')}</div>
- <p class="note">Sample lessons. Prince's own lessons will be added here.</p>`;
+ let html=`<h2 style="font-size:28px;font-weight:900;margin:4px 0 4px">Lessons</h2><p class="note">Listen to Prince in Wolof, study the examples, then do the exercise.</p>`,i=0;
+ for(const u of window.COURSE){
+  html+=`<h3 class="unit">${esc(u.unit)}</h3><div class="list">`+u.lessons.map(l=>{const k=i++,b=P.best[k];return `<button class="item" data-les="${k}"><div class="num" style="${b!=null?'background:var(--ok)':''}">${b!=null?'✓':k+1}</div><div style="flex:1"><b>${esc(l.title)}</b><span>${esc(l.sub)}${b!=null?' · exercise '+b+'/'+l.qs.length:' · '+l.qs.length+' questions'}</span></div></button>`}).join('')+`</div>`;
+ }
+ return html;
 }
 function steps(){return `<div class="parts" style="pointer-events:none"><button class="${S.step===0?'on':'done'}">1 · Lesson</button><button class="${S.step===1?'on':S.step>1?'done':''}">2 · Exercise</button><button class="${S.step===2?'on':''}">3 · Result</button></div>`}
 function lessonView(){
@@ -246,14 +232,25 @@ function lessonView(){
   <audio id="aud" preload="none" src="audio/lesson-${S.L+1}.mp3"></audio>
   <p style="margin:14px 0 0;font-size:18px;font-weight:800">${esc(L.rule)}</p></div>
  <h3 style="font-size:20px;font-weight:900;margin:18px 0 10px">Examples</h3>
- <div class="list">${L.ex.map(([e,f],i)=>`<button class="item" data-say="${i}" style="padding:14px"><div class="num" style="width:44px;height:44px;border-radius:50%"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div><div><b style="font-size:19px">${esc(e)}</b><span>${esc(f)}</span></div></button>`).join('')}</div>
+ <div class="list">${L.ex.map(([e,f,w],i)=>`<button class="item" data-say="${i}" style="padding:14px"><div class="num" style="width:44px;height:44px;border-radius:50%"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div><div><b style="font-size:19px">${esc(e)}</b>${w?`<span class="wo">${esc(w)}</span>`:''}<span>${esc(f)}</span></div></button>`).join('')}</div>
  <p class="note">Tap a sentence to hear it in English.</p>
  <button class="next" id="toEx">Start the exercise</button>`;
  if(S.step===1){
-  const [ask,opts,ok]=L.qs[S.qi],pk=S.picked;
-  return steps()+`<div class="q"><div class="count">Question ${S.qi+1} of ${L.qs.length}</div><h2>${esc(ask)}</h2><p class="hint">Choose the correct sentence.</p>
-  ${opts.map((o,i)=>`<button class="opt ${pk!=null&&i===ok?'good':''} ${pk===i&&i!==ok?'wrong':''}" data-o="${i}" ${pk!=null?'disabled':''}>${esc(o)}</button>`).join('')}
-  ${pk!=null?`<div class="answer"><small>${pk===ok?'Correct!':'The correct answer is:'}</small>${esc(opts[ok])}</div><button class="next" id="qn">${S.qi<L.qs.length-1?'Next question':'See my result'}</button>`:''}</div>`;
+  const q=L.qs[S.qi],[type,ask]=q,ans=answerOf(q),done=S.picked!=null,ok=S.picked===true||S.picked===0;
+  let body='',title=esc(ask),hint='Choose the correct sentence.';
+  if(type==='fill'){title=esc(ask).replace('___','<span class="blank">'+(done?esc(q[2][0]):'____')+'</span>');hint='Choose the missing word.'}
+  if(type==='listen'){title='Listen and choose what you hear.';hint='';body+=`<button class="listen" id="lsn"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zm12.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z" fill="#111"/></svg>Play the sentence</button>`}
+  if(type==='order'){title='Put the words in order.';hint='Tap the words to build the sentence.';
+   const words=ans.split(' '),pool=mix(words.map((w,i)=>i),S.L*7+S.qi),built=S.built||[];
+   body+=`<div class="built">${built.length?built.map((wi,j)=>`<button class="chip on" data-rm="${j}" ${done?'disabled':''}>${esc(words[wi])}</button>`).join(''):'<span class="ph">Your sentence…</span>'}</div>
+   <div class="pool">${pool.map(wi=>built.includes(wi)?`<span class="chip ghost">${esc(words[wi])}</span>`:`<button class="chip" data-add="${wi}" ${done?'disabled':''}>${esc(words[wi])}</button>`).join('')}</div>
+   ${!done&&built.length===words.length?'<button class="next" id="chk">Check</button>':''}`;
+  }else{
+   const opts=mix(q[2].map((o,i)=>i),S.L*7+S.qi);
+   body+=opts.map(i=>`<button class="opt ${done&&i===0?'good':''} ${done&&S.picked===i&&i!==0?'wrong':''}" data-o="${i}" ${done?'disabled':''}>${esc(q[2][i])}</button>`).join('');
+  }
+  return steps()+`<div class="q"><div class="count">Question ${S.qi+1} of ${L.qs.length}</div><h2>${title}</h2>${hint?`<p class="hint">${hint}</p>`:''}${body}
+  ${done?`<button class="answer" id="say"><small>${ok?'Correct!':'The correct answer is:'}</small>${esc(ans)}</button><button class="next" id="qn">${S.qi<L.qs.length-1?'Next question':'See my result'}</button>`:''}</div>`;
  }
  const n=S.right,t=L.qs.length,last=S.L>=LESSONS2.length-1;
  return steps()+`<div class="q score"><div class="n">${n}/${t}</div><h2 style="margin-top:12px">${n===t?'Excellent!':n>=t/2?'Good job!':'Keep practicing!'}</h2><p class="hint">Lesson ${S.L+1} complete.</p>
@@ -306,7 +303,7 @@ function render(){
  v.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render();scrollTo(0,0)});
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
  on('go',()=>openLesson(nextLesson()));
- v.querySelectorAll('[data-L]').forEach(b=>b.onclick=()=>openLesson(+b.dataset.L));
+ v.querySelectorAll('[data-les]').forEach(b=>b.onclick=()=>openLesson(+b.dataset.les));
  v.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>playEn('lesson-'+(S.L+1)+'-ex-'+(+b.dataset.say+1),LESSONS2[S.L].ex[+b.dataset.say][0]));
  const au=$('aud');if(au){const ic=$('apIcon'),bar=$('apBar'),tm=$('apTime'),f=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
   $('ap').onclick=()=>{stop();if(au.paused){au.play().catch(()=>{tm.textContent='Audio coming soon'})}else au.pause()};
@@ -314,10 +311,17 @@ function render(){
   au.ontimeupdate=()=>{if(au.duration){bar.style.width=(au.currentTime/au.duration*100)+'%';tm.textContent=f(au.currentTime)+' / '+f(au.duration)}};
   au.onwaiting=()=>tm.textContent='Loading…';au.onerror=()=>{tm.textContent='Audio coming soon'};
   bar.parentElement.onclick=e=>{if(au.duration){const r=bar.parentElement.getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*au.duration}}}
- on('toEx',()=>{stop();S.step=1;S.qi=0;S.picked=null;S.right=0;render();scrollTo(0,0)});
- v.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{S.picked=+b.dataset.o;if(S.picked===LESSONS2[S.L].qs[S.qi][2])S.right++;render();const q=LESSONS2[S.L].qs[S.qi];playEn('lesson-'+(S.L+1)+'-q-'+(S.qi+1),q[1][q[2]])});
- on('qn',()=>{S.qi++;S.picked=null;if(S.qi>=LESSONS2[S.L].qs.length){S.step=2;P.best[S.L]=Math.max(P.best[S.L]||0,S.right);save()}render()});
- on('again',()=>{S.step=1;S.qi=0;S.picked=null;S.right=0;render()});
+ on('toEx',()=>{stop();S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[];render();scrollTo(0,0)});
+ const Q=S.L!=null&&S.step===1?LESSONS2[S.L].qs[S.qi]:null,qfile=()=>'lesson-'+(S.L+1)+'-q-'+(S.qi+1);
+ const finish=good=>{if(good)S.right++;S.picked=good?true:false;render();playEn(qfile(),answerOf(Q))};
+ v.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const i=+b.dataset.o;if(i===0)S.right++;S.picked=i;render();playEn(qfile(),answerOf(Q))});
+ on('lsn',()=>playEn(qfile(),answerOf(Q)));
+ on('say',()=>playEn(qfile(),answerOf(Q)));
+ v.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{S.built=(S.built||[]).concat(+b.dataset.add);render()});
+ v.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.built.splice(+b.dataset.rm,1);render()});
+ on('chk',()=>{const w=answerOf(Q).split(' ');finish(S.built.map(i=>w[i]).join(' ')===w.join(' '))});
+ on('qn',()=>{stop();S.qi++;S.picked=null;S.built=[];if(S.qi>=LESSONS2[S.L].qs.length){S.step=2;P.best[S.L]=Math.max(P.best[S.L]||0,S.right);save()}render();scrollTo(0,0)});
+ on('again',()=>{S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[];render()});
  on('nextL',()=>openLesson(S.L+1));
  v.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.lesson=+b.dataset.l;const d=P.read[S.lesson]||[];S.part=d.length<5?d.length:0;render()});
  v.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{stop();S.part=+b.dataset.p;render()});

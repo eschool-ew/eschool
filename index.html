@@ -118,6 +118,14 @@ main{padding:16px}
 .st.done small{color:#12a150}
 .stepper .ln{flex:1;height:3px;border-radius:3px;background:#2a3d66;margin-top:16px}
 .stepper .ln.done{background:#12a150}
+.item[data-say].playing{box-shadow:0 0 0 3px #ffc828,0 4px 14px rgba(11,37,84,.12)}
+.playing .num svg{display:none}.playing .num::before{content:"";width:12px;height:15px;border-left:4px solid #fff;border-right:4px solid #fff;box-sizing:border-box}
+.ccard.playing{background:rgba(255,200,40,.22)!important}.ccard.playing .cplay{border:0;width:9px;height:12px;border-left:3px solid var(--acc);border-right:3px solid var(--acc);box-sizing:border-box}
+.wdplay.playing svg{display:none}.wdplay.playing::before{content:"";width:12px;height:15px;border-left:4px solid #fff;border-right:4px solid #fff;box-sizing:border-box}
+.listen.playing{background:#123d8c;color:#fff}.listen.playing svg path{fill:#fff}
+.play.playing,.slow.playing{background:#ffc828;color:#0b2554}
+button.answer.playing{box-shadow:0 0 0 3px #ffc828}
+.playing{animation:pl 1.2s ease-in-out infinite}@keyframes pl{50%{filter:brightness(1.08)}}
 .wdrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .wdplay{width:46px;height:46px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
 .wds{font-size:18px;font-weight:700;margin-top:4px}
@@ -445,7 +453,7 @@ function story(){
  const words=L.parts[p].split(' ');
  return `<div class="parts">${L.parts.map((_,i)=>`<button data-p="${i}" class="${i===p?'on':''} ${done.includes(i)?'done':''}">Part ${i+1}</button>`).join('')}</div>
  <div class="story" id="story">${words.map((w,i)=>`<span class="w" data-i="${i}">${esc(w)}</span>`).join(' ')}</div>
- <div class="ctrl"><button class="play" id="play">Listen</button><button class="slow" id="slow">Slow</button></div>
+ <div class="ctrl"><button class="play" id="play" data-txt="▶ Listen">▶ Listen</button><button class="slow" id="slow" data-txt="Slow">Slow</button></div>
  <p class="note">Each word lights up as it is read.</p>
  <div class="wolof"><h3>Key words · Baat yu am solo</h3><div class="kw">${L.words.map(([e,f])=>`<div><b>${esc(e)}</b><span>${esc(f)}</span></div>`).join('')}</div>
  <p style="margin:12px 0 0;font-size:14px;opacity:.85">Wolof explanation: Prince's audio for part ${p+1} goes here.</p></div>
@@ -462,14 +470,19 @@ function formation(){
  <a href="https://www.instagram.com/english.with.prince" target="_blank" rel="noopener">Instagram <span>@english.with.prince</span></a></div><p class="note" style="text-align:center"><a href="privacy.html" style="color:inherit">Privacy policy</a></p>`;
 }
 let timer=null;
-function stop(){try{EN.pause();EN.onplaying=null}catch(e){}cancelAnimationFrame(timer);const a=document.getElementById('aud');if(a&&!a.paused)a.pause();try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.w.hi').forEach(w=>w.classList.remove('hi'))}
+function stop(){clearMark();try{EN.pause();EN.onplaying=null}catch(e){}cancelAnimationFrame(timer);const a=document.getElementById('aud');if(a&&!a.paused)a.pause();try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.w.hi').forEach(w=>w.classList.remove('hi'))}
 const EN=new Audio();EN.preload='auto';
-function playEn(file,fallback,rate){stop();EN.src='audio/en/'+file+'.mp3';EN.playbackRate=rate||1;EN.play().catch(()=>tts(fallback,rate||1))}
+let curBtn=null;
+function clearMark(){if(curBtn){curBtn.classList.remove('playing');if(curBtn.dataset.txt)curBtn.textContent=curBtn.dataset.txt;curBtn=null}}
+EN.addEventListener('ended',clearMark);
+function mark(btn){if(!btn)return;curBtn=btn;btn.classList.add('playing');if(btn.dataset.txt)btn.textContent='❚❚ Pause'}
+function toggle(btn,fn){if(btn&&btn.classList.contains('playing')){stop();return}fn()}
+function playEn(file,fallback,rate,btn){stop();mark(btn);EN.src='audio/en/'+file+'.mp3';EN.playbackRate=rate||1;EN.play().catch(()=>{clearMark();tts(fallback,rate||1)})}
 function tts(t,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\//g,','));u.lang='en-US';u.rate=.9*rate;speechSynthesis.speak(u)}catch(e){}}
-function speak(rate){
+function speak(rate,btn){
  const spans=[...document.querySelectorAll('#story .w')],times=TIMING[(S.lesson+1)+'-'+(S.part+1)]||[];
  const hi=i=>spans.forEach((s,j)=>s.classList.toggle('hi',j===i));
- playEn('story-'+(S.lesson+1)+'-part-'+(S.part+1),LESSONS[S.lesson].parts[S.part],rate);
+ playEn('story-'+(S.lesson+1)+'-part-'+(S.part+1),LESSONS[S.lesson].parts[S.part],rate,btn);
  const tick=()=>{if(EN.paused||EN.ended){hi(-1);return}let k=-1;for(let j=0;j<times.length;j++)if(EN.currentTime>=times[j])k=j;hi(k);timer=requestAnimationFrame(tick)};
  EN.onplaying=()=>{cancelAnimationFrame(timer);tick()};EN.onended=()=>hi(-1);
 }
@@ -481,16 +494,16 @@ function render(){
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
  on('go',()=>openLesson(nextLesson()));
  if(S.tab==='home')notifCard();
- if(S.tab==='home'){const wd=wordOfDay();if(wd){on('wdp',()=>playEn('lesson-'+(wd.L+1)+'-ex-'+wd.k,wd.en.replace(/\*/g,'')));on('wdl',()=>openLesson(wd.L))}}
+ if(S.tab==='home'){const wd=wordOfDay();if(wd){on('wdp',()=>{const b=$('wdp');toggle(b,()=>playEn('lesson-'+(wd.L+1)+'-ex-'+wd.k,wd.en.replace(/\*/g,''),1,b))});on('wdl',()=>openLesson(wd.L))}}
  v.querySelectorAll('[data-les]').forEach(b=>b.onclick=()=>openLesson(+b.dataset.les));
- v.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>playEn('lesson-'+(S.L+1)+'-ex-'+(+b.dataset.say+1),LESSONS2[S.L].ex.filter(x=>typeof x!=='string')[+b.dataset.say][0].replace(/\*/g,'')));
+ v.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>toggle(b,()=>playEn('lesson-'+(S.L+1)+'-ex-'+(+b.dataset.say+1),LESSONS2[S.L].ex.filter(x=>typeof x!=='string')[+b.dataset.say][0].replace(/\*/g,''),1,b)));
  const au=$('aud');if(au){const ic=$('apIcon'),bar=$('apBar'),tm=$('apTime'),f=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
   $('ap').onclick=()=>{stop();if(au.paused){au.play().catch(()=>{tm.textContent='Audio coming soon'})}else au.pause()};
   au.onplay=()=>ic.setAttribute('d','M6 4h4v16H6zM14 4h4v16h-4z');au.onpause=au.onended=()=>ic.setAttribute('d','M7 4l13 8-13 8z');
   au.ontimeupdate=()=>{if(au.duration){bar.style.width=(au.currentTime/au.duration*100)+'%';tm.textContent=f(au.currentTime)+' / '+f(au.duration)}};
   au.onwaiting=()=>tm.textContent='Loading…';au.onerror=()=>{tm.textContent='Audio coming soon'};
   bar.parentElement.onclick=e=>{if(au.duration){const r=bar.parentElement.getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*au.duration}}}
- v.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>{const L=LESSONS2[S.L],all=(L.chart||[]).concat(...(L.charts||[]).map(c=>c.items)),it=all[+b.dataset.cs],t=it[0].includes('·')?it[0].split('·')[1].trim():it[0];playEn('lesson-'+(S.L+1)+'-c-'+(+b.dataset.cs+1),t)});
+ v.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>{const L=LESSONS2[S.L],all=(L.chart||[]).concat(...(L.charts||[]).map(c=>c.items)),it=all[+b.dataset.cs],t=it[0].includes('·')?it[0].split('·')[1].trim():it[0];toggle(b,()=>playEn('lesson-'+(S.L+1)+'-c-'+(+b.dataset.cs+1),t,1,b))});
  v.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{stop();const k=+b.dataset.step;S.noRes=false;S.showBest=false;
   if(k===0){S.step=0}
   else if(k===1){S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[]}
@@ -500,8 +513,8 @@ function render(){
  const Q=S.L!=null&&S.step===1?LESSONS2[S.L].qs[S.qi]:null,qfile=()=>'lesson-'+(S.L+1)+'-q-'+(S.qi+1);
  const finish=good=>{if(good)S.right++;S.picked=good?true:false;render();playEn(qfile(),answerOf(Q))};
  v.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const i=+b.dataset.o;if(i===0)S.right++;S.picked=i;render();playEn(qfile(),answerOf(Q))});
- on('lsn',()=>playEn(qfile(),answerOf(Q)));
- on('say',()=>playEn(qfile(),answerOf(Q)));
+ on('lsn',()=>{const b=$('lsn');toggle(b,()=>playEn(qfile(),answerOf(Q),1,b))});
+ on('say',()=>{const b=$('say');toggle(b,()=>playEn(qfile(),answerOf(Q),1,b))});
  v.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{S.built=(S.built||[]).concat(+b.dataset.add);render()});
  v.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.built.splice(+b.dataset.rm,1);render()});
  on('chk',()=>{const w=answerOf(Q).split(' ');finish(S.built.map(i=>w[i]).join(' ')===w.join(' '))});
@@ -510,7 +523,7 @@ function render(){
  on('nextL',()=>openLesson(S.L+1));
  v.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.lesson=+b.dataset.l;const d=P.read[S.lesson]||[];S.part=d.length<5?d.length:0;render()});
  v.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{stop();S.part=+b.dataset.p;render()});
- on('play',()=>speak(.9));on('slow',()=>speak(.6));
+ on('play',()=>{const b=$('play');toggle(b,()=>speak(.9,b))});on('slow',()=>{const b=$('slow');toggle(b,()=>speak(.6,b))});
  on('nx',()=>{stop();const d=P.read[S.lesson]=P.read[S.lesson]||[];if(!d.includes(S.part))d.push(S.part);save();if(S.part<4)S.part++;else S.lesson=null;render();scrollTo(0,0)});
 }
 

@@ -154,6 +154,18 @@ button.answer.playing{box-shadow:0 0 0 3px #ffc828}
 .lbadge{position:absolute;right:-7px;bottom:-7px;width:24px;height:24px;border-radius:50%;background:#12a150;color:#fff;font-style:normal;font-size:13px;font-weight:900;display:grid;place-items:center;border:2px solid #fff}
 .lno{display:block;font-size:12px;font-weight:800;color:#8a9bbd;letter-spacing:.3px}
 .lrow.isnext .lno{color:#b07d00}.lrow.done .lno{color:#0b7a3b}
+
+.lrow{padding:10px 12px 10px 10px!important;gap:12px!important;border-radius:18px!important}
+.path{gap:10px!important}
+.lic.lnumb{width:46px;height:46px;border-radius:50%;background:#123d8c;color:#fff;font-size:20px;font-weight:900;border:3px solid #fff;box-shadow:0 0 0 2px #d7deea}
+.lrow.done .lic.lnumb{background:#12a150;box-shadow:0 0 0 2px #12a150}
+.lrow.isnext .lic.lnumb{background:#ffc828;color:#0b2554;box-shadow:0 0 0 2px #ffc828}
+.lbadge{width:20px!important;height:20px!important;font-size:11px!important;right:-5px!important;bottom:-5px!important}
+.lbody b{font-size:16px!important}
+.lwo{display:block;color:#123d8c;font-weight:900;font-size:15.5px;margin-top:1px}
+.lbody small{font-size:12.5px!important;margin-top:0!important}
+.lmeta{margin-top:6px!important}
+.path::before{left:33px!important}
 .wdrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .wdplay{width:46px;height:46px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
 .wds{font-size:18px;font-weight:700;margin-top:4px}
@@ -440,8 +452,8 @@ function lessonList(){
  window.COURSE.forEach((u,ui)=>{
   html+=`<div class="ubanner"><span class="uchip">Unit ${ui+1}</span><b>${esc(u.unit.replace(/^Unit \d+\s*·\s*/,''))}</b></div><div class="path">`+u.lessons.map(l=>{const k=i++,b=P.best[k],isDone=b!=null,isNext=k===nx&&!isDone,q=l.qs.length;
    return `<button class="lrow ${isDone?'done':''} ${isNext?'isnext':''}" data-les="${k}">
-    <span class="lic" style="background:${LBG[k%LBG.length]}">${l.icon||'📘'}${isDone?'<i class="lbadge">✓</i>':''}</span>
-    <span class="lbody"><span class="lno">Lesson ${k+1}</span><b>${esc(l.title)}</b><small>${esc(l.sub||'')}</small>
+    <span class="lic lnumb">${k+1}${isDone?'<i class="lbadge">✓</i>':''}</span>
+    <span class="lbody"><b>${esc(l.title)}</b>${(()=>{const p=(l.sub||'').split(' · ');return `<span class="lwo">${esc(p[0]||'')}</span>${p[1]?`<small>${esc(p.slice(1).join(' · '))}</small>`:''}`})()}
      <span class="lmeta">${isDone?`<em class="tag ok">★ ${b}/${q}</em><i class="mini"><i style="width:${Math.round(b/q*100)}%"></i></i>`:isNext?`<em class="tag go">▶ Start here</em>`:`<em class="tag">${q} questions</em>`}</span></span>
     <span class="chev">›</span></button>`}).join('')+`</div>`;
  });

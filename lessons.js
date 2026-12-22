@@ -262,7 +262,7 @@ window.COURSE = [
    ["*Why* are you sad?","Pourquoi es-tu triste ?","Lutax nga tiis?"],
    ["*How* are you?","Comment vas-tu ?","Naka nga def?"],
    ["*How many* brothers do you have?","Combien de frères as-tu ?","Ñaata mbokk yu góor nga am?"],
-   ["*How much* is this bag?","Combien coûte ce sac ?","Ñaata la Saak bii di jar?"],
+   ["*How much* is this bag?","Combien coûte ce sac ?","Ñaata la saak bii di jar?"],
    ["*How old* are you?","Quel âge as-tu ?","Ñaata at nga am?"],
    ["*Which* color do you like?","Quelle couleur aimes-tu ?","Ban kulër nga bëgg?"],
    ["*Whose* phone is this?","À qui est ce téléphone ?","Ku moom jóllasu gii?"]],
@@ -273,7 +273,26 @@ window.COURSE = [
    ["fill","How ___ is this bag?",["much","many","old"],"How much is this bag?"],
    ["choose","Kañ = ?",["When","Where","Who"]],
    ["listen","Whose phone is this?",["Whose phone is this?","Where is the phone?","Who is on the phone?"]],
-   ["order","When is your birthday?"]]}
+   ["order","When is your birthday?"]]},
+ {title:"Colors", sub:"Kulër yi · Les couleurs",
+  rule:"In English, the color comes before the thing: a black bag (un sac noir), a red dress (une robe rouge). Colors never take -s: two red cars. To ask, say: What color is…?",
+  charts:[{title:"Colors · Les couleurs",items:[["Color","Couleur",""],["Red","Rouge",""],["Blue","Bleu",""],["Green","Vert",""],["Yellow","Jaune",""],["Black","Noir",""],["White","Blanc",""],["Grey","Gris",""],["Brown","Marron",""],["Orange","Orange",""],["Pink","Rose",""],["Purple","Violet",""]]}],
+  ex:[
+   ["My bag is *black*.","Mon sac est noir.","Sama saak dafa ñuul."],
+   ["The sky is *blue*.","Le ciel est bleu.","Asamaan si dafa bulo."],
+   ["I like the color *green*.","J'aime la couleur verte.","Dama bëgg kulër bu nëtëx."],
+   ["Her dress is *red*.","Sa robe est rouge.","Robam ba dafa xonq."],
+   ["The flag of Senegal is *green*, *yellow* and *red*.","Le drapeau du Sénégal est vert, jaune et rouge.","Daraapoo Senegaal nëtëx la, mboq ak xonq."],
+   ["His car is *white*.","Sa voiture est blanche.","Wataam dafa weex."],
+   ["*What color* is your phone?","De quelle couleur est ton téléphone ?","Sa jóllasu ban kulër la?"]],
+  qs:[["fill","My bag is ___. (ñuul)",["black","white","blue"],"My bag is black."],
+   ["fill","The sky is ___.",["blue","green","black"],"The sky is blue."],
+   ["choose","Which sentence is correct?",["I have a red car.","I have a car red.","I have a reds car."]],
+   ["fill","The flag of Senegal is green, ___ and red.",["yellow","blue","black"],"The flag of Senegal is green, yellow and red."],
+   ["fill","___ color is your phone?",["What","Who","Where"],"What color is your phone?"],
+   ["choose","Weex = ?",["White","Black","Grey"]],
+   ["listen","Her dress is red.",["Her dress is red.","Her dress is white.","His car is red."]],
+   ["order","His car is white."]]}
 ]}
 ];
 window.LESSONS2 = window.COURSE.flatMap(u => u.lessons.map(l => Object.assign({unit:u.unit}, l)));

@@ -108,7 +108,8 @@ main{padding:16px}
 .st{background:none;padding:0;border-radius:12px;min-height:60px}
 .st:active .dot{transform:scale(.9)}
 .st .dot{transition:transform .15s}
-.nores{background:#fff6d6;color:#6b4c00;font-weight:800;border-radius:14px;padding:12px 14px;margin:-6px 0 14px;text-align:center}
+.nores{background:#ffc828;color:#0b2554;font-weight:900;font-size:22px;line-height:1.25;border-radius:18px;padding:18px 16px;margin:-6px 0 16px;text-align:center;box-shadow:0 8px 22px rgba(255,200,40,.3)}
+.nores span{display:block;font-size:40px;margin-bottom:6px}
 .st{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;width:64px}
 .st .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;background:transparent;border:2px solid #4a5f88;color:#8a9bbd}
 .st small{font-size:12px;font-weight:800;color:#8a9bbd}
@@ -446,7 +447,7 @@ function lessonList(){
  });
  return html;
 }
-function steps(){const L=['Lesson','Exercise','Result'];return `<div class="stepper" role="tablist">${L.map((t,i)=>`<button class="st ${i<S.step?'done':i===S.step?'cur':''}" data-step="${i}" aria-label="${t}"><span class="dot">${i<S.step?'✓':i+1}</span><small>${t}</small></button>${i<2?`<i class="ln ${i<S.step?'done':''}"></i>`:''}`).join('')}</div>${S.noRes?`<div class="nores">📭 No result yet. Defal exercise bi ba noppi!</div>`:''}`}
+function steps(){const L=['Lesson','Exercise','Result'];return `<div class="stepper" role="tablist">${L.map((t,i)=>`<button class="st ${i<S.step?'done':i===S.step?'cur':''}" data-step="${i}" aria-label="${t}"><span class="dot">${i<S.step?'✓':i+1}</span><small>${t}</small></button>${i<2?`<i class="ln ${i<S.step?'done':''}"></i>`:''}`).join('')}</div>${S.noRes?`<div class="nores"><span>📭</span>Defal exercise bi ba noppi!</div>`:''}`}
 function lessonView(){
  const L=LESSONS2[S.L];
  header('Lesson '+(S.L+1)+' · '+L.title,()=>{stop();S.L=null;render()});

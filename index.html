@@ -120,9 +120,15 @@ main{padding:16px}
 .qa{background:#fff;color:#0b2554;border-radius:20px;padding:16px;text-align:start;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 0 #d7deea,0 4px 14px rgba(11,37,84,.06)}
 .qi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center}.qi svg{width:24px;height:24px}
 .qa b{font-size:17px;font-weight:900}.qa small{color:#5570a0;font-weight:700}
-.promo2{margin-top:14px;width:100%;display:flex;align-items:center;gap:14px;text-align:start;background:linear-gradient(135deg,#ffd451,#ffc828);color:#0b2554;border-radius:20px;padding:16px;box-shadow:0 8px 22px rgba(255,200,40,.3)}
-.pwa{width:48px;height:48px;border-radius:50%;background:#25d366;display:grid;place-items:center;flex:none}.pwa svg{width:24px;height:24px}
-.ptx{flex:1}.ptx b{display:block;font-size:16px;font-weight:900}.ptx small{font-weight:700;color:#5a4300}.parr{font-size:22px;font-weight:900}
+.promo2{margin-top:16px;position:relative;overflow:hidden;cursor:pointer;background:linear-gradient(140deg,#16408f,#0b2554 70%);color:#fff;border:2px solid #ffc828;border-radius:22px;padding:18px 18px 16px;box-shadow:0 10px 30px rgba(255,200,40,.22)}
+.promo2:before{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,40,.28),transparent 70%)}
+.p2top{display:flex;justify-content:space-between;align-items:center;position:relative}
+.p2tag{background:#ffc828;color:#0b2554;font-weight:900;font-size:12px;letter-spacing:.6px;text-transform:uppercase;padding:5px 11px;border-radius:99px}
+.parr{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:18px;font-weight:900;color:#ffc828}
+.p2t{display:block;position:relative;font-size:21px;font-weight:900;line-height:1.2;margin-top:12px}.p2t em{font-style:normal;color:#ffc828}
+.p2s{display:block;position:relative;font-size:14px;color:#c9d6f2;margin-top:5px;line-height:1.4}
+.p2wa{position:relative;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#fff;text-decoration:none;font-weight:900;font-size:19px;letter-spacing:.5px;border-radius:14px;padding:12px;box-shadow:0 6px 16px rgba(37,211,102,.35)}
+.p2wa svg{width:24px;height:24px}.p2wa small{font-size:12px;font-weight:700;opacity:.9;letter-spacing:0}
 .ncard{margin-top:14px;display:flex;align-items:center;gap:12px;background:#fff;color:#0b2554;border-radius:20px;padding:14px;box-shadow:0 1px 0 #d7deea,0 4px 14px rgba(11,37,84,.06);border-left:5px solid #123d8c}
 .ncard[hidden]{display:none}.nbell{font-size:28px}.ntx{flex:1}.ntx b{display:block;font-size:16px}.ntx small{color:#5570a0;font-weight:700}
 .ncard button{background:#123d8c;color:#fff;font-weight:900;border-radius:12px;padding:10px 14px;min-height:44px}
@@ -461,7 +467,7 @@ function home(){
   <button class="qa" data-t="lessons"><span class="qi" style="background:#123d8c"><svg viewBox="0 0 24 24"><path d="M4 5h7v15H4zM13 5h7v15h-7z" fill="none" stroke="#fff" stroke-width="2"/></svg></span><b>Lessons</b><small>${LESSONS2.length} lessons</small></button>
   <button class="qa" data-t="reading"><span class="qi" style="background:#ffc828"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h10" fill="none" stroke="#0b2554" stroke-width="2.4" stroke-linecap="round"/></svg></span><b>Reading</b><small>${LESSONS.length} stories</small></button>
  </div>
- <button class="promo2" data-t="formation"><span class="pwa"><svg viewBox="0 0 24 24"><path d="M5 19l1.3-3.6A7 7 0 1 1 9 18z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="ptx"><b>Formation Anglais Wolof 100%</b><small>Speak English in 3 months · 78 150 72 71</small></span><span class="parr">→</span></button>`;
+ <div class="promo2" data-t="formation"><div class="p2top"><span class="p2tag">🎓 Formation</span><span class="parr">→</span></div><b class="p2t">Formation Anglais <em>Wolof 100%</em></b><span class="p2s">Speak English in 3 months · Ci diirup ñatti weer nga dégg Anglais ci lu gaaw</span><a class="p2wa" href="https://wa.me/221781507271" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24"><path d="M5 19l1.3-3.6A7 7 0 1 1 9 18z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>78 150 72 71 <small>· WhatsApp</small></a></div>`;
 }
 function answerOf(q){return q[0]==='fill'?q[3]:q[0]==='choose'?q[2][0]:q[1]}
 function mix(arr,seed){const a=arr.slice();let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.length>1&&a.every((v,i)=>v===arr[i]))a.push(a.shift());return a}

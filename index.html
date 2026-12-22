@@ -451,6 +451,7 @@ function steps(){const L=['Lesson','Exercise','Result'];return `<div class="step
 function lessonView(){
  const L=LESSONS2[S.L];
  header('Lesson '+(S.L+1)+' · '+L.title,()=>{stop();S.L=null;render()});
+ if(S.noRes) return steps();
  if(S.step===0) return steps()+`
  <div class="wolof"><h3>Leçon bi ci Wolof</h3>
   <div class="player"><button id="ap" class="pbtn" aria-label="Play Prince's explanation"><svg viewBox="0 0 24 24" width="24" height="24"><path id="apIcon" d="M7 4l13 8-13 8z" fill="#111"/></svg></button><div style="flex:1"><div style="font-weight:800">Prince explains in Wolof</div><div class="track"><i id="apBar"></i></div><div class="time" id="apTime">Tap play to listen</div></div></div>

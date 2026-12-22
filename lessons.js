@@ -303,7 +303,7 @@ window.COURSE = [
    ["*Her* phone is on the table.","Son téléphone est sur la table.","Jóllasoom mi ngi ci kaw cempataŋ gi."],
    ["The dog is in *its* house.","Le chien est dans sa maison.","Xaj bi moo ngi ci këram."],
    ["*Our* teacher is from Dakar.","Notre professeur vient de Dakar.","Sunu jàngalekat bi Dakar la dëkk."],
-   ["*Your* class starts at eight o'clock.","Votre cours commence à huit heures.","Séen jáng mi juróom ñatti waxtu lay door."],
+   ["*Your* class starts at eight o'clock.","Votre cours commence à huit heures.","Séen njáng mi juróom ñatti waxtu lay door."],
    ["*Their* car is very old.","Leur voiture est très vieille.","Ñoom séen ndaamar ga dafa màggat lool."]],
   qs:[["fill","___ shoes are new. (Samay)",["My","Your","Our"],"My shoes are new."],
    ["fill","Fatou has a phone. ___ phone is on the table.",["Her","His","Its"],"Her phone is on the table."],

@@ -308,6 +308,30 @@ button.answer{display:block;width:100%;text-align:start;border:0}
 .fic.yt{background:#ff0033}.fic.tt{background:#111;box-shadow:inset 2px 0 0 #25f4ee,inset -2px 0 0 #fe2c55}.fic.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
 .fnm{flex:1}.fnm b{display:block;font-size:16px;font-weight:900}.fnm small{color:var(--soft);font-weight:700;font-size:13.5px}
 .fsoc i{font-style:normal;color:#ffc828;font-weight:900;font-size:18px}
+.gear{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}
+.sgh{font-size:15px;font-weight:900;margin:20px 4px 8px;color:var(--ink)}
+.sgc{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;width:100%;text-align:start;color:var(--ink);text-decoration:none;font:inherit;background:none}
+.srow+.srow{border-top:1px solid rgba(255,255,255,.07)}
+.srow.col{flex-direction:column;align-items:stretch}
+.srow b{display:block;font-size:16px;font-weight:800}.srow small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.slink i{font-style:normal;color:#ffc828;font-weight:900}
+.seg{display:flex;background:rgba(255,255,255,.07);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;background:none;border:0;padding:10px 4px;border-radius:9px;font-weight:800;font-size:14px;color:var(--soft)}
+.seg button.on{background:#ffc828;color:#0b2554}
+.tog{width:52px;height:30px;border-radius:99px;background:rgba(255,255,255,.18);position:relative;flex:none;transition:.2s}
+.tog i{position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.tog.on{background:#25d366}.tog.on i{left:25px}
+.stest{align-self:flex-start;background:rgba(255,200,40,.15);color:#ffc828;font-weight:800;padding:8px 14px;border-radius:99px;font-size:14px}
+.sdanger{background:rgba(224,58,58,.15);color:#ff6b6b;font-weight:800;padding:9px 16px;border-radius:12px}
+.sver{color:var(--soft);font-weight:700;font-size:14px}
+.tr-wo .item[data-say] span:not(.wo),.tr-wo .wdfr,.tr-wo .ccard small{display:none}
+.tr-fr .item .wo,.tr-fr .wdwo,.tr-fr .ccard:has(small:not(:empty)) span{display:none}
+.goal{margin-top:12px;width:100%;display:flex;align-items:center;gap:14px;text-align:start;background:var(--card);color:var(--ink);border-radius:18px;padding:14px 16px;border:1px solid rgba(255,255,255,.06)}
+.goal.ok{border-color:#25d366}.gic{font-size:26px}.gtx{flex:1}.gtx b{display:block;font-size:16px;font-weight:900}.gtx small{color:var(--soft);font-weight:700;font-size:13px}
+.gbar{display:block;height:8px;border-radius:8px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}.gbar i{display:block;height:100%;background:linear-gradient(90deg,#ffc828,#25d366);border-radius:8px}
+.gsteps{display:grid;gap:10px;margin-top:6px}.gstep{display:flex;gap:14px;background:var(--card);border-radius:18px;padding:14px 16px;color:var(--ink)}
+.gnum{width:44px;height:44px;border-radius:12px;background:rgba(255,200,40,.15);display:grid;place-items:center;font-size:22px;flex:none}.gstep b{font-size:16px;font-weight:900}.gstep p{margin:4px 0 0;color:var(--soft);font-size:14px;line-height:1.45}
 .socials{display:grid;gap:10px;margin-top:14px}
 .socials a{background:var(--card);color:var(--ink);text-decoration:none;border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;min-height:56px}
 .socials a span{color:var(--soft);font-weight:700;font-size:14px}
@@ -413,6 +437,12 @@ let S={tab:'home',lesson:null,part:0,L:null,step:0,qi:0,picked:null,right:0};
 let P={read:{},best:{}};
 try{P=Object.assign(P,JSON.parse(localStorage.getItem('ewp3')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('ewp3',JSON.stringify(P))}catch(e){}};
+P.set=Object.assign({speed:'normal',tr:'both',auto:true,size:'n',goal:'1',sfx:true,vib:true},P.set||{});
+const TODAY=()=>new Date().toDateString(),todayN=()=>P.day&&P.day.d===TODAY()?P.day.n:0;
+let AC=null;function fx(good){if(P.set.vib)try{navigator.vibrate&&navigator.vibrate(good?40:[60,50,60])}catch(e){}if(!P.set.sfx)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,notes=good?[[660,0],[880,.11]]:[[300,0],[220,.14]];notes.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=good?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.22,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.22);o.connect(g).connect(AC.destination);o.start(t+d);o.stop(t+d+.25)})}catch(e){}}
+const SPD=()=>({slow:.75,normal:1,fast:1.25})[P.set.speed]||1;
+function applySet(){const h=document.documentElement;h.classList.remove('tr-wo','tr-fr');if(P.set.tr!=='both')h.classList.add('tr-'+P.set.tr);document.body.style.zoom=({n:1,l:1.12,xl:1.25})[P.set.size]||1}
+const APPV='1.0';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 
@@ -425,8 +455,9 @@ const TABS=[['home','Home'],['lessons','Lessons'],['reading','Reading'],['format
 
 function header(title,back){
  $('top').innerHTML=back?`<button class="back" id="back" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#0b2554" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><div class="name">${esc(title)}</div><div class="motto">E-School · English · Wolof</div></div>`
- :`${LOGO}<div><div class="name">E-School</div><div class="motto">English · Wolof · with Prince</div></div>`;
+ :`${LOGO}<div style="flex:1"><div class="name">E-School</div><div class="motto">English · Wolof · with Prince</div></div><button class="gear" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="#ffc828" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.2 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>`;
  if(back)$('back').onclick=back;
+ const g=$('gear');if(g)g.onclick=()=>{stop();S.prev=S.tab;S.tab='settings';render();scrollTo(0,0)};
 }
 function nav(){
  $('nav').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}" class="${S.tab===k?'on':''}" aria-label="${l}"><span class="pill"><svg viewBox="0 0 24 24" fill="currentColor">${ICON[k]}</svg></span>${l}</button>`).join('');
@@ -473,6 +504,7 @@ function home(){
   <button class="stat" data-t="reading"><b>${readCount()}<i>/${LESSONS.length*5}</i></b><span>Story parts</span></button>
   <div class="stat fire"><b>${st}</b><span>Day streak 🔥</span></div>
  </div>
+ ${(()=>{const g=+P.set.goal,t=Math.min(todayN(),g),ok=t>=g;return `<button class="goal ${ok?'ok':''}" data-t="lessons"><span class="gic">${ok?'✅':'🎯'}</span><span class="gtx"><b>${ok?'Goal reached! Bravo 🎉':"Today's goal"}</b><small>${t}/${g} lesson${g>1?'s':''} today</small><span class="gbar"><i style="width:${t/g*100}%"></i></span></span></button>`})()}
 
  <div class="ncard" id="ncard" hidden><span class="nbell">🔔</span><span class="ntx"><b>Get your word of the day</b><small>A notification every morning · Baatu bës bi</small></span><button id="non">Turn on</button></div>
  ${wd?`<div class="wcard"><div class="wtag">⭐ Word of the day · Baatu bës bi</div>
@@ -581,6 +613,50 @@ function formation(){
  <a href="https://www.instagram.com/english.with.prince" target="_blank" rel="noopener"><span class="fic ig">${ig}</span><span class="fnm"><b>Instagram</b><small>@english.with.prince</small></span><i>→</i></a></div>
  <p class="note" style="text-align:center"><a href="privacy.html" style="color:inherit">Privacy policy</a></p>`;
 }
+function settings(){
+ header('Settings · Paramètres',()=>{S.tab=S.prev||'home';render();scrollTo(0,0)});
+ const seg=(k,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-set="${k}" data-v="${v}" class="${P.set[k]===v?'on':''}">${l}</button>`).join('')}</div>`;
+ const tog=(id,on)=>`<button class="tog ${on?'on':''}" id="${id}" aria-pressed="${on}"><i></i></button>`;
+ return `<h3 class="sgh">🎧 Learning</h3><div class="sgc">
+ <div class="srow col"><div><b>English voice speed</b><small>For lessons, exercises and stories</small></div>${seg('speed',[['slow','🐢 Slow'],['normal','Normal'],['fast','🐇 Fast']])}<button class="stest" id="stest">▶ Test the voice</button></div>
+ <div class="srow col"><div><b>Translations</b><small>What to show under the English</small></div>${seg('tr',[['both','Wolof + Français'],['wo','Wolof'],['fr','Français']])}</div>
+ <div class="srow"><div><b>Play audio after each answer</b><small>In the exercises</small></div>${tog('sauto',P.set.auto)}</div>
+ <div class="srow col"><div><b>🎯 Daily goal</b><small>Lessons to finish every day</small></div>${seg('goal',[['1','1 lesson'],['2','2 lessons'],['3','3 lessons']])}</div></div>
+ <h3 class="sgh">🔊 Sound & vibration</h3><div class="sgc">
+ <div class="srow"><div><b>Sound effects</b><small>A sound for right and wrong answers</small></div>${tog('ssfx',P.set.sfx)}</div>
+ <div class="srow"><div><b>Vibration</b><small>When you answer</small></div>${tog('svib',P.set.vib)}</div></div>
+ <h3 class="sgh">🔤 Display</h3><div class="sgc">
+ <div class="srow col"><div><b>Text size</b></div>${seg('size',[['n','A'],['l','A+'],['xl','A++']])}</div></div>
+ <h3 class="sgh">🔔 Notifications</h3><div class="sgc">
+ <div class="srow"><div><b>Word of the day</b><small id="snst">Daily reminder at 8 a.m.</small></div>${tog('snot',false)}</div></div>
+ <h3 class="sgh">📈 My progress</h3><div class="sgc">
+ <div class="srow"><div><b>${doneCount()} lessons · ${readCount()} story parts</b><small>Saved on this phone</small></div><button class="sdanger" id="sreset">Reset</button></div></div>
+ <h3 class="sgh">ℹ️ About</h3><div class="sgc">
+ <button class="srow slink" id="sguide"><div><b>❓ How to use E-School</b><small>A quick guide</small></div><i>→</i></button>
+ <button class="srow slink" id="sshare"><div><b>Share E-School</b><small>Send the app to your friends</small></div><i>→</i></button>
+ <a class="srow slink" href="${WA}" target="_blank" rel="noopener"><div><b>Contact Prince</b><small>WhatsApp · 78 150 72 71</small></div><i>→</i></a>
+ <a class="srow slink" href="privacy.html"><div><b>Privacy policy</b></div><i>→</i></a>
+ <div class="srow"><div><b>Version</b></div><span class="sver">E-School ${APPV}</span></div></div>
+ <p class="note" style="text-align:center">Made with ❤️ by English With Prince</p>`;
+}
+function guide(){
+ header('How to use E-School',()=>{S.tab='settings';render();scrollTo(0,0)});
+ const st=[['📚','Lessons','Open the Lessons tab and start with Lesson 1. Listen to Prince explain in Wolof, then tap each example to hear it in English.'],['✍️','Exercise','After the lesson, tap the yellow Exercise button. Choose, fill the blank, listen, and put words in order.'],['🏆','Result','See your score at the end. You can redo the exercise any time to get a better result.'],['📖','Reading','Read short stories. Tap Listen and follow the words as they light up. Use Slow if it is too fast.'],['⭐','Word of the day','Every day a new word from the lessons appears on the home page. Turn on notifications so you never miss it.'],['🔥','Streak & goal','Open E-School every day to grow your streak, and finish your daily goal.'],['⚙️','Settings','Change the voice speed, translations, text size and more from the ⚙️ button.']];
+ return `<div class="gsteps">${st.map(([i,t,d],k)=>`<div class="gstep"><span class="gnum">${i}</span><div><b>${k+1}. ${t}</b><p>${d}</p></div></div>`).join('')}</div><button class="big wide" id="gstart" style="margin-top:16px">Start learning →</button>`;
+}
+function bindSettings(){
+ document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{P.set[b.dataset.set]=b.dataset.v;save();applySet();render()});
+ const a=$('sauto');if(a)a.onclick=()=>{P.set.auto=!P.set.auto;save();render()};
+ const sf=$('ssfx');if(sf)sf.onclick=()=>{P.set.sfx=!P.set.sfx;save();if(P.set.sfx)fx(true);render()};
+ const sv=$('svib');if(sv)sv.onclick=()=>{P.set.vib=!P.set.vib;save();if(P.set.vib)fx(true);render()};
+ const gd=$('sguide');if(gd)gd.onclick=()=>{S.tab='guide';render();scrollTo(0,0)};
+ const t=$('stest');if(t)t.onclick=()=>toggle(t,()=>playEn('lesson-1-ex-1','Good morning!',1,t));
+ const r=$('sreset');if(r)r.onclick=()=>{if(confirm('Reset all your progress? This cannot be undone.')){P.read={};P.best={};P.streak=1;save();render()}};
+ const sh=$('sshare');if(sh)sh.onclick=async()=>{const url='https://eschool-ew.github.io/eschool/',txt='E-School: jàng Anglais ci Wolof ak Prince! ';try{if(navigator.share){await navigator.share({title:'E-School',text:txt,url});return}}catch(e){return}location.href='https://wa.me/?text='+encodeURIComponent(txt+url)};
+ const n=$('snot'),st=$('snst'),OS=window.__os;if(!n)return;
+ const upd=()=>{let on=false;try{on=OS&&OS.Notifications.permission&&OS.User.PushSubscription.optedIn}catch(e){}n.classList.toggle('on',!!on);n.setAttribute('aria-pressed',!!on);try{if(!OS||!OS.Notifications.isPushSupported())st.textContent='Not available on this phone'}catch(e){}};
+ upd();n.onclick=async()=>{try{if(!OS)return;if(!OS.Notifications.permission){await OS.Notifications.requestPermission()}else if(OS.User.PushSubscription.optedIn){await OS.User.PushSubscription.optOut()}else{await OS.User.PushSubscription.optIn()}}catch(e){}setTimeout(upd,400)};
+}
 let timer=null;
 function stop(){clearMark();try{EN.pause();EN.onplaying=null}catch(e){}cancelAnimationFrame(timer);const a=document.getElementById('aud');if(a&&!a.paused)a.pause();try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.w.hi').forEach(w=>w.classList.remove('hi'))}
 const EN=new Audio();EN.preload='auto';
@@ -589,7 +665,7 @@ function clearMark(){if(curBtn){curBtn.classList.remove('playing');if(curBtn.dat
 EN.addEventListener('ended',clearMark);
 function mark(btn){if(!btn)return;curBtn=btn;btn.classList.add('playing');if(btn.dataset.txt)btn.textContent='❚❚ Pause'}
 function toggle(btn,fn){if(btn&&btn.classList.contains('playing')){stop();return}fn()}
-function playEn(file,fallback,rate,btn){stop();mark(btn);EN.src='audio/en/'+file+'.mp3';EN.playbackRate=rate||1;EN.play().catch(()=>{clearMark();tts(fallback,rate||1)})}
+function playEn(file,fallback,rate,btn){stop();mark(btn);EN.src='audio/en/'+file+'.mp3';EN.playbackRate=(rate||1)*SPD();EN.play().catch(()=>{clearMark();tts(fallback,(rate||1)*SPD())})}
 function tts(t,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\//g,','));u.lang='en-US';u.rate=.9*rate;speechSynthesis.speak(u)}catch(e){}}
 function speak(rate,btn){
  const spans=[...document.querySelectorAll('#story .w')],times=TIMING[(S.lesson+1)+'-'+(S.part+1)]||[];
@@ -601,7 +677,9 @@ function speak(rate,btn){
 function render(){
  nav();
  const v=$('view');
- v.innerHTML=S.tab==='home'?home():S.tab==='lessons'?(S.L!=null?lessonView():lessonList()):S.tab==='reading'?(S.lesson!=null?story():reading()):formation();
+ v.innerHTML=S.tab==='home'?home():S.tab==='lessons'?(S.L!=null?lessonView():lessonList()):S.tab==='reading'?(S.lesson!=null?story():reading()):S.tab==='settings'?settings():S.tab==='guide'?guide():formation();
+ if(S.tab==='settings')bindSettings();
+ on('gstart',()=>{S.tab='lessons';S.L=null;render();scrollTo(0,0)});
  v.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render();scrollTo(0,0)});
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
  on('go',()=>openLesson(nextLesson()));
@@ -623,14 +701,14 @@ function render(){
   render();scrollTo(0,0)});
  on('toEx',()=>{stop();S.noRes=false;S.showBest=false;S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[];render();scrollTo(0,0)});
  const Q=S.L!=null&&S.step===1?LESSONS2[S.L].qs[S.qi]:null,qfile=()=>'lesson-'+(S.L+1)+'-q-'+(S.qi+1);
- const finish=good=>{if(good)S.right++;S.picked=good?true:false;render();playEn(qfile(),answerOf(Q))};
- v.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const i=+b.dataset.o;if(i===0)S.right++;S.picked=i;render();playEn(qfile(),answerOf(Q))});
+ const finish=good=>{if(good)S.right++;S.picked=good?true:false;fx(good);render();if(P.set.auto)playEn(qfile(),answerOf(Q))};
+ v.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const i=+b.dataset.o;if(i===0)S.right++;S.picked=i;fx(i===0);render();if(P.set.auto)playEn(qfile(),answerOf(Q))});
  on('lsn',()=>{const b=$('lsn');toggle(b,()=>playEn(qfile(),answerOf(Q),1,b))});
  on('say',()=>{const b=$('say');toggle(b,()=>playEn(qfile(),answerOf(Q),1,b))});
  v.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{S.built=(S.built||[]).concat(+b.dataset.add);render()});
  v.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.built.splice(+b.dataset.rm,1);render()});
  on('chk',()=>{const w=answerOf(Q).split(' ');finish(S.built.map(i=>w[i]).join(' ')===w.join(' '))});
- on('qn',()=>{stop();S.qi++;S.picked=null;S.built=[];if(S.qi>=LESSONS2[S.L].qs.length){S.step=2;S.showBest=false;P.best[S.L]=Math.max(P.best[S.L]||0,S.right);save()}render();scrollTo(0,0)});
+ on('qn',()=>{stop();S.qi++;S.picked=null;S.built=[];if(S.qi>=LESSONS2[S.L].qs.length){S.step=2;S.showBest=false;P.best[S.L]=Math.max(P.best[S.L]||0,S.right);P.day={d:TODAY(),n:todayN()+1};save()}render();scrollTo(0,0)});
  on('again',()=>{S.showBest=false;S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[];render()});
  on('nextL',()=>openLesson(S.L+1));
  v.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.lesson=+b.dataset.l;const d=P.read[S.lesson]||[];S.part=d.length<5?d.length:0;render()});
@@ -640,7 +718,7 @@ function render(){
 }
 
 window.claude?.hot?.snapshot(()=>S);
-const start=d=>{if(d&&d.tab)S=Object.assign(S,d);render()};
+const start=d=>{if(d&&d.tab)S=Object.assign(S,d);applySet();render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>

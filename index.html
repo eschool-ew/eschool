@@ -228,13 +228,14 @@ button.answer{display:block;width:100%;text-align:start;border:0}
 </style>
 
 <style>
-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);box-shadow:0 -1px 0 var(--grey);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b2554;border-top:1px solid rgba(255,255,255,.08);box-shadow:0 -6px 20px rgba(0,0,0,.18);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:20}
 nav div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:520px}
-nav button{background:none;color:var(--soft);padding:8px 2px 10px;font-size:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:60px}
-nav button svg{width:26px;height:26px}
-nav button.on{color:var(--blue)}
-:root[data-theme=dark] nav button.on{color:#7fa8ff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) nav button.on{color:#7fa8ff}}
+nav button{background:none;color:#b8c6e3;padding:8px 2px 10px;font-size:12.5px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:66px}
+nav .pill{width:60px;height:32px;border-radius:16px;display:grid;place-items:center;transition:background .2s}
+nav button svg{width:25px;height:25px}
+nav button.on{color:#fff}
+nav button.on .pill{background:#ffc828;color:#0b2554}
+nav button:active .pill{transform:scale(.94)}
 </style>
 <nav><div id="nav"></div></nav>
 
@@ -329,7 +330,11 @@ const save=()=>{try{localStorage.setItem('ewp3',JSON.stringify(P))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 
-const ICON={home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',lessons:'<path d="M4 5h7v15H4zM13 5h7v15h-7z"/>',reading:'<path d="M4 6h16M4 11h16M4 16h10"/>',formation:'<path d="M5 19l1.3-3.6A7 7 0 1 1 9 18z"/>'};
+const ICON={
+ home:'<path d="M12 3.2 2.5 11h2.7v9.3h5.3v-6h3v6h5.3V11h2.7z"/>',
+ lessons:'<path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18v4L12 20l7-3.82v-4L12 16l-7-3.82z"/>',
+ reading:'<path d="M21 5c-1.1-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/>',
+ formation:'<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5 13.6c-.2.6-1.2 1.1-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.8.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/>'};
 const TABS=[['home','Home'],['lessons','Lessons'],['reading','Reading'],['formation','Formation']];
 
 function header(title,back){
@@ -338,7 +343,7 @@ function header(title,back){
  if(back)$('back').onclick=back;
 }
 function nav(){
- $('nav').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}" class="${S.tab===k?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${ICON[k]}</svg>${l}</button>`).join('');
+ $('nav').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}" class="${S.tab===k?'on':''}" aria-label="${l}"><span class="pill"><svg viewBox="0 0 24 24" fill="currentColor">${ICON[k]}</svg></span>${l}</button>`).join('');
  $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{stop();S.tab=b.dataset.t;S.lesson=null;S.L=null;render();scrollTo(0,0)});
 }
 const readCount=()=>LESSONS.reduce((a,l,i)=>a+(P.read[i]||[]).length,0);

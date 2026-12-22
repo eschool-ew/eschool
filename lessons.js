@@ -250,7 +250,30 @@ window.COURSE = [
    ["fill","My uncle's son is my ___.",["cousin","nephew","brother"],"My uncle's son is my cousin."],
    ["fill","How ___ children do you have?",["many","much","old"],"How many children do you have?"],
    ["listen","My grandmother is very kind.",["My grandmother is very kind.","My grandfather is very kind.","My mother is very kind."]],
-   ["order","My older brother lives in Dakar."]]}
+   ["order","My older brother lives in Dakar."]]},
+ {title:"Question words", sub:"Baati laaj yi · Les mots interrogatifs",
+  rule:"A question starts with a question word. Then use is / are (Where is…?) or do / does + verb (Where do you live?). How many is for things you can count. How much is for a price.",
+  charts:[{title:"Question words · Baati laaj yi",items:[["What","Lan","Quoi · Que"],["Where","Fan","Où"],["Who","Kan","Qui"],["When","Kañ","Quand"],["Why","Lutax","Pourquoi"],["How","Naka","Comment"],["How many","Ñaata","Combien de"],["How much","Ñaata","Combien (prix)"],["How old","Ñaata at","Quel âge"],["Which","Ban","Quel · Quelle"],["Whose","Ku moom","À qui"]]}],
+  ex:[
+   ["*What* is your name?","Comment tu t'appelles ?","Naka nga tudd?"],
+   ["*Where* do you live?","Où habites-tu ?","Fan nga dëkk?"],
+   ["*Who* is your wife?","Qui est ta femme ?","Kan mooy sa jabar?"],
+   ["*When* is your birthday?","Quand est ton anniversaire ?","Kañ la sa bésu judd?"],
+   ["*Why* are you sad?","Pourquoi es-tu triste ?","Lutax nga tiis?"],
+   ["*How* are you?","Comment vas-tu ?","Naka nga def?"],
+   ["*How many* brothers do you have?","Combien de frères as-tu ?","Ñaata mbokk yu góor nga am?"],
+   ["*How much* is this bag?","Combien coûte ce sac ?","Ñaata la saak bii di jar?"],
+   ["*How old* are you?","Quel âge as-tu ?","Ñaata at nga am?"],
+   ["*Which* color do you like?","Quelle couleur aimes-tu ?","Ban kulër nga bëgg?"],
+   ["*Whose* phone is this?","À qui est ce téléphone ?","Ku moom jollasu gii?"]],
+  qs:[["fill","___ is your name?",["What","Who","Where"],"What is your name?"],
+   ["fill","___ do you live? (Fan)",["Where","When","Why"],"Where do you live?"],
+   ["fill","___ old are you?",["How","What","Which"],"How old are you?"],
+   ["fill","How ___ brothers do you have?",["many","much","old"],"How many brothers do you have?"],
+   ["fill","How ___ is this bag?",["much","many","old"],"How much is this bag?"],
+   ["choose","Kañ = ?",["When","Where","Who"]],
+   ["listen","Whose phone is this?",["Whose phone is this?","Where is the phone?","Who is on the phone?"]],
+   ["order","When is your birthday?"]]}
 ]}
 ];
 window.LESSONS2 = window.COURSE.flatMap(u => u.lessons.map(l => Object.assign({unit:u.unit}, l)));

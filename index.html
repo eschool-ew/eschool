@@ -290,6 +290,24 @@ button.answer{display:block;width:100%;text-align:start;border:0}
 .promo p{font-size:18px;margin:12px 0 18px}
 .wa{display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#08331a;font-weight:900;font-size:18px;border-radius:16px;min-height:56px;text-decoration:none}
 .phone{text-align:center;font-size:26px;font-weight:900;margin-top:12px;letter-spacing:.5px}
+.fhero{position:relative;overflow:hidden;margin-top:6px;background:linear-gradient(150deg,#16408f,#0b2554 70%);color:#fff;border:2px solid #ffc828;border-radius:24px;padding:20px 18px 16px;box-shadow:0 12px 34px rgba(255,200,40,.2)}
+.fhero:before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,40,.28),transparent 70%)}
+.fhero>*{position:relative}
+.fhero h1{font-size:30px;font-weight:900;line-height:1.15;margin:14px 0 10px}.fhero h1 em{font-style:normal;color:#ffc828}
+.fhero>p{color:#d3def5;font-size:16px;line-height:1.5;margin:0}
+.ffeat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.ffeat div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 6px;text-align:center}
+.ffeat b{display:block;font-size:22px;font-weight:900;color:#ffc828}.ffeat span{font-size:14px;line-height:1.3;color:#c9d6f2;font-weight:700}
+.fwa{display:flex;align-items:center;gap:12px;background:#25d366;color:#fff;text-decoration:none;border-radius:16px;padding:12px 16px;box-shadow:0 8px 20px rgba(37,211,102,.35)}
+.fwa svg{width:30px;height:30px;flex:none}.fwa span{flex:1;font-size:24px;font-weight:900;letter-spacing:.5px;line-height:1.1}.fwa small{display:block;font-size:12.5px;font-weight:800;letter-spacing:0;opacity:.95}.fwa i{font-style:normal;font-size:22px;font-weight:900}
+.ftg{text-align:center;font-size:13.5px;color:#c9d6f2;margin:10px 0 0}.ftg b{color:#fff}
+.fsec{font-size:18px;font-weight:900;margin:22px 4px 10px;color:var(--ink)}
+.fsoc{display:grid;gap:10px}
+.fsoc a{display:flex;align-items:center;gap:14px;background:var(--card);color:var(--ink);text-decoration:none;border-radius:18px;padding:12px 14px;border:1px solid rgba(255,255,255,.06)}
+.fic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}.fic svg{width:24px;height:24px}
+.fic.yt{background:#ff0033}.fic.tt{background:#111;box-shadow:inset 2px 0 0 #25f4ee,inset -2px 0 0 #fe2c55}.fic.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.fnm{flex:1}.fnm b{display:block;font-size:16px;font-weight:900}.fnm small{color:var(--soft);font-weight:700;font-size:13.5px}
+.fsoc i{font-style:normal;color:#ffc828;font-weight:900;font-size:18px}
 .socials{display:grid;gap:10px;margin-top:14px}
 .socials a{background:var(--card);color:var(--ink);text-decoration:none;border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;min-height:56px}
 .socials a span{color:var(--soft);font-weight:700;font-size:14px}
@@ -467,7 +485,7 @@ function home(){
   <button class="qa" data-t="lessons"><span class="qi" style="background:#123d8c"><svg viewBox="0 0 24 24"><path d="M4 5h7v15H4zM13 5h7v15h-7z" fill="none" stroke="#fff" stroke-width="2"/></svg></span><b>Lessons</b><small>${LESSONS2.length} lessons</small></button>
   <button class="qa" data-t="reading"><span class="qi" style="background:#ffc828"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h10" fill="none" stroke="#0b2554" stroke-width="2.4" stroke-linecap="round"/></svg></span><b>Reading</b><small>${LESSONS.length} stories</small></button>
  </div>
- <div class="promo2" data-t="formation"><div class="p2top"><span class="p2tag">🎓 Formation</span><span class="parr">→</span></div><b class="p2t">Formation Anglais <em>Wolof 100%</em></b><span class="p2s">Speak English in 3 months · Ci diirup ñatti weer nga dégg Anglais ci lu gaaw</span><a class="p2wa" href="https://wa.me/221781507271" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24"><path d="M5 19l1.3-3.6A7 7 0 1 1 9 18z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>78 150 72 71 <small>· WhatsApp</small></a></div>`;
+ <div class="promo2" data-t="formation"><div class="p2top"><span class="p2tag">🎓 Formation</span><span class="parr">→</span></div><b class="p2t">Formation Anglais <em>Wolof 100%</em></b><span class="p2s">Speak English in 3 months · Ci diirup ñatti weer nga dégg Anglais ci lu gaaw</span><a class="p2wa" href="https://wa.me/221781507271" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.7A8 8 0 1 1 8.4 18.4z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.2 7.6c-.5.4-.8 1-.7 1.7.3 2.4 2.4 4.6 4.9 5.1.7.1 1.3-.2 1.7-.7l.3-.5c.1-.2 0-.5-.2-.6l-1.6-.8c-.2-.1-.4 0-.5.1l-.5.6c-1.1-.4-2-1.3-2.4-2.4l.6-.5c.2-.1.2-.3.1-.5l-.8-1.6c-.1-.2-.4-.3-.6-.2z" fill="#fff"/></svg>78 150 72 71 <small>· WhatsApp</small></a></div>`;
 }
 function answerOf(q){return q[0]==='fill'?q[3]:q[0]==='choose'?q[2][0]:q[1]}
 function mix(arr,seed){const a=arr.slice();let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.length>1&&a.every((v,i)=>v===arr[i]))a.push(a.shift());return a}
@@ -549,13 +567,19 @@ function story(){
 }
 function formation(){
  header();
- return `<section class="promo"><h1>Formation Anglais Wolof 100%</h1><p>Ci diirup ñatti weer nga dégg Anglais ci lu gaaw. Soo bëggee Formation bi, jëlël Numéro bii.</p>
- <a class="wa" href="${WA}" target="_blank" rel="noopener">Write on WhatsApp</a><div class="phone">78 150 72 71</div>
- <p style="font-size:14px;opacity:.8;margin:6px 0 0;text-align:center">On WhatsApp and Telegram</p></section>
- <div class="socials">
- <a href="https://www.youtube.com/@EnglishWithPrince1" target="_blank" rel="noopener">YouTube <span>@EnglishWithPrince1</span></a>
- <a href="https://www.tiktok.com/@english_with_prince" target="_blank" rel="noopener">TikTok <span>@english_with_prince</span></a>
- <a href="https://www.instagram.com/english.with.prince" target="_blank" rel="noopener">Instagram <span>@english.with.prince</span></a></div><p class="note" style="text-align:center"><a href="privacy.html" style="color:inherit">Privacy policy</a></p>`;
+ const yt='<svg viewBox="0 0 24 24"><path d="M9.5 8.5v7l6-3.5z" fill="#fff"/></svg>',tt='<svg viewBox="0 0 24 24"><path d="M14 4v9.5a3 3 0 1 1-3-3M14 4c.4 2.4 2 3.8 4.5 4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',ig='<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="4.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16.3" cy="7.7" r="1.1" fill="#fff"/></svg>',wa='<svg viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.7A8 8 0 1 1 8.4 18.4z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.2 7.6c-.5.4-.8 1-.7 1.7.3 2.4 2.4 4.6 4.9 5.1.7.1 1.3-.2 1.7-.7l.3-.5c.1-.2 0-.5-.2-.6l-1.6-.8c-.2-.1-.4 0-.5.1l-.5.6c-1.1-.4-2-1.3-2.4-2.4l.6-.5c.2-.1.2-.3.1-.5l-.8-1.6c-.1-.2-.4-.3-.6-.2z" fill="#fff"/></svg>';
+ return `<section class="fhero"><span class="p2tag">🎓 English With Prince</span>
+ <h1>Formation Anglais <em>Wolof 100%</em></h1>
+ <p>Ci diirup ñatti weer nga dégg Anglais ci lu gaaw. Soo bëggee Formation bi, jëlël Numéro bii.</p>
+ <div class="ffeat"><div><b>3</b><span>mois</span></div><div><b>100%</b><span>en Wolof</span></div><div><b>2015</b><span>depuis</span></div></div>
+ <a class="fwa" href="${WA}" target="_blank" rel="noopener">${wa}<span><small>Write on WhatsApp</small>78 150 72 71</span><i>→</i></a>
+ <p class="ftg">Also on <b>Telegram</b> · same number</p></section>
+ <h3 class="fsec">Follow us · Topp nu</h3>
+ <div class="fsoc">
+ <a href="https://www.youtube.com/@EnglishWithPrince1" target="_blank" rel="noopener"><span class="fic yt">${yt}</span><span class="fnm"><b>YouTube</b><small>@EnglishWithPrince1</small></span><i>→</i></a>
+ <a href="https://www.tiktok.com/@english_with_prince" target="_blank" rel="noopener"><span class="fic tt">${tt}</span><span class="fnm"><b>TikTok</b><small>@english_with_prince</small></span><i>→</i></a>
+ <a href="https://www.instagram.com/english.with.prince" target="_blank" rel="noopener"><span class="fic ig">${ig}</span><span class="fnm"><b>Instagram</b><small>@english.with.prince</small></span><i>→</i></a></div>
+ <p class="note" style="text-align:center"><a href="privacy.html" style="color:inherit">Privacy policy</a></p>`;
 }
 let timer=null;
 function stop(){clearMark();try{EN.pause();EN.onplaying=null}catch(e){}cancelAnimationFrame(timer);const a=document.getElementById('aud');if(a&&!a.paused)a.pause();try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.w.hi').forEach(w=>w.classList.remove('hi'))}

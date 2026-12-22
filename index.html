@@ -332,6 +332,22 @@ button.answer{display:block;width:100%;text-align:start;border:0}
 .gbar{display:block;height:8px;border-radius:8px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}.gbar i{display:block;height:100%;background:linear-gradient(90deg,#ffc828,#25d366);border-radius:8px}
 .gsteps{display:grid;gap:10px;margin-top:6px}.gstep{display:flex;gap:14px;background:var(--card);border-radius:18px;padding:14px 16px;color:var(--ink)}
 .gnum{width:44px;height:44px;border-radius:12px;background:rgba(255,200,40,.15);display:grid;place-items:center;font-size:22px;flex:none}.gstep b{font-size:16px;font-weight:900}.gstep p{margin:4px 0 0;color:var(--soft);font-size:14px;line-height:1.45}
+.fav{position:absolute;top:8px;right:10px;font-size:22px;line-height:1;color:#9fb0cf;padding:4px;z-index:2}.fav.on{color:#ffb400}
+.item[data-say],.item[data-fp]{position:relative}.item[data-say] .fav:not(.on){color:#9aa8c2}
+.ffrom{display:block;font-size:12px!important;font-weight:800;color:#ffb400!important;margin-top:4px}
+.empty{text-align:center;color:var(--soft);padding:40px 20px}.empty span{font-size:54px;color:#ffc828}.empty b{display:block;color:var(--ink);font-size:20px;margin:8px 0}
+.rvbtn{background:#ff9f1c!important;color:#0b2554!important}
+.goal.rvh{border-color:#ff9f1c}.goal.cert{border-color:#ffc828;background:linear-gradient(140deg,#16408f,#0b2554);color:#fff}
+.bhead{background:var(--card);border-radius:18px;padding:16px;color:var(--ink)}.bhead b{font-size:30px;font-weight:900;color:#ffc828;margin-right:8px}.bhead span:not(.gbar){color:var(--soft);font-weight:800}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.bdg{background:var(--card);border-radius:18px;padding:14px 10px;text-align:center;color:var(--ink);opacity:.55;border:1px solid rgba(255,255,255,.06)}
+.bdg.on{opacity:1;border-color:#ffc828;box-shadow:0 6px 18px rgba(255,200,40,.15)}.bic{font-size:36px;display:block}.bdg b{display:block;font-size:15px;font-weight:900;margin-top:6px}.bdg small{color:var(--soft);font-size:12.5px;line-height:1.35;display:block;margin-top:3px}
+.btoast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:120;display:flex;gap:12px;align-items:center;background:linear-gradient(140deg,#16408f,#0b2554);border:2px solid #ffc828;color:#fff;border-radius:18px;padding:12px 18px;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:btIn .5s cubic-bezier(.2,1.5,.4,1);transition:.4s}
+.btoast.out{opacity:0;transform:translate(-50%,-20px)}.btoast>span{font-size:34px}.btoast small{display:block;color:#ffc828;font-weight:900;font-size:12px;text-transform:uppercase}.btoast b{font-size:17px}
+@keyframes btIn{from{transform:translate(-50%,-40px) scale(.8);opacity:0}}
+.cin{width:100%;margin-top:10px;padding:14px;border-radius:12px;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:var(--ink);font:inherit;font-size:17px;font-weight:800;box-sizing:border-box}
+.cout{margin-top:14px}.cimg{width:100%;height:auto;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:block;margin-bottom:12px}
+.item[data-fp]{background:#fff;color:#0b2554;box-shadow:0 1px 0 #d7deea,0 4px 14px rgba(11,37,84,.06)}.item[data-fp] b{color:#0b2554}.item[data-fp] .wo{color:#123d8c}.item[data-fp] span:not(.wo):not(.fav):not(.ffrom){color:#5570a0}.item[data-fp] .num{background:#123d8c}.item[data-fp] em.k{background:#ffc828;color:#0b2554;font-style:normal;border-radius:6px;padding:0 4px}.item[data-fp].playing{box-shadow:0 0 0 3px #ffc828}
 .socials{display:grid;gap:10px;margin-top:14px}
 .socials a{background:var(--card);color:var(--ink);text-decoration:none;border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;min-height:56px}
 .socials a span{color:var(--soft);font-weight:700;font-size:14px}
@@ -439,6 +455,25 @@ try{P=Object.assign(P,JSON.parse(localStorage.getItem('ewp3')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('ewp3',JSON.stringify(P))}catch(e){}};
 P.set=Object.assign({speed:'normal',tr:'both',auto:true,size:'n',goal:'1',sfx:true,vib:true},P.set||{});
 const TODAY=()=>new Date().toDateString(),todayN=()=>P.day&&P.day.d===TODAY()?P.day.n:0;
+P.miss=P.miss||{};P.fav=P.fav||{};P.seenB=P.seenB||null;
+const QI=()=>S.rv?S.rv[S.qi]:S.qi,QN=()=>S.rv?S.rv.length:LESSONS2[S.L].qs.length;
+const missN=()=>Object.values(P.miss).reduce((a,v)=>a+v.length,0),favN=()=>Object.keys(P.fav).length;
+function markQ(good){const L=S.L,q=QI(),m=new Set(P.miss[L]||[]);good?m.delete(q):m.add(q);if(m.size)P.miss[L]=[...m].sort((a,b)=>a-b);else delete P.miss[L];save()}
+const UNITS=()=>{let i=0;return window.COURSE.map(u=>{const a=i;i+=u.lessons.length;return{name:u.unit.replace(/^Unit \d+\s*·\s*/,''),a,b:i}})};
+const unitDone=u=>{for(let k=u.a;k<u.b;k++)if(P.best[k]==null)return false;return u.b>u.a};
+const storyFull=()=>LESSONS.some((l,i)=>(P.read[i]||[]).length>=5);
+const BADGES=[
+ ['first','🥇','First lesson','Finish your first lesson',()=>doneCount()>=1],
+ ['five','📚','5 lessons','Finish 5 lessons',()=>doneCount()>=5],
+ ['unit1','🎓','Unit 1 complete','Finish all lessons of Unit 1',()=>unitDone(UNITS()[0])],
+ ['perfect','💯','Perfect score','Get every answer right in a lesson',()=>LESSONS2.some((l,i)=>P.best[i]===l.qs.length)],
+ ['goal','🎯','Goal reached','Reach your daily goal',()=>!!P.goalHit],
+ ['streak3','🔥','3-day streak','Learn 3 days in a row',()=>(P.maxStreak||P.streak||1)>=3],
+ ['streak7','🏆','7-day streak','Learn 7 days in a row',()=>(P.maxStreak||P.streak||1)>=7],
+ ['reader','📖','First story','Read all 5 parts of a story',storyFull],
+ ['fav','⭐','Collector','Save your first favorite sentence',()=>favN()>=1],
+ ['review','🔁','No more mistakes','Correct a mistake in Review',()=>!!P.fixed]];
+function checkBadges(){const now=BADGES.filter(b=>b[4]()).map(b=>b[0]);if(P.seenB===null){P.seenB=now;save();return}const nw=now.filter(id=>!P.seenB.includes(id));if(!nw.length)return;P.seenB=now;save();const b=BADGES.find(x=>x[0]===nw[0]);const t=document.createElement('div');t.className='btoast';t.innerHTML=`<span>${b[1]}</span><div><small>New badge!</small><b>${b[2]}</b></div>`;t.onclick=()=>{t.remove();S.tab='badges';render();scrollTo(0,0)};document.body.appendChild(t);fx(true);setTimeout(()=>t.classList.add('out'),3200);setTimeout(()=>t.remove(),3700)}
 let AC=null;function fx(good){if(P.set.vib)try{navigator.vibrate&&navigator.vibrate(good?40:[60,50,60])}catch(e){}if(!P.set.sfx)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,notes=good?[[660,0],[880,.11]]:[[300,0],[220,.14]];notes.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=good?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.22,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.22);o.connect(g).connect(AC.destination);o.start(t+d);o.stop(t+d+.25)})}catch(e){}}
 const SPD=()=>({slow:.75,normal:1,fast:1.25})[P.set.speed]||1;
 function applySet(){const h=document.documentElement;h.classList.remove('tr-wo','tr-fr');if(P.set.tr!=='both')h.classList.add('tr-'+P.set.tr);document.body.style.zoom=({n:1,l:1.12,xl:1.25})[P.set.size]||1}
@@ -466,7 +501,7 @@ function nav(){
 const readCount=()=>LESSONS.reduce((a,l,i)=>a+(P.read[i]||[]).length,0);
 const doneCount=()=>Object.keys(P.best).length;
 const nextLesson=()=>{const i=LESSONS2.findIndex((_,j)=>P.best[j]==null);return i<0?0:i};
-const openLesson=i=>{S.noRes=false;S.showBest=false;S.tab='lessons';S.L=i;S.step=0;S.qi=0;S.picked=null;S.right=0;S.built=[];render();scrollTo(0,0)};
+const openLesson=i=>{S.rv=null;S.noRes=false;S.showBest=false;S.tab='lessons';S.L=i;S.step=0;S.qi=0;S.picked=null;S.right=0;S.built=[];render();scrollTo(0,0)};
 
 function wordOfDay(){
  const pool=[];LESSONS2.forEach((l,L)=>{let k=0;l.ex.forEach(x=>{if(typeof x==='string')return;k++;const m=x[0].match(/\*(.+?)\*/);if(m&&!/^(i|you|he|she|it|we|they|too)$/i.test(m[1]))pool.push({word:m[1].replace(/^./,c=>c.toUpperCase()),en:x[0],fr:x[1],wo:x[2],L,k,title:l.title})})});
@@ -477,7 +512,7 @@ function wordOfDay(){
 }
 function streak(){
  const t=new Date(),today=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate(),y=new Date(t-864e5),yest=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
- if(P.lastDay!==today){P.streak=P.lastDay===yest?(P.streak||0)+1:1;P.lastDay=today;save()}
+ if(P.lastDay!==today){P.streak=P.lastDay===yest?(P.streak||0)+1:1;P.lastDay=today;P.maxStreak=Math.max(P.maxStreak||0,P.streak);save()}
  return P.streak||1;
 }
 function hello(){const h=new Date().getHours();return h<12?['Good morning','Jàmm nga fanaane?']:h<18?['Good afternoon','Naka bëccëg gi?']:['Good evening','Naka ngoon gi?']}
@@ -512,10 +547,14 @@ function home(){
  <div class="wds">${esc(wd.en).replace(/\*(.+?)\*/g,'<em class="k">$1</em>')}</div>
  ${wd.wo?`<div class="wdwo">${esc(wd.wo)}</div>`:''}<div class="wdfr">${esc(wd.fr)}</div>
  <button class="wdlink" id="wdl">From Lesson ${wd.L+1} · ${esc(wd.title)} →</button></div>`:''}
+${missN()?`<button class="goal rvh" id="rvhome"><span class="gic">🔁</span><span class="gtx"><b>Review my mistakes</b><small>${missN()} question${missN()>1?'s':''} to practice again</small></span><span class="parr">→</span></button>`:''}
+ ${UNITS().map((u,k)=>unitDone(u)?`<button class="goal cert" data-cert="${k}"><span class="gic">📜</span><span class="gtx"><b>Unit ${k+1} certificate</b><small>You finished ${esc(u.name)}. Get your certificate!</small></span><span class="parr">→</span></button>`:'').join('')}
  <h3 class="htitle">Explore</h3>
  <div class="quick">
   <button class="qa" data-t="lessons"><span class="qi" style="background:#123d8c"><svg viewBox="0 0 24 24"><path d="M4 5h7v15H4zM13 5h7v15h-7z" fill="none" stroke="#fff" stroke-width="2"/></svg></span><b>Lessons</b><small>${LESSONS2.length} lessons</small></button>
   <button class="qa" data-t="reading"><span class="qi" style="background:#ffc828"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h10" fill="none" stroke="#0b2554" stroke-width="2.4" stroke-linecap="round"/></svg></span><b>Reading</b><small>${LESSONS.length} stories</small></button>
+  <button class="qa" data-t="favs"><span class="qi" style="background:#ff9f1c;font-size:22px">⭐</span><b>Favorites</b><small>${favN()} saved</small></button>
+  <button class="qa" data-t="badges"><span class="qi" style="background:#7b5cff;font-size:22px">🏅</span><b>Badges</b><small>${BADGES.filter(b=>b[4]()).length}/${BADGES.length} earned</small></button>
  </div>
  <div class="promo2" data-t="formation"><div class="p2top"><span class="p2tag">🎓 Formation</span><span class="parr">→</span></div><b class="p2t">Formation Anglais <em>Wolof 100%</em></b><span class="p2s">Speak English in 3 months · Ci diirup ñatti weer nga dégg Anglais ci lu gaaw</span><a class="p2wa" href="https://wa.me/221781507271" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.7A8 8 0 1 1 8.4 18.4z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.2 7.6c-.5.4-.8 1-.7 1.7.3 2.4 2.4 4.6 4.9 5.1.7.1 1.3-.2 1.7-.7l.3-.5c.1-.2 0-.5-.2-.6l-1.6-.8c-.2-.1-.4 0-.5.1l-.5.6c-1.1-.4-2-1.3-2.4-2.4l.6-.5c.2-.1.2-.3.1-.5l-.8-1.6c-.1-.2-.4-.3-.6-.2z" fill="#fff"/></svg>78 150 72 71 <small>· WhatsApp</small></a></div>`;
 }
@@ -548,28 +587,28 @@ function lessonView(){
   <audio id="aud" preload="none" src="audio/lesson-${S.L+1}.mp3"></audio>
   <p style="margin:14px 0 0;font-size:18px;font-weight:800">${esc(L.rule)}</p>${(()=>{let n=0;const card=([a,b,d])=>`<button class="ccard" data-cs="${n++}"><b>${esc(a)}</b><span>${esc(b)}</span><small>${esc(d)}</small><i class="cplay"></i></button>`;return (L.chart?`<div class="chart">${L.chart.map(card).join('')}</div>`:'')+(L.charts||[]).map(c=>`<h4 class="ctitle">${esc(c.title)}</h4><div class="chart">${c.items.map(card).join('')}</div>`).join('')})()}</div>
  <h3 style="font-size:20px;font-weight:900;margin:18px 0 10px">Examples</h3>
- <div class="list">${(()=>{let k=0;return L.ex.map(x=>{if(typeof x==='string')return `<h4 class="sec">${esc(x.slice(1))}</h4>`;const [e,f,w]=x,i=k++;return `<button class="item" data-say="${i}" style="padding:14px"><div class="num" style="width:44px;height:44px;border-radius:50%"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div><div><b style="font-size:19px">${esc(e).replace(/\*(.+?)\*/g,'<em class="k">$1</em>')}</b>${w?`<span class="wo">${esc(w)}</span>`:''}<span>${esc(f)}</span></div></button>`}).join('')})()}</div>
+ <div class="list">${(()=>{let k=0;return L.ex.map(x=>{if(typeof x==='string')return `<h4 class="sec">${esc(x.slice(1))}</h4>`;const [e,f,w]=x,i=k++;const fk=S.L+'-'+i;return `<button class="item" data-say="${i}" style="padding:14px"><span class="fav ${P.fav[fk]?'on':''}" data-fav="${fk}" role="button" aria-label="Favorite">${P.fav[fk]?'★':'☆'}</span><div class="num" style="width:44px;height:44px;border-radius:50%"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div><div><b style="font-size:19px">${esc(e).replace(/\*(.+?)\*/g,'<em class="k">$1</em>')}</b>${w?`<span class="wo">${esc(w)}</span>`:''}<span>${esc(f)}</span></div></button>`}).join('')})()}</div>
  <p class="note">Tap a sentence to hear it in English.</p>
  <button class="next exbtn" id="toEx">Exercise →</button>`;
  if(S.step===1){
-  const q=L.qs[S.qi],[type,ask]=q,ans=answerOf(q),done=S.picked!=null,ok=S.picked===true||S.picked===0;
+  const q=L.qs[QI()],[type,ask]=q,ans=answerOf(q),done=S.picked!=null,ok=S.picked===true||S.picked===0;
   let body='',title=esc(ask),hint='Choose the correct sentence.';
   if(type==='fill'){title=esc(ask).replace('___','<span class="blank">'+(done?esc(q[2][0]):'____')+'</span>');hint='Choose the missing word.'}
   if(type==='listen'){title='Listen and choose what you hear.';hint='';body+=`<button class="listen" id="lsn"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zm12.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z" fill="#111"/></svg>Play the sentence</button>`}
   if(type==='order'){title='Put the words in order.';hint='Tap the words to build the sentence.';
-   const words=ans.split(' '),pool=mix(words.map((w,i)=>i),S.L*7+S.qi),built=S.built||[];
+   const words=ans.split(' '),pool=mix(words.map((w,i)=>i),S.L*7+QI()),built=S.built||[];
    body+=`<div class="built">${built.length?built.map((wi,j)=>`<button class="chip on" data-rm="${j}" ${done?'disabled':''}>${esc(words[wi])}</button>`).join(''):'<span class="ph">Your sentence…</span>'}</div>
    <div class="pool">${pool.map(wi=>built.includes(wi)?`<span class="chip ghost">${esc(words[wi])}</span>`:`<button class="chip" data-add="${wi}" ${done?'disabled':''}>${esc(words[wi])}</button>`).join('')}</div>
    ${!done&&built.length===words.length?'<button class="next" id="chk">Check</button>':''}`;
   }else{
-   const opts=mix(q[2].map((o,i)=>i),S.L*7+S.qi);
+   const opts=mix(q[2].map((o,i)=>i),S.L*7+QI());
    body+=opts.map(i=>`<button class="opt ${done&&i===0?'good':''} ${done&&S.picked===i&&i!==0?'wrong':''}" data-o="${i}" ${done?'disabled':''}>${esc(q[2][i])}</button>`).join('');
   }
-  return steps()+`<div class="q"><div class="count">Question ${S.qi+1} of ${L.qs.length}</div><h2>${title}</h2>${hint?`<p class="hint">${hint}</p>`:''}${body}
-  ${done?`<button class="answer" id="say"><small>${ok?'Correct!':'The correct answer is:'}</small>${esc(ans)}</button><button class="next" id="qn">${S.qi<L.qs.length-1?'Next question':'See my result'}</button>`:''}</div>`;
+  return steps()+`<div class="q"><div class="count">${S.rv?'🔁 Review · ':''}Question ${S.qi+1} of ${QN()}</div><h2>${title}</h2>${hint?`<p class="hint">${hint}</p>`:''}${body}
+  ${done?`<button class="answer" id="say"><small>${ok?'Correct!':'The correct answer is:'}</small>${esc(ans)}</button><button class="next" id="qn">${S.qi<QN()-1?'Next question':'See my result'}</button>`:''}</div>`;
  }
- const n=S.showBest?(P.best[S.L]||0):S.right,t=L.qs.length,last=S.L>=LESSONS2.length-1;
- return steps()+`<div class="q score"><div class="n">${n}/${t}</div><h2 style="margin-top:12px">${n===t?'Excellent!':n>=t/2?'Good job!':'Keep practicing!'}</h2><p class="hint">${S.showBest?'Your best score for this lesson.':'Lesson '+(S.L+1)+' complete.'}</p>
+ const n=S.showBest?(P.best[S.L]||0):S.right,t=S.rv&&!S.showBest?S.rv.length:L.qs.length,last=S.L>=LESSONS2.length-1,mm=(P.miss[S.L]||[]).length;
+ return steps()+`<div class="q score"><div class="n">${n}/${t}</div><h2 style="margin-top:12px">${n===t?'Excellent!':n>=t/2?'Good job!':'Keep practicing!'}</h2><p class="hint">${S.showBest?'Your best score for this lesson.':S.rv?'Review complete.':'Lesson '+(S.L+1)+' complete.'}</p>${mm?`<button class="next rvbtn" id="rvw">🔁 Review my mistakes (${mm})</button>`:''}
  ${last?'':`<button class="next" id="nextL">Next lesson</button>`}<button class="next" id="again" style="background:var(--blue);color:#fff">Do the exercise again</button></div>`;
 }
 const STORY_ICON=['🧺','📱','🩺','🚕','🍽️','🧭','💼','📞','👗','🏫'];
@@ -644,6 +683,41 @@ function guide(){
  const st=[['📚','Lessons','Open the Lessons tab and start with Lesson 1. Listen to Prince explain in Wolof, then tap each example to hear it in English.'],['✍️','Exercise','After the lesson, tap the yellow Exercise button. Choose, fill the blank, listen, and put words in order.'],['🏆','Result','See your score at the end. You can redo the exercise any time to get a better result.'],['📖','Reading','Read short stories. Tap Listen and follow the words as they light up. Use Slow if it is too fast.'],['⭐','Word of the day','Every day a new word from the lessons appears on the home page. Turn on notifications so you never miss it.'],['🔥','Streak & goal','Open E-School every day to grow your streak, and finish your daily goal.'],['⚙️','Settings','Change the voice speed, translations, text size and more from the ⚙️ button.']];
  return `<div class="gsteps">${st.map(([i,t,d],k)=>`<div class="gstep"><span class="gnum">${i}</span><div><b>${k+1}. ${t}</b><p>${d}</p></div></div>`).join('')}</div><button class="big wide" id="gstart" style="margin-top:16px">Start learning →</button>`;
 }
+function favs(){
+ header('Favorites · Baat yi ma bëgg',()=>{S.tab='home';render();scrollTo(0,0)});
+ const ks=Object.keys(P.fav);
+ if(!ks.length)return `<div class="empty"><span>☆</span><b>No favorites yet</b><p>In a lesson, tap the ☆ star on an example to save it here.</p></div>`;
+ return `<div class="list">${ks.map(k=>{const [L,i]=k.split('-').map(Number),l=LESSONS2[L];if(!l)return'';const x=l.ex.filter(e=>typeof e!=='string')[i];if(!x)return'';const [e,f,w]=x;return `<button class="item" data-fp="${k}" style="padding:14px"><span class="fav on" data-fav="${k}" role="button">★</span><div class="num" style="width:44px;height:44px;border-radius:50%"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div><div><b style="font-size:18px">${esc(e).replace(/\*(.+?)\*/g,'<em class="k">$1</em>')}</b>${w?`<span class="wo">${esc(w)}</span>`:''}<span>${esc(f)}</span><span class="ffrom">Lesson ${L+1} · ${esc(l.title)}</span></div></button>`}).join('')}</div>`;
+}
+function badges(){
+ header('My badges · Sama badges',()=>{S.tab='home';render();scrollTo(0,0)});
+ const got=BADGES.filter(b=>b[4]()).length;
+ return `<div class="bhead"><b>${got}/${BADGES.length}</b><span>badges earned</span><span class="gbar"><i style="width:${got/BADGES.length*100}%"></i></span></div>
+ <div class="bgrid">${BADGES.map(([id,ic,t,d,ok])=>{const o=ok();return `<div class="bdg ${o?'on':''}"><span class="bic">${o?ic:'🔒'}</span><b>${t}</b><small>${d}</small></div>`}).join('')}</div>
+ ${UNITS().map((u,k)=>unitDone(u)?`<button class="next" data-cert="${k}" style="margin-top:14px">📜 Get my Unit ${k+1} certificate</button>`:'').join('')}`;
+}
+function cert(){
+ const k=S.cu||0,u=UNITS()[k];
+ header('Certificate · Unit '+(k+1),()=>{S.tab='home';render();scrollTo(0,0)});
+ return `<div class="sgc" style="padding:16px"><b style="font-size:16px">Your full name</b><input id="cname" class="cin" maxlength="40" placeholder="Write your name" value="${esc(P.name||'')}"><button class="next" id="cmake" style="margin-top:12px">Create my certificate</button></div>
+ <div id="cout" class="cout"></div>`;
+}
+function drawCert(name,k){
+ const u=UNITS()[k],c=document.createElement('canvas');c.width=1600;c.height=1130;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,1600,1130);g.addColorStop(0,'#16408f');g.addColorStop(1,'#061434');x.fillStyle=g;x.fillRect(0,0,1600,1130);
+ x.strokeStyle='#ffc828';x.lineWidth=14;x.strokeRect(40,40,1520,1050);x.lineWidth=3;x.strokeRect(70,70,1460,990);
+ x.textAlign='center';x.fillStyle='#ffc828';x.font='900 40px Nunito,sans-serif';x.fillText('E-SCHOOL · ENGLISH WITH PRINCE',800,190);
+ x.fillStyle='#fff';x.font='900 92px Nunito,sans-serif';x.fillText('Certificate',800,320);
+ x.font='700 40px Nunito,sans-serif';x.fillStyle='#c9d6f2';x.fillText('This certifies that',800,420);
+ x.fillStyle='#ffc828';let fs=96;x.font=`900 ${fs}px Nunito,sans-serif`;while(x.measureText(name).width>1300&&fs>40){fs-=4;x.font=`900 ${fs}px Nunito,sans-serif`}x.fillText(name,800,540);
+ x.fillStyle='#ffc828';x.fillRect(450,575,700,4);
+ x.fillStyle='#fff';x.font='700 44px Nunito,sans-serif';x.fillText('has successfully completed',800,670);
+ x.font='900 58px Nunito,sans-serif';x.fillText('Unit '+(k+1)+' · '+u.name,800,755);
+ x.font='700 34px Nunito,sans-serif';x.fillStyle='#c9d6f2';x.fillText('English lessons in Wolof · '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),800,830);
+ x.textAlign='left';x.fillStyle='#fff';x.font='900 38px Nunito,sans-serif';x.fillText('Prince Abdallah',170,960);x.font='700 28px Nunito,sans-serif';x.fillStyle='#c9d6f2';x.fillText('Teacher · English With Prince',170,1002);
+ x.textAlign='right';x.fillStyle='#ffc828';x.font='900 30px Nunito,sans-serif';x.fillText('Jàng Anglais Ci Yoon Wu Gaaw',1430,960);x.fillStyle='#c9d6f2';x.font='700 28px Nunito,sans-serif';x.fillText('WhatsApp 78 150 72 71',1430,1002);
+ return new Promise(r=>{const im=new Image();im.onload=()=>{x.drawImage(im,730,880,140,140);r(c)};im.onerror=()=>r(c);im.src='icon-512.png'});
+}
 function bindSettings(){
  document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{P.set[b.dataset.set]=b.dataset.v;save();applySet();render()});
  const a=$('sauto');if(a)a.onclick=()=>{P.set.auto=!P.set.auto;save();render()};
@@ -677,11 +751,17 @@ function speak(rate,btn){
 function render(){
  nav();
  const v=$('view');
- v.innerHTML=S.tab==='home'?home():S.tab==='lessons'?(S.L!=null?lessonView():lessonList()):S.tab==='reading'?(S.lesson!=null?story():reading()):S.tab==='settings'?settings():S.tab==='guide'?guide():formation();
+ v.innerHTML=S.tab==='home'?home():S.tab==='lessons'?(S.L!=null?lessonView():lessonList()):S.tab==='reading'?(S.lesson!=null?story():reading()):S.tab==='settings'?settings():S.tab==='guide'?guide():S.tab==='favs'?favs():S.tab==='badges'?badges():S.tab==='cert'?cert():formation();
  if(S.tab==='settings')bindSettings();
- on('gstart',()=>{S.tab='lessons';S.L=null;render();scrollTo(0,0)});
  v.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render();scrollTo(0,0)});
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+ on('gstart',()=>{S.tab='lessons';S.L=null;render();scrollTo(0,0)});
+ v.querySelectorAll('[data-fav]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const k=b.dataset.fav;if(P.fav[k])delete P.fav[k];else{P.fav[k]=1;fx(true)}save();render()});
+ v.querySelectorAll('[data-fp]').forEach(b=>b.onclick=()=>{const [L,i]=b.dataset.fp.split('-').map(Number),x=LESSONS2[L].ex.filter(e=>typeof e!=='string')[i];toggle(b,()=>playEn('lesson-'+(L+1)+'-ex-'+(i+1),x[0].replace(/\*/g,''),1,b))});
+ v.querySelectorAll('[data-cert]').forEach(b=>b.onclick=()=>{S.cu=+b.dataset.cert;S.tab='cert';render();scrollTo(0,0)});
+ on('cmake',async()=>{const nm=($('cname').value||'').trim();if(!nm){$('cname').focus();return}P.name=nm;save();const c=await drawCert(nm,S.cu||0),o=$('cout');c.className='cimg';o.innerHTML='';o.appendChild(c);const bt=document.createElement('button');bt.className='next';bt.style.background='#25d366';bt.style.color='#fff';bt.textContent='📤 Share my certificate';o.appendChild(bt);
+  bt.onclick=()=>c.toBlob(async bl=>{const f=new File([bl],'E-School certificate.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'E-School certificate',text:'I finished a unit on E-School! https://eschool-ew.github.io/eschool/'});return}}catch(e){return}const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='E-School certificate.png';a.click()},'image/png');fx(true)});
+ setTimeout(checkBadges,300);
  on('go',()=>openLesson(nextLesson()));
  if(S.tab==='home')notifCard();
  if(S.tab==='home'){const wd=wordOfDay();if(wd){on('wdp',()=>{const b=$('wdp');toggle(b,()=>playEn('lesson-'+(wd.L+1)+'-ex-'+wd.k,wd.en.replace(/\*/g,''),1,b))});on('wdl',()=>openLesson(wd.L))}}
@@ -696,20 +776,22 @@ function render(){
  v.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>{const L=LESSONS2[S.L],all=(L.chart||[]).concat(...(L.charts||[]).map(c=>c.items)),it=all[+b.dataset.cs],t=it[0].includes('·')?it[0].split('·')[1].trim():it[0];toggle(b,()=>playEn('lesson-'+(S.L+1)+'-c-'+(+b.dataset.cs+1),t,1,b))});
  v.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{stop();const k=+b.dataset.step;S.noRes=false;S.showBest=false;
   if(k===0){S.step=0}
-  else if(k===1){S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[]}
+  else if(k===1){S.rv=null;S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[]}
   else{if(P.best[S.L]!=null){S.step=2;S.showBest=true}else{S.noRes=true}}
   render();scrollTo(0,0)});
- on('toEx',()=>{stop();S.noRes=false;S.showBest=false;S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[];render();scrollTo(0,0)});
- const Q=S.L!=null&&S.step===1?LESSONS2[S.L].qs[S.qi]:null,qfile=()=>'lesson-'+(S.L+1)+'-q-'+(S.qi+1);
- const finish=good=>{if(good)S.right++;S.picked=good?true:false;fx(good);render();if(P.set.auto)playEn(qfile(),answerOf(Q))};
- v.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const i=+b.dataset.o;if(i===0)S.right++;S.picked=i;fx(i===0);render();if(P.set.auto)playEn(qfile(),answerOf(Q))});
+ on('toEx',()=>{stop();S.rv=null;S.noRes=false;S.showBest=false;S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[];render();scrollTo(0,0)});
+ const Q=S.L!=null&&S.step===1?LESSONS2[S.L].qs[QI()]:null,qfile=()=>'lesson-'+(S.L+1)+'-q-'+(QI()+1);
+ const finish=good=>{if(good)S.right++;S.picked=good?true:false;if(S.rv&&good)P.fixed=1;markQ(good);fx(good);render();if(P.set.auto)playEn(qfile(),answerOf(Q))};
+ v.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const i=+b.dataset.o;if(i===0)S.right++;S.picked=i;if(S.rv&&i===0)P.fixed=1;markQ(i===0);fx(i===0);render();if(P.set.auto)playEn(qfile(),answerOf(Q))});
  on('lsn',()=>{const b=$('lsn');toggle(b,()=>playEn(qfile(),answerOf(Q),1,b))});
  on('say',()=>{const b=$('say');toggle(b,()=>playEn(qfile(),answerOf(Q),1,b))});
  v.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{S.built=(S.built||[]).concat(+b.dataset.add);render()});
  v.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.built.splice(+b.dataset.rm,1);render()});
  on('chk',()=>{const w=answerOf(Q).split(' ');finish(S.built.map(i=>w[i]).join(' ')===w.join(' '))});
- on('qn',()=>{stop();S.qi++;S.picked=null;S.built=[];if(S.qi>=LESSONS2[S.L].qs.length){S.step=2;S.showBest=false;P.best[S.L]=Math.max(P.best[S.L]||0,S.right);P.day={d:TODAY(),n:todayN()+1};save()}render();scrollTo(0,0)});
- on('again',()=>{S.showBest=false;S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[];render()});
+ on('qn',()=>{stop();S.qi++;S.picked=null;S.built=[];if(S.qi>=QN()){S.step=2;S.showBest=false;if(!S.rv){P.best[S.L]=Math.max(P.best[S.L]||0,S.right);P.day={d:TODAY(),n:todayN()+1};if(P.day.n>=+P.set.goal)P.goalHit=1}save()}render();scrollTo(0,0)});
+ on('rvw',()=>{stop();S.rv=(P.miss[S.L]||[]).slice();S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[];S.showBest=false;S.noRes=false;render();scrollTo(0,0)});
+ on('rvhome',()=>{const L=+Object.keys(P.miss)[0];S.tab='lessons';S.L=L;S.rv=(P.miss[L]||[]).slice();S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[];S.showBest=false;S.noRes=false;render();scrollTo(0,0)});
+ on('again',()=>{S.rv=null;S.showBest=false;S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[];render()});
  on('nextL',()=>openLesson(S.L+1));
  v.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.lesson=+b.dataset.l;const d=P.read[S.lesson]||[];S.part=d.length<5?d.length:0;render()});
  v.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{stop();S.part=+b.dataset.p;render()});

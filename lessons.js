@@ -221,7 +221,40 @@ window.COURSE = [
    ["fill","I sleep ___ night.",["at","in","on"],"I sleep at night."],
    ["fill","See you ___! (demain)",["tomorrow","yesterday","today"],"See you tomorrow!"],
    ["listen","Today is Wednesday.",["Today is Wednesday.","Today is Tuesday.","Today is Thursday."]],
-   ["order","We rest on Sunday."]]}
+   ["order","We rest on Sunday."]]},
+ {title:"Family members", sub:"Njaboot gi · La famille",
+  rule:"Put my, your, his, her before family words: my father, her sister. Older = mak, younger = rak: my older brother, my little sister. One child, two children. Add 's to show who it belongs to: my father's name.",
+  charts:[
+   {title:"Close family · Njaboot gu jege",items:[["Family","Njaboot","Famille"],["Father","Baay","Père"],["Mother","Nday / Yaay","Mère"],["Parents","Waajur","Parents"],["Brother","Mak / rak bu góor","Frère"],["Sister","Mak / rak bu jigéen","Sœur"],["Son","Doom ju góor","Fils"],["Daughter","Doom ju jigéen","Fille"],["Child · Children","Xale","Enfant · Enfants"],["Baby","Liir","Bébé"]]},
+   {title:"Extended family · Mbokk yu sore",items:[["Grandfather","Maam ju góor","Grand-père"],["Grandmother","Maam ju jigéen","Grand-mère"],["Uncle","Nijaay / Baay ju ndaw","Oncle"],["Aunt","Umpaañ / Bàjjan","Tante"],["Cousin","Doomu nijaay / Doomu bàjjan","Cousin · Cousine"],["Nephew","Jarbaat bu góor","Neveu"],["Niece","Jarbaat bu jigéen","Nièce"]]},
+   {title:"Marriage · Sëy",items:[["Husband","Jëkër","Mari"],["Wife","Jabar","Épouse"],["Married","Kuy sëy","Marié · Mariée"],["Single","Ku sëyul","Célibataire"]]}],
+  ex:[
+   "#My family · Ma famille",
+   ["This is my *family*.","Voici ma famille.","Ñii ñoy samak njaboot."],
+   ["My *father* is a teacher.","Mon père est enseignant.","Sama baay jàngalekat la."],
+   ["My *mother* is at home.","Ma mère est à la maison.","Sama yaay moo nga ca kër ga."],
+   ["I love my *brothers* and my *sisters*.","J'aime mes frères et mes sœurs.","Dama bëgg sama mbokk yu góor yi ak yu jigéen yi."],
+   ["My *older brother* lives in Dakar.","Mon grand frère habite à Dakar.","Sama mak ju góor ji Dakar la dëkk."],
+   ["My *little sister* is ten years old.","Ma petite sœur a dix ans.","Sama rak ju jigéen ji fukki at la am."],
+   ["The *baby* is sleeping.","Le bébé dort.","Liir baa ngi nelaw."],
+   "#Grandparents, uncles and cousins · Maam, nijaay ak doomu nijaay",
+   ["My *grandmother* is very kind.","Ma grand-mère est très gentille.","Sama maam ju jigéen dafa baax lool."],
+   ["My *uncle* has three children.","Mon oncle a trois enfants.","Sama nijaay am na ñetti doom."],
+   ["My *cousin* is my best friend.","Mon cousin est mon meilleur ami.","Sama doomu nijaay mooy sama xarit benn bakkan."],
+   ["My *wife*'s name is Fatou.","Ma femme s'appelle Fatou.","Sama turu jabar Fatou la."],
+   "#Questions · Laaj yi",
+   ["Do you have *brothers* and *sisters*?","As-tu des frères et sœurs ?","Am nga ay mbokk yu góor ak yu jigéen?"],
+   ["How many *children* do you have?","Combien d'enfants as-tu ?","Ñaata doom nga am?"],
+   ["What is your *father*'s name?","Comment s'appelle ton père ?","Naka la sa baay tudd?"],
+   ["Are you *married*?","Es-tu marié(e) ?","Sëy nga?"]],
+  qs:[["choose","Your father's mother is your…",["grandmother","aunt","sister"]],
+   ["fill","My mother's brother is my ___.",["uncle","cousin","nephew"],"My mother's brother is my uncle."],
+   ["fill","I have two ___. (frères)",["brothers","sisters","sons"],"I have two brothers."],
+   ["choose","One child, two…",["children","childs","childrens"]],
+   ["fill","My uncle's son is my ___.",["cousin","nephew","brother"],"My uncle's son is my cousin."],
+   ["fill","How ___ children do you have?",["many","much","old"],"How many children do you have?"],
+   ["listen","My grandmother is very kind.",["My grandmother is very kind.","My grandfather is very kind.","My mother is very kind."]],
+   ["order","My older brother lives in Dakar."]]}
 ]}
 ];
 window.LESSONS2 = window.COURSE.flatMap(u => u.lessons.map(l => Object.assign({unit:u.unit}, l)));

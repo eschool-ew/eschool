@@ -126,6 +126,33 @@ main{padding:16px}
 .play.playing,.slow.playing{background:#ffc828;color:#0b2554}
 button.answer.playing{box-shadow:0 0 0 3px #ffc828}
 .playing{animation:pl 1.2s ease-in-out infinite}@keyframes pl{50%{filter:brightness(1.08)}}
+.lhead{position:relative;background:linear-gradient(135deg,#123d8c,#0b2554 70%);color:#fff;border-radius:22px;padding:18px 18px 16px;margin-bottom:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;overflow:hidden;box-shadow:0 10px 26px rgba(11,37,84,.25)}
+.lhead small{color:#ffc828;font-weight:800;font-size:13px}.lhead h2{font-size:30px;font-weight:900;margin:2px 0}.lhead p{margin:0;opacity:.85;font-size:14px}
+.lpct{font-size:30px;font-weight:900;color:#ffc828}
+.lbar{grid-column:1/-1;height:8px;background:rgba(255,255,255,.15);border-radius:8px;margin-top:12px;overflow:hidden}.lbar i{display:block;height:100%;background:#ffc828;border-radius:8px}
+.ubanner{display:flex;align-items:center;gap:10px;margin:6px 2px 12px}.uchip{background:#ffc828;color:#0b2554;font-weight:900;font-size:12px;border-radius:999px;padding:5px 10px}.ubanner b{font-size:18px;font-weight:900}
+.path{position:relative;display:grid;gap:12px;padding-left:0}
+.path::before{content:"";position:absolute;left:41px;top:30px;bottom:30px;width:3px;background:#2a3d66;border-radius:3px}
+.lrow{position:relative;display:flex;align-items:center;gap:14px;background:#fff;color:#0b2554;border-radius:20px;padding:14px 14px 14px 12px;text-align:start;width:100%;box-shadow:0 1px 0 #d7deea,0 4px 14px rgba(11,37,84,.08)}
+.lnum{position:relative;z-index:1;width:50px;height:50px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;font-size:19px;background:#e8eefb;color:#123d8c;border:3px solid #fff;box-shadow:0 0 0 2px #d7deea}
+.lrow.done .lnum{background:#12a150;color:#fff;box-shadow:0 0 0 2px #12a150}
+.lrow.isnext{box-shadow:0 0 0 3px #ffc828,0 8px 20px rgba(255,200,40,.25)}.lrow.isnext .lnum{background:#ffc828;color:#0b2554;box-shadow:0 0 0 2px #ffc828}
+.lbody{flex:1;min-width:0}.lbody b{display:block;font-size:17px;font-weight:900}.lbody small{display:block;color:#5570a0;font-size:13.5px;margin-top:1px}
+.lmeta{display:flex;align-items:center;gap:8px;margin-top:8px}
+.tag{font-style:normal;font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;background:#eef2f8;color:#5570a0}.tag.ok{background:#dcf5e6;color:#0b7a3b}.tag.go{background:#ffc828;color:#0b2554}
+.mini{flex:1;height:6px;border-radius:6px;background:#e5ebf5;overflow:hidden;max-width:110px}.mini i{display:block;height:100%;background:#12a150}
+.chev{font-size:28px;font-weight:900;color:#b5c2db;flex:none;padding-left:2px}
+.sgrid{display:grid;gap:12px}
+.scard{display:flex;align-items:center;gap:14px;background:#fff;color:#0b2554;border-radius:20px;padding:12px 14px 12px 12px;text-align:start;width:100%;box-shadow:0 1px 0 #d7deea,0 4px 14px rgba(11,37,84,.08)}
+.sic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:30px;flex:none}
+.sbody{flex:1;min-width:0}.sbody b{display:block;font-size:17px;font-weight:900}.sbody small{display:block;color:#5570a0;font-size:13px}
+.dots{display:flex;align-items:center;gap:5px;margin-top:8px}.dots i{width:18px;height:6px;border-radius:6px;background:#e5ebf5}.dots i.on{background:#ffc828}.dots em{font-style:normal;font-size:12px;font-weight:800;color:#5570a0;margin-left:6px}
+.scard.done .dots i{background:#12a150}.scard.done .dots em{color:#0b7a3b}
+.lic{position:relative;z-index:1;width:58px;height:58px;border-radius:16px;flex:none;display:grid;place-items:center;font-size:30px;border:3px solid #fff;box-shadow:0 0 0 1px #e1e7f2}
+.lrow.isnext .lic{box-shadow:0 0 0 2px #ffc828}
+.lbadge{position:absolute;right:-7px;bottom:-7px;width:24px;height:24px;border-radius:50%;background:#12a150;color:#fff;font-style:normal;font-size:13px;font-weight:900;display:grid;place-items:center;border:2px solid #fff}
+.lno{display:block;font-size:12px;font-weight:800;color:#8a9bbd;letter-spacing:.3px}
+.lrow.isnext .lno{color:#b07d00}.lrow.done .lno{color:#0b7a3b}
 .wdrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .wdplay{width:46px;height:46px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
 .wds{font-size:18px;font-weight:700;margin-top:4px}
@@ -403,13 +430,20 @@ function home(){
 }
 function answerOf(q){return q[0]==='fill'?q[3]:q[0]==='choose'?q[2][0]:q[1]}
 function mix(arr,seed){const a=arr.slice();let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.length>1&&a.every((v,i)=>v===arr[i]))a.push(a.shift());return a}
+const LBG=['#ffe7a3','#d8e6ff','#d6f5e3','#ffe0c7','#e3dcff','#d4f1ff','#ffd8ec','#fff0b3'];
 function lessonList(){
  header();
- let html=`<h2 style="font-size:28px;font-weight:900;margin:4px 0 4px">Lessons</h2><p class="note">Listen to Prince in Wolof, study the examples, then do the exercise.</p>`,i=0;
- if(!LESSONS2.length)html+=`<div class="word"><h3>Coming soon</h3><div>Prince's first lessons are being added. Come back soon!</div></div>`;
- for(const u of window.COURSE){
-  html+=`<h3 class="unit">${esc(u.unit)}</h3><div class="list">`+u.lessons.map(l=>{const k=i++,b=P.best[k];return `<button class="item" data-les="${k}"><div class="num" style="${b!=null?'background:var(--ok)':''}">${b!=null?'✓':k+1}</div><div style="flex:1"><b>${esc(l.title)}</b><span>${esc(l.sub)}${b!=null?' · exercise '+b+'/'+l.qs.length:' · '+l.qs.length+' questions'}</span></div></button>`}).join('')+`</div>`;
- }
+ const tot=LESSONS2.length,done=doneCount(),nx=nextLesson(),pct=tot?Math.round(done/tot*100):0;
+ let html=`<section class="lhead"><div><small>My progress</small><h2>Lessons</h2><p>${done} of ${tot} lessons done</p></div><div class="lpct">${pct}%</div><div class="lbar"><i style="width:${pct}%"></i></div></section>`,i=0;
+ if(!tot)html+=`<div class="wcard"><h3>Coming soon</h3><div>Prince's first lessons are being added.</div></div>`;
+ window.COURSE.forEach((u,ui)=>{
+  html+=`<div class="ubanner"><span class="uchip">Unit ${ui+1}</span><b>${esc(u.unit.replace(/^Unit \d+\s*·\s*/,''))}</b></div><div class="path">`+u.lessons.map(l=>{const k=i++,b=P.best[k],isDone=b!=null,isNext=k===nx&&!isDone,q=l.qs.length;
+   return `<button class="lrow ${isDone?'done':''} ${isNext?'isnext':''}" data-les="${k}">
+    <span class="lic" style="background:${LBG[k%LBG.length]}">${l.icon||'📘'}${isDone?'<i class="lbadge">✓</i>':''}</span>
+    <span class="lbody"><span class="lno">Lesson ${k+1}</span><b>${esc(l.title)}</b><small>${esc(l.sub||'')}</small>
+     <span class="lmeta">${isDone?`<em class="tag ok">★ ${b}/${q}</em><i class="mini"><i style="width:${Math.round(b/q*100)}%"></i></i>`:isNext?`<em class="tag go">▶ Start here</em>`:`<em class="tag">${q} questions</em>`}</span></span>
+    <span class="chev">›</span></button>`}).join('')+`</div>`;
+ });
  return html;
 }
 function steps(){const L=['Lesson','Exercise','Result'];return `<div class="stepper" role="tablist">${L.map((t,i)=>`<button class="st ${i<S.step?'done':i===S.step?'cur':''}" data-step="${i}" aria-label="${t}"><span class="dot">${i<S.step?'✓':i+1}</span><small>${t}</small></button>${i<2?`<i class="ln ${i<S.step?'done':''}"></i>`:''}`).join('')}</div>${S.noRes?`<div class="nores">📭 No result yet. Defal exercise bi ba noppi!</div>`:''}`}
@@ -446,11 +480,18 @@ function lessonView(){
  return steps()+`<div class="q score"><div class="n">${n}/${t}</div><h2 style="margin-top:12px">${n===t?'Excellent!':n>=t/2?'Good job!':'Keep practicing!'}</h2><p class="hint">${S.showBest?'Your best score for this lesson.':'Lesson '+(S.L+1)+' complete.'}</p>
  ${last?'':`<button class="next" id="nextL">Next lesson</button>`}<button class="next" id="again" style="background:var(--blue);color:#fff">Do the exercise again</button></div>`;
 }
+const STORY_ICON=['🧺','📱','🩺','🚕','🍽️','🧭','💼','📞','👗','🏫'];
+const STORY_BG=['#ffe7a3','#d8e6ff','#ffd9d9','#fff0b3','#ffe0c7','#d6f5e3','#e3dcff','#d4f1ff','#ffd8ec','#dfe9ff'];
 function reading(){
  header();
- return `<h2 style="font-size:28px;font-weight:900;margin:4px 0 4px">Reading</h2><p class="note">Each story has 5 parts. Listen, read, then learn the key words.</p>
- <div class="list">${LESSONS.map((l,i)=>{const n=(P.read[i]||[]).length;return `<button class="item" data-l="${i}"><div class="num">${i+1}</div><div style="flex:1"><b>${esc(l.title)}</b><span>${l.level} · ${n}/5 parts</span><div class="bar"><i style="width:${n*20}%"></i></div></div></button>`}).join('')}</div>
- <p class="note">Sample stories. Prince's own stories and audio will be added here.</p>`;
+ const parts=readCount(),tot=LESSONS.length*5,pct=Math.round(parts/tot*100),fin=LESSONS.filter((_,i)=>(P.read[i]||[]).length>=5).length;
+ return `<section class="lhead rhead"><div><small>Reading · Jàng</small><h2>Stories</h2><p>${fin} of ${LESSONS.length} stories finished</p></div><div class="lpct">${pct}%</div><div class="lbar"><i style="width:${pct}%"></i></div></section>
+ <p class="note">Each story has 5 parts. Listen, follow the words, learn the key words.</p>
+ <div class="sgrid">${LESSONS.map((l,i)=>{const n=(P.read[i]||[]).length;return `<button class="scard ${n>=5?'done':''}" data-l="${i}">
+  <span class="sic" style="background:${STORY_BG[i%STORY_BG.length]}">${STORY_ICON[i]||'📖'}</span>
+  <span class="sbody"><b>${esc(l.title)}</b><small>${esc(l.level)} · 5 parts · ${l.words.length} key words</small>
+   <span class="dots">${[0,1,2,3,4].map(p=>`<i class="${(P.read[i]||[]).includes(p)?'on':''}"></i>`).join('')}<em>${n>=5?'✓ Finished':n?n+'/5 read':'New'}</em></span></span>
+  <span class="chev">›</span></button>`}).join('')}</div>`;
 }
 function story(){
  const L=LESSONS[S.lesson],p=S.part,done=P.read[S.lesson]||[];

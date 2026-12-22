@@ -292,7 +292,27 @@ window.COURSE = [
    ["fill","___ color is your phone?",["What","Who","Where"],"What color is your phone?"],
    ["choose","Weex = ?",["White","Black","Grey"]],
    ["listen","Her dress is red.",["Her dress is red.","Her dress is white.","His car is red."]],
-   ["order","His car is white."]]}
+   ["order","His car is white."]]},
+ {title:"Possessive adjectives", sub:"Sama, sa, sunu… · Les adjectifs possessifs",
+  rule:"Put my, your, his, her, its, our, their before a noun: my phone, our teacher. His is for a man, her is for a woman, its is for an animal or a thing. They never change: my shoe, my shoes.",
+  charts:[{title:"Possessive adjectives · Sama, sa, sunu…",items:[["My","Sama","Mon · Ma · Mes"],["Your","Sa","Ton · Ta · Tes"],["His","Yëfëm (góor)","Son · Sa · Ses (à lui)"],["Her","Yëfëm (jigéen)","Son · Sa · Ses (à elle)"],["Its","Yëfëm (li amul xel)","Son · Sa · Ses"],["Our","Sunu","Notre · Nos"],["Your","Séen","Votre · Vos"],["Their","Séen (ñoom)","Leur · Leurs"]]}],
+  ex:[
+   ["*My* shoes are new.","Mes chaussures sont neuves.","Samay dall da ñoo bees."],
+   ["*Your* English is very good.","Ton anglais est très bon.","Sa àngale dëgër na lool."],
+   ["*His* brother works in Touba.","Son frère travaille à Touba.","Mbokkam ma Touba lay liggéeye."],
+   ["*Her* phone is on the table.","Son téléphone est sur la table.","Jóllasoom mi ngi ci kaw cempataŋ gi."],
+   ["The dog is in *its* house.","Le chien est dans sa maison.","Xaj bi moo ngi ci këram."],
+   ["*Our* teacher is from Dakar.","Notre professeur vient de Dakar.","Sunu jàngalekat bi Dakar la dëkk."],
+   ["*Your* class starts at eight o'clock.","Votre cours commence à huit heures.","Séen jáng mi juróom ñatti waxtu lay door."],
+   ["*Their* car is very old.","Leur voiture est très vieille.","Ñoom séen ndaamar ga dafa màggat lool."]],
+  qs:[["fill","___ shoes are new. (Samay)",["My","Your","Our"],"My shoes are new."],
+   ["fill","Fatou has a phone. ___ phone is on the table.",["Her","His","Its"],"Her phone is on the table."],
+   ["fill","Moussa has a brother. ___ brother works in Touba.",["His","Her","Their"],"His brother works in Touba."],
+   ["fill","We have a teacher. ___ teacher is from Dakar.",["Our","Their","Your"],"Our teacher is from Dakar."],
+   ["fill","The dog is in ___ house.",["its","his","her"],"The dog is in its house."],
+   ["choose","Séen (ñoom) = ?",["Their","Our","My"]],
+   ["listen","Your English is very good.",["Your English is very good.","Our English is very good.","Their English is very good."]],
+   ["order","Their car is very old."]]}
 ]}
 ];
 window.LESSONS2 = window.COURSE.flatMap(u => u.lessons.map(l => Object.assign({unit:u.unit}, l)));

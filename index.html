@@ -484,8 +484,10 @@ const BADGES=[
  ['reader','📖','First story','Read all 5 parts of a story',storyFull],
  ['fav','⭐','Collector','Save your first favorite sentence',()=>favN()>=1],
  ['review','🔁','No more mistakes','Correct a mistake in Review',()=>!!P.fixed]];
-function checkBadges(){const now=BADGES.filter(b=>b[4]()).map(b=>b[0]);if(P.seenB===null){P.seenB=now;save();return}const nw=now.filter(id=>!P.seenB.includes(id));if(!nw.length)return;P.seenB=now;save();const b=BADGES.find(x=>x[0]===nw[0]);const el=document.createElement('div');el.className='btoast';el.innerHTML=`<span>${b[1]}</span><div><small>${t('New badge!')}</small><b>${t(b[2])}</b></div>`;el.onclick=()=>{el.remove();S.tab='badges';render();scrollTo(0,0)};document.body.appendChild(el);fx(true);setTimeout(()=>el.classList.add('out'),3200);setTimeout(()=>el.remove(),3700)}
-let AC=null;function fx(good){if(P.set.vib)try{navigator.vibrate&&navigator.vibrate(good?40:[60,50,60])}catch(e){}if(!P.set.sfx)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,notes=good?[[660,0],[880,.11]]:[[300,0],[220,.14]];notes.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=good?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.22,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.22);o.connect(g).connect(AC.destination);o.start(t+d);o.stop(t+d+.25)})}catch(e){}}
+function checkBadges(){const now=BADGES.filter(b=>b[4]()).map(b=>b[0]);if(P.seenB===null){P.seenB=now;save();return}const nw=now.filter(id=>!P.seenB.includes(id));if(!nw.length)return;P.seenB=now;save();const b=BADGES.find(x=>x[0]===nw[0]);const el=document.createElement('div');el.className='btoast';el.innerHTML=`<span>${b[1]}</span><div><small>${t('New badge!')}</small><b>${t(b[2])}</b></div>`;el.onclick=()=>{el.remove();S.tab='badges';render();scrollTo(0,0)};document.body.appendChild(el);sfx('complete');setTimeout(()=>el.classList.add('out'),3200);setTimeout(()=>el.remove(),3700)}
+const SFX={};['correct','wrong','complete'].forEach(k=>{try{const a=new Audio('audio/sfx/'+k+'.mp3');a.preload='auto';a.volume=.8;SFX[k]=a}catch(e){}});
+function sfx(k){if(!P.set.sfx)return;try{const a=SFX[k];a.currentTime=0;a.play().catch(()=>{})}catch(e){}}
+function fx(good){if(P.set.vib)try{navigator.vibrate&&navigator.vibrate(good?40:[60,50,60])}catch(e){}sfx(good?'correct':'wrong')}
 const SPD=()=>({slow:.75,normal:1,fast:1.25})[P.set.speed]||1;
 function applySet(){const h=document.documentElement;h.setAttribute('data-theme',P.set.theme==='light'?'light':'dark');h.setAttribute('dir',P.set.lang==='ar'?'rtl':'ltr');h.setAttribute('lang',P.set.lang||'en');const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=P.set.theme==='light'?'#eef2f8':'#0b2554';h.classList.remove('tr-wo','tr-fr');if(P.set.tr!=='both')h.classList.add('tr-'+P.set.tr);document.body.style.zoom=({n:1,l:1.12,xl:1.25})[P.set.size]||1}
 const APPV='1.0';
@@ -803,7 +805,7 @@ function render(){
  v.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{S.built=(S.built||[]).concat(+b.dataset.add);render()});
  v.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.built.splice(+b.dataset.rm,1);render()});
  on('chk',()=>{const w=answerOf(Q).split(' ');finish(S.built.map(i=>w[i]).join(' ')===w.join(' '))});
- on('qn',()=>{stop();S.qi++;S.picked=null;S.built=[];if(S.qi>=QN()){S.step=2;S.showBest=false;if(!S.rv){P.best[S.L]=Math.max(P.best[S.L]||0,S.right);P.day={d:TODAY(),n:todayN()+1};if(P.day.n>=+P.set.goal)P.goalHit=1}save()}render();scrollTo(0,0)});
+ on('qn',()=>{stop();S.qi++;S.picked=null;S.built=[];if(S.qi>=QN()){S.step=2;S.showBest=false;sfx('complete');if(!S.rv){P.best[S.L]=Math.max(P.best[S.L]||0,S.right);P.day={d:TODAY(),n:todayN()+1};if(P.day.n>=+P.set.goal)P.goalHit=1}save()}render();scrollTo(0,0)});
  on('rvw',()=>{stop();S.rv=(P.miss[S.L]||[]).slice();S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[];S.showBest=false;S.noRes=false;render();scrollTo(0,0)});
  on('rvhome',()=>{const L=+Object.keys(P.miss)[0];S.tab='lessons';S.L=L;S.rv=(P.miss[L]||[]).slice();S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[];S.showBest=false;S.noRes=false;render();scrollTo(0,0)});
  on('again',()=>{S.rv=null;S.showBest=false;S.step=1;S.qi=0;S.picked=null;S.right=0;S.built=[];render()});

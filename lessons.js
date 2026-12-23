@@ -313,6 +313,30 @@ window.COURSE = [
    ["choose","Kañ = ?",["When","Where","Who"]],
    ["listen","Whose phone is this?",["Whose phone is this?","Where is the phone?","Who is on the phone?"]],
    ["order","When is your birthday?"]]}
+]},
+{unit:"Unit 2 · My world", lessons:[
+ {title:"Places in town", sub:"Bërëp yi · Les lieux",
+  rule:"Use at for a place where you do something: at the market, at the bank. Use in for inside a building or area: in a factory, in town. Use on for a surface or line: on the beach, on the street.",
+  charts:[{title:"Places in town · Bërëp yi",items:[["Market","Marché",""],["Shop","Boutique",""],["Bakery","Boulangerie",""],["Bank","Banque",""],["Pharmacy","Pharmacie",""],["Hospital","Hôpital",""],["Airport","Aéroport",""],["Court","Tribunal",""],["Mosque","Mosquée",""],["Church","Église",""],["Town hall","Mairie",""],["Bus station","Gare routière",""],["Train station","Gare",""],["School","École",""],["Post office","Poste",""],["Prison","Prison",""],["Hotel","Hôtel",""],["Restaurant","Restaurant",""],["Bridge","Pont",""],["Stadium","Stade",""],["Factory","Usine",""],["Company","Entreprise",""],["Sea","Mer",""],["Beach","Plage",""],["Street","Rue",""]]}],
+  ex:[
+   ["I buy fish at the *market*.","J'achète du poisson au marché.","Jënd naa jën ca ja ba."],
+   ["The *bakery* opens at six.","La boulangerie ouvre à six heures.","Fuur bi 6h lay ubbi."],
+   ["My brother works at the *bank*.","Mon frère travaille à la banque.","Sama mbokk mu góor mi bànk lay liggéeye."],
+   ["I need medicine from the *pharmacy*.","J'ai besoin de médicaments à la pharmacie.","Dama soxla ay garab ci farmasi bi."],
+   ["We pray at the *mosque* on Friday.","Nous prions à la mosquée le vendredi.","Dañuy julli ca jumaa ja bésu àjjuma."],
+   ["The *bus station* is near the *market*.","La gare routière est près du marché.","Fi bus yiy taxaw jege na ja ba."],
+   ["My father works in a *factory*.","Mon père travaille dans une usine.","Sama baay ci ab usine lay liggéeye."],
+   ["We walk on the *beach* in the evening.","Nous marchons sur la plage le soir.","Bu ngoonee dañuy dox ci tefes gi."],
+   ["Where is the *hospital*?","Où est l'hôpital ?","Ana opitaal bi?"],
+   ["The *stadium* is full today.","Le stade est plein aujourd'hui.","Staad bi dafa fees tay."]],
+  qs:[["fill","I buy fish at the ___.",["market","bank","airport"],"I buy fish at the market."],
+   ["fill","I need medicine from the ___.",["pharmacy","bakery","stadium"],"I need medicine from the pharmacy."],
+   ["choose","Where do you buy bread?",["At the bakery","At the post office","At the bridge"]],
+   ["fill","We walk ___ the beach in the evening.",["on","at","in"],"We walk on the beach in the evening."],
+   ["fill","My father works ___ a factory.",["in","on","at"],"My father works in a factory."],
+   ["choose","Usine = ?",["Factory","Company","Shop"]],
+   ["listen","Where is the hospital?",["Where is the hospital?","Where is the hotel?","Where is the school?"]],
+   ["order","The bus station is near the market."]]}
 ]}
 ];
 window.LESSONS2 = window.COURSE.flatMap(u => u.lessons.map(l => Object.assign({unit:u.unit}, l)));

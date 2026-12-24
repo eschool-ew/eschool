@@ -146,6 +146,7 @@
             
         </activity>
 
+        <activity android:name=".CrashActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
         <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" />
 
         <activity android:name="com.google.androidbrowserhelper.trusted.WebViewFallbackActivity"

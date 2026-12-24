@@ -30,7 +30,20 @@ public class LauncherActivity
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+        if (CrashLog.file(this).exists()) {
+            super.onCreate(savedInstanceState);
+            startActivity(new android.content.Intent(this, CrashActivity.class));
+            finish();
+            return;
+        }
+        try {
+            super.onCreate(savedInstanceState);
+        } catch (Throwable t) {
+            CrashLog.save(this, t);
+            startActivity(new android.content.Intent(this, CrashActivity.class));
+            finish();
+            return;
+        }
         // Setting an orientation crashes the app due to the transparent background on Android 8.0
         // Oreo and below. We only set the orientation on Oreo and above. This only affects the
         // splash screen and Chrome will still respect the orientation.
@@ -40,6 +53,11 @@ public class LauncherActivity
         } else {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
         }
+    }
+
+    @Override
+    protected boolean shouldLaunchImmediately() {
+        return !CrashLog.file(this).exists();
     }
 
     @Override

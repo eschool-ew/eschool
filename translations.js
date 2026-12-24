@@ -449,7 +449,6 @@ window.TRL={
 "Prends soin de toi !": "¡Cuídate!",
 "Les adjectifs": "Los adjetivos",
 "Long ↔ Court": "Largo ↔ Corto",
-"Grand (de taille)": "Alto",
 "Loin ↔ Près": "Lejos ↔ Cerca",
 "Rapide ↔ Lent": "Rápido ↔ Lento",
 "Gros ↔ Maigre": "Gordo ↔ Flaco",
@@ -465,9 +464,7 @@ window.TRL={
 "Modeste ↔ Fier": "Modesto ↔ Orgulloso",
 "Heureux ↔ Triste": "Feliz ↔ Triste",
 "En colère ↔ Calme": "Enfadado ↔ Tranquilo",
-"Fatigué": "Cansado",
 "Affamé ↔ Rassasié": "Hambriento ↔ Saciado",
-"Assoiffé": "Sediento",
 "Plein ↔ Vide": "Lleno ↔ Vacío",
 "Mon village est loin de la ville.": "Mi pueblo está lejos de la ciudad.",
 "Cette route est longue, mais cette route-là est courte.": "Esta carretera es larga, pero aquella es corta.",
@@ -478,7 +475,10 @@ window.TRL={
 "Le fleuve est large, mais le chemin est étroit.": "El río es ancho, pero el camino es estrecho.",
 "La montagne est haute, mais le mur est bas.": "La montaña es alta, pero el muro es bajo.",
 "Notre voisin est poli et modeste.": "Nuestro vecino es educado y modesto.",
-"Le seau est plein, mais la bouteille est vide.": "El cubo está lleno, pero la botella está vacía."
+"Le seau est plein, mais la bouteille est vide.": "El cubo está lleno, pero la botella está vacía.",
+"Grand ↔ Petit (de taille)": "Alto ↔ Bajo",
+"Fatigué ↔ Actif": "Cansado ↔ Activo",
+"Assoiffé ↔ Désaltéré": "Sediento ↔ Sin sed"
 },
 "ar": {
 "Avant midi": "قبل الظهر",
@@ -929,7 +929,6 @@ window.TRL={
 "Prends soin de toi !": "اعتنِ بنفسك!",
 "Les adjectifs": "الصفات",
 "Long ↔ Court": "طويل ↔ قصير",
-"Grand (de taille)": "طويل القامة",
 "Loin ↔ Près": "بعيد ↔ قريب",
 "Rapide ↔ Lent": "سريع ↔ بطيء",
 "Gros ↔ Maigre": "سمين ↔ نحيف",
@@ -945,9 +944,7 @@ window.TRL={
 "Modeste ↔ Fier": "متواضع ↔ متكبر",
 "Heureux ↔ Triste": "سعيد ↔ حزين",
 "En colère ↔ Calme": "غاضب ↔ هادئ",
-"Fatigué": "متعب",
 "Affamé ↔ Rassasié": "جائع ↔ شبعان",
-"Assoiffé": "عطشان",
 "Plein ↔ Vide": "ممتلئ ↔ فارغ",
 "Mon village est loin de la ville.": "قريتي بعيدة عن المدينة.",
 "Cette route est longue, mais cette route-là est courte.": "هذا الطريق طويل، لكن ذلك الطريق قصير.",
@@ -958,7 +955,10 @@ window.TRL={
 "Le fleuve est large, mais le chemin est étroit.": "النهر عريض، لكن الدرب ضيق.",
 "La montagne est haute, mais le mur est bas.": "الجبل عالٍ، لكن الجدار منخفض.",
 "Notre voisin est poli et modeste.": "جارنا مهذب ومتواضع.",
-"Le seau est plein, mais la bouteille est vide.": "الدلو ممتلئ، لكن الزجاجة فارغة."
+"Le seau est plein, mais la bouteille est vide.": "الدلو ممتلئ، لكن الزجاجة فارغة.",
+"Grand ↔ Petit (de taille)": "طويل ↔ قصير",
+"Fatigué ↔ Actif": "متعب ↔ نشيط",
+"Assoiffé ↔ Désaltéré": "عطشان ↔ مرتوٍ"
 },
 "it": {
 "Avant midi": "Prima di mezzogiorno",
@@ -1409,7 +1409,6 @@ window.TRL={
 "Prends soin de toi !": "Abbi cura di te!",
 "Les adjectifs": "Gli aggettivi",
 "Long ↔ Court": "Lungo ↔ Corto",
-"Grand (de taille)": "Alto",
 "Loin ↔ Près": "Lontano ↔ Vicino",
 "Rapide ↔ Lent": "Veloce ↔ Lento",
 "Gros ↔ Maigre": "Grasso ↔ Magro",
@@ -1425,9 +1424,7 @@ window.TRL={
 "Modeste ↔ Fier": "Modesto ↔ Orgoglioso",
 "Heureux ↔ Triste": "Felice ↔ Triste",
 "En colère ↔ Calme": "Arrabbiato ↔ Calmo",
-"Fatigué": "Stanco",
 "Affamé ↔ Rassasié": "Affamato ↔ Sazio",
-"Assoiffé": "Assetato",
 "Plein ↔ Vide": "Pieno ↔ Vuoto",
 "Mon village est loin de la ville.": "Il mio villaggio è lontano dalla città.",
 "Cette route est longue, mais cette route-là est courte.": "Questa strada è lunga, ma quella è corta.",
@@ -1438,6 +1435,9 @@ window.TRL={
 "Le fleuve est large, mais le chemin est étroit.": "Il fiume è largo, ma il sentiero è stretto.",
 "La montagne est haute, mais le mur est bas.": "La montagna è alta, ma il muro è basso.",
 "Notre voisin est poli et modeste.": "Il nostro vicino è educato e modesto.",
-"Le seau est plein, mais la bouteille est vide.": "Il secchio è pieno, ma la bottiglia è vuota."
+"Le seau est plein, mais la bouteille est vide.": "Il secchio è pieno, ma la bottiglia è vuota.",
+"Grand ↔ Petit (de taille)": "Alto ↔ Basso",
+"Fatigué ↔ Actif": "Stanco ↔ Attivo",
+"Assoiffé ↔ Désaltéré": "Assetato ↔ Dissetato"
 }
 };

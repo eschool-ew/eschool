@@ -392,8 +392,8 @@ nav button:active .pill{transform:scale(.94)}
 </style>
 <nav><div id="nav"></div></nav>
 
-<script src="lessons.js?v=202612232155"></script>
-<script src="translations.js?v=202612232155"></script>
+<script src="lessons.js?v=202612241024"></script>
+<script src="translations.js?v=202612241024"></script>
 <script>
 {
 const LESSONS2=window.LESSONS2;
@@ -821,7 +821,8 @@ EN.addEventListener('ended',clearMark);
 EN.addEventListener('ended',()=>{if(DQ){const q=DQ;setTimeout(()=>{if(DQ===q){q.i++;dlgNext()}},450)}});
 function mark(btn){if(!btn)return;curBtn=btn;btn.classList.add('playing');if(btn.dataset.txt)btn.textContent='❚❚ Pause'}
 function toggle(btn,fn){if(btn&&btn.classList.contains('playing')){stop();return}fn()}
-function playEn(file,fallback,rate,btn){stop();mark(btn);EN.src='audio/en/'+file+'.mp3';EN.playbackRate=(rate||1)*SPD();EN.play().catch(()=>{clearMark();tts(fallback,(rate||1)*SPD())})}
+const AV=((document.querySelector('script[src*="lessons.js"]')||{}).src||'').split('v=')[1]||'1';
+function playEn(file,fallback,rate,btn){stop();mark(btn);EN.src='audio/en/'+file+'.mp3?v='+AV;EN.playbackRate=(rate||1)*SPD();EN.play().catch(()=>{clearMark();tts(fallback,(rate||1)*SPD())})}
 function tts(t,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\//g,','));u.lang='en-US';u.rate=.9*rate;speechSynthesis.speak(u)}catch(e){}}
 function speak(rate,btn){
  const spans=[...document.querySelectorAll('#story .w')],times=TIMING[(S.lesson+1)+'-'+(S.part+1)]||[];

@@ -391,7 +391,29 @@ window.COURSE = [
    ["fill","The river is wide, but the path is ___.",["narrow","long","fat"],"The river is wide, but the path is narrow."],
    ["listen","The mountain is high, but the wall is low.",["The mountain is high, but the wall is low.","The mountain is low, but the wall is high.","The river is high, but the wall is low."]],
    ["choose","The opposite of polite is…",["impolite","modest","calm"]],
-   ["order","My village is far from the city."]]}
+   ["order","My village is far from the city."]]},
+ {title:"At home", sub:"Jumtukaayi kër · À la maison",
+  rule:"Use There is for one thing and There are for many things: There is a mirror. There are two chairs. Use in for rooms (in the kitchen) and on for surfaces (on the shelf, on the mattress).",
+  charts:[{title:"Around the house · Yisi biir kër gi",items:[["Bedroom", "Chambre", ""],["Kitchen", "Cuisine", ""],["Bathroom", "Salle de bain", ""],["Toilet", "Toilettes", ""],["Living room", "Salon", ""],["Courtyard", "Cour", ""],["Garden", "Jardin", ""],["Roof", "Toit", ""],["Floor", "Sol", ""],["Stairs", "Escalier", ""],["Gate", "Portail", ""],["Chair", "Chaise", ""],["Sofa", "Canapé", ""],["Mat", "Natte", ""],["Carpet", "Tapis", ""],["Wardrobe", "Armoire", ""],["Shelf", "Étagère", ""],["Mirror", "Miroir", ""],["Lamp", "Lampe", ""],["Television", "Télévision", ""],["Pillow", "Oreiller", ""],["Blanket", "Couverture", ""],["Mattress", "Matelas", ""],["Curtain", "Rideau", ""],["Fridge", "Réfrigérateur", ""],["Stove", "Cuisinière", ""],["Pot", "Marmite", ""],["Plate", "Assiette", ""],["Spoon", "Cuillère", ""],["Broom", "Balai", ""],["Soap", "Savon", ""],["Tap", "Robinet", ""],["Key", "Clé", ""]]}],
+  ex:[
+   ["The *pot* is on the *stove* in the *kitchen*.", "La marmite est sur la cuisinière dans la cuisine.", "Marmet bi mi ngi ci gaas bi ci waañ bi."],
+   ["My *pillow* and *blanket* are on the *mattress*.", "Mon oreiller et ma couverture sont sur le matelas.", "Sama njegenaay ak sama mbalaan ñoo ngi ci matlaa bi."],
+   ["Put the *plates* on the *shelf*.", "Mets les assiettes sur l'étagère.", "Tegal palaat yi ci kaw etaaseer bi."],
+   ["Our *courtyard* has a mango tree.", "Notre cour a un manguier.", "Sunu ëtt bi am na garabu màngo."],
+   ["Lock the *gate* with the *key*.", "Ferme le portail avec la clé.", "Tëjël buntu bi ak caabi ji."],
+   ["The *television* is in the *living room*.", "La télévision est dans le salon.", "Tele bi moo ngi ci saal bi."],
+   ["There is a *mirror* in the *bedroom*.", "Il y a un miroir dans la chambre.", "Neek bi am na seetu."],
+   ["The juice is in the *fridge*.", "Le jus est dans le réfrigérateur.", "Jus bi mi ngi ci firigoo bi."],
+   ["Sweep the *floor* with the *broom*.", "Balaie le sol avec le balai.", "Baleel peroon bi ci bale gi."],
+   ["There is *soap* next to the *tap*.", "Il y a du savon à côté du robinet.", "Saabu mi ngi ci wetu robina bi."]],
+  qs:[["choose","Where do you cook?",["In the kitchen","In the bedroom","In the garden"]],
+   ["fill","There ___ a mirror in the bedroom.",["is","are","am"],"There is a mirror in the bedroom."],
+   ["fill","Put the plates ___ the shelf.",["on","in","at"],"Put the plates on the shelf."],
+   ["choose","Balai = ?",["Broom","Blanket","Stove"]],
+   ["fill","Lock the gate with the ___.",["key","soap","pot"],"Lock the gate with the key."],
+   ["choose","What do you put on your mattress?",["A pillow and a blanket","A stove and a pot","A tap and soap"]],
+   ["listen","The juice is in the fridge.",["The juice is in the fridge.","The juice is on the shelf.","The rice is in the fridge."]],
+   ["order","The television is in the living room."]]}
 ]}
 ];
 window.LESSONS2 = window.COURSE.flatMap(u => u.lessons.map(l => Object.assign({unit:u.unit}, l)));

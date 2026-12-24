@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" translate="no" class="notranslate">
+<html lang="en" data-theme="dark" translate="no" class="notranslate" style="color-scheme:dark">
 <head>
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
@@ -8,6 +8,9 @@
 <meta name="claude:search" content="E-School EW, an English With Prince learning app. Learners follow English lessons explained in Wolof, hear example sentences in a clear English voice, and finish each lesson with a short exercise with full-sentence answers. It also has reading stories with word-by-word highlighting and a WhatsApp contact for the course. Dark blue, grey and yellow phone-app design.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b2554">
+<meta name="color-scheme" content="dark light">
+<meta name="supported-color-schemes" content="dark light">
+<meta name="darkreader-lock">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
@@ -517,7 +520,7 @@ const SFX={};['correct','wrong','complete'].forEach(k=>{try{const a=new Audio('a
 function sfx(k){if(!P.set.sfx)return;try{const a=SFX[k];a.currentTime=0;a.play().catch(()=>{})}catch(e){}}
 function fx(good){if(P.set.vib)try{navigator.vibrate&&navigator.vibrate(good?40:[60,50,60])}catch(e){}sfx(good?'correct':'wrong')}
 const SPD=()=>({slow:.75,normal:1,fast:1.25})[P.set.speed]||1;
-function applySet(){const h=document.documentElement;h.setAttribute('data-theme',P.set.theme==='light'?'light':'dark');h.setAttribute('dir',P.set.lang==='ar'?'rtl':'ltr');h.setAttribute('lang',P.set.lang||'en');const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=P.set.theme==='light'?'#eef2f8':'#0b2554';h.classList.remove('tr-wo','tr-fr');if(P.set.tr!=='both')h.classList.add('tr-'+P.set.tr);document.body.style.zoom=({n:1,l:1.12,xl:1.25})[P.set.size]||1}
+function applySet(){const h=document.documentElement;h.setAttribute('data-theme',P.set.theme==='light'?'light':'dark');h.style.colorScheme=P.set.theme==='light'?'light':'dark';h.setAttribute('dir',P.set.lang==='ar'?'rtl':'ltr');h.setAttribute('lang',P.set.lang||'en');const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=P.set.theme==='light'?'#eef2f8':'#0b2554';h.classList.remove('tr-wo','tr-fr');if(P.set.tr!=='both')h.classList.add('tr-'+P.set.tr);document.body.style.zoom=({n:1,l:1.12,xl:1.25})[P.set.size]||1}
 const APPV='1.0';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);

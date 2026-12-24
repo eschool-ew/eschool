@@ -369,7 +369,29 @@ window.COURSE = [
    ["fill","That ___ be a difficult job.",["must","have","is"],"That must be a difficult job."],
    ["choose","How do you end a conversation politely?",["It was really nice talking to you.","Give me your seat.","I came to Dakar."]],
    ["listen","I'd love to visit it one day.",["I'd love to visit it one day.","I love to visit it every day.","I'd like to live there one day."]],
-   ["order","It was really nice talking to you."]]}
+   ["order","It was really nice talking to you."]]},
+ {title:"Adjectives", sub:"Melo yi · Les adjectifs",
+  rule:"An adjective describes a noun. In English it comes before the noun (a tall camel) or after to be (The camel is tall). Adjectives never take an s: two tall camels, not talls.",
+  charts:[{title:"Opposites · Melo yu juuyoo",items:[["Long ↔ Short", "Lu gudd ↔ Lu gàtt", "Long ↔ Court"],["Tall", "Lu njool", "Grand (de taille)"],["Far ↔ Near", "Lu sore ↔ Lu jege", "Loin ↔ Près"],["Fast ↔ Slow", "Lu gaaw ↔ Lu yeex", "Rapide ↔ Lent"],["Fat ↔ Skinny", "Ku ponkal ↔ Ku sew", "Gros ↔ Maigre"],["Wet ↔ Dry", "Lu tooy ↔ Lu wow", "Mouillé ↔ Sec"],["Heavy ↔ Light", "Lu diis ↔ Lu woyof", "Lourd ↔ Léger"],["Big ↔ Small", "Lu rëy ↔ Lu ndaw", "Grand ↔ Petit"],["Wide ↔ Narrow", "Lu yaatu ↔ Lu xat", "Large ↔ Étroit"],["Tight ↔ Loose", "Lu xat ↔ Lu yëmbax", "Serré ↔ Ample"],["Dark ↔ Bright", "Lu lëndëm ↔ Lu leer", "Sombre ↔ Clair"],["High ↔ Low", "Lu kawe ↔ Lu suufe", "Haut ↔ Bas"],["Important ↔ Unimportant", "Lu am solo ↔ Lu ñàkk solo", "Important ↔ Sans importance"],["Polite ↔ Impolite", "Ku yaru ↔ Ku reew", "Poli ↔ Impoli"],["Modest ↔ Proud", "Ku woyof ↔ Ku sagal", "Modeste ↔ Fier"],["Happy ↔ Sad", "Ku bég ↔ Ku tiis", "Heureux ↔ Triste"],["Angry ↔ Calm", "Ku mer ↔ Ku dal", "En colère ↔ Calme"],["Tired", "Ku sonn", "Fatigué"],["Hungry ↔ Full", "Ku xiif ↔ Ku suur", "Affamé ↔ Rassasié"],["Thirsty", "Ku mar", "Assoiffé"],["Full ↔ Empty", "Lu fees ↔ Lu jeex", "Plein ↔ Vide"]]}],
+  ex:[
+   ["My village is *far* from the city.", "Mon village est loin de la ville.", "Sama dëkk dafa soreek taax mi."],
+   ["This road is *long*, but that road is *short*.", "Cette route est longue, mais cette route-là est courte.", "Tali bii dafa gudd, waaye tali bee dafa gàtt."],
+   ["The camel is very *tall*.", "Le chameau est très grand.", "Giléem gi dafa njool."],
+   ["The horse is *fat*, but the goat is *skinny*.", "Le cheval est gros, mais la chèvre est maigre.", "Fas wi dafa ponkal, waaye bëy wi dafa sew."],
+   ["The towel is *wet*, but the sand is *dry*.", "La serviette est mouillée, mais le sable est sec.", "Morso bi dafa tooy, waaye suuf si dafa wow."],
+   ["The sack is *heavy*, but the bottle is *light*.", "Le sac est lourd, mais la bouteille est légère.", "Saaku bi dafa diis, waaye bidon bi dafa woyof."],
+   ["The river is *wide*, but the path is *narrow*.", "Le fleuve est large, mais le chemin est étroit.", "Dex gi dafa yaatu, waaye yoon wi dafa xat."],
+   ["The mountain is *high*, but the wall is *low*.", "La montagne est haute, mais le mur est bas.", "Moontaañ bi dafa kawe, waaye miir bi dafa suufe."],
+   ["Our neighbour is *polite* and *modest*.", "Notre voisin est poli et modeste.", "Sunu dëkkandoo bi dafa yaru ta woyof."],
+   ["The bucket is *full*, but the bottle is *empty*.", "Le seau est plein, mais la bouteille est vide.", "Siwo bi fees na, waaye bidon bi dafa jeex."]],
+  qs:[["choose","The opposite of heavy is…",["light","wide","wet"]],
+   ["fill","The bucket is ___. There is no water in it.",["empty","full","high"],"The bucket is empty. There is no water in it."],
+   ["choose","Choose the correct sentence.",["She has two tall camels.","She has two talls camels.","She has camels tall two."]],
+   ["choose","Mouillé = ?",["Wet","Dry","Wide"]],
+   ["fill","The river is wide, but the path is ___.",["narrow","long","fat"],"The river is wide, but the path is narrow."],
+   ["listen","The mountain is high, but the wall is low.",["The mountain is high, but the wall is low.","The mountain is low, but the wall is high.","The river is high, but the wall is low."]],
+   ["choose","The opposite of polite is…",["impolite","modest","calm"]],
+   ["order","My village is far from the city."]]}
 ]}
 ];
 window.LESSONS2 = window.COURSE.flatMap(u => u.lessons.map(l => Object.assign({unit:u.unit}, l)));

@@ -549,7 +549,7 @@ function wordOfDay(){
  if(!pool.length)return null;
  const t=new Date(),day=Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5);
  const order=mix(pool.map((_,i)=>i),2026);
- return pool[order[day%pool.length]];
+ return Object.assign({voice:day%2===1?'m':'f'},pool[order[day%pool.length]]);
 }
 function streak(){
  const t=new Date(),today=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate(),y=new Date(t-864e5),yest=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
@@ -847,7 +847,7 @@ function render(){
  setTimeout(checkBadges,300);
  on('go',()=>openLesson(nextLesson()));
  if(S.tab==='home')notifCard();
- if(S.tab==='home'){const wd=wordOfDay();if(wd){on('wdp',()=>{const b=$('wdp');toggle(b,()=>playEn('lesson-'+(wd.L+1)+'-ex-'+wd.k,wd.en.replace(/\*/g,''),1,b))});on('wdl',()=>openLesson(wd.L))}}
+ if(S.tab==='home'){const wd=wordOfDay();if(wd){on('wdp',()=>{const b=$('wdp');toggle(b,()=>playEn('wod/'+wd.voice+'-'+(wd.L+1)+'-'+wd.k,wd.en.replace(/\*/g,''),1,b))});on('wdl',()=>openLesson(wd.L))}}
  v.querySelectorAll('[data-les]').forEach(b=>b.onclick=()=>openLesson(+b.dataset.les));
  bindDialogue(v);
  v.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>toggle(b,()=>playEn('lesson-'+(S.L+1)+'-ex-'+(+b.dataset.say+1),LESSONS2[S.L].ex.filter(x=>typeof x!=='string')[+b.dataset.say][0].replace(/\*/g,''),1,b)));

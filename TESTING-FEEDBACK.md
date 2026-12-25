@@ -6,6 +6,7 @@ Used to answer Google's production-access questions. Closed test started 24–25
 |---|---|---|
 | 25 Dec | The phone's back button closed the app from any screen | Back now goes one screen back; only Home closes the app. |
 | Dec | Suggested greetings that change with the time of day, in English and Wolof | Home now greets by time: Good morning (Jàmm nga fanaane?), Good afternoon (Naka bëccëg gi?), Good evening (Naka ngoon gi?), Good night (Naka guddi gi?). |
+| 25 Dec | On a phone without Google Chrome, the app opened inside another browser (with its address bar) | Version 1.0.4 opens E-School inside the app itself when Chrome is missing (WebView fallback). |
 | 25 Dec | Tapped "Allow" for notifications, but they stayed blocked (phone-level block) | App now explains how to allow notifications in phone settings (EN/FR/ES/IT/AR). |
 | 25 Dec | On one phone, the app sometimes closes on first open, then works | Under investigation; Android vitals monitored. |
 

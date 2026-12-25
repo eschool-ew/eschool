@@ -13,4 +13,5 @@ jobs:
           node-version: '20'
       - run: node .github/scripts/word-of-the-day.js
         env:
+          DIAG: "1"
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}

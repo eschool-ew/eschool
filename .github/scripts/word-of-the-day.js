@@ -25,3 +25,10 @@ console.log(JSON.stringify(body, null, 1));
 if (process.argv.includes('--dry')) process.exit(0);
 fetch('https://api.onesignal.com/notifications', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Key ' + process.env.ONESIGNAL_REST_API_KEY }, body: JSON.stringify(body) })
   .then(async r => { const txt = await r.text(); console.log(r.status, txt); if (!r.ok) process.exit(1); });
+
+// Diagnostics (no secrets printed): how many devices OneSignal knows and whether they can receive pushes
+if (process.argv.includes('--diag') || process.env.DIAG) {
+  fetch('https://onesignal.com/api/v1/players?app_id=d6ede7fb-8d6e-4b94-b106-c5bf7f562321&limit=50', { headers: { 'Authorization': 'Key ' + process.env.ONESIGNAL_REST_API_KEY } })
+    .then(async r => { const j = await r.json().catch(() => ({})); console.log('DIAG status', r.status, 'total', j.total_count);
+      (j.players || []).forEach(p => console.log('DIAG device', p.device_type, 'types', p.notification_types, 'invalid', p.invalid_identifier, 'created', new Date(p.created_at * 1000).toISOString(), 'last', new Date(p.last_active * 1000).toISOString(), 'model', p.device_model, 'hasToken', !!p.identifier)); if (j.errors) console.log('DIAG errors', JSON.stringify(j.errors)); });
+}

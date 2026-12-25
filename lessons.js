@@ -24,7 +24,7 @@ window.COURSE = [
    ["How is your *day*?","Comment se passe ta journée ?","Naka sa bisu tey?"],
    ["It is going well.","Ça se passe bien.","Mu ngi neex de."],
    ["How was your *night*?","Comment s'est passée ta nuit ?","Naka nga fanaanee?"],
-   ["It was good.","C'était bien.","Mu ngi neex."],
+   ["It was good.","C'était bien.","Jàmm rekk kay."],
    "#Showing your feelings · Exprimer ses sentiments",
    ["I miss you.","Tu me manques.","Namm naa la de."],
    ["I miss you *more*.","Tu me manques encore plus.","Maa la gën a namm."],

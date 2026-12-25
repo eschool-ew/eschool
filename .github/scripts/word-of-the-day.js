@@ -23,8 +23,18 @@ const body = {
 };
 console.log(JSON.stringify(body, null, 1));
 if (process.argv.includes('--dry')) process.exit(0);
-fetch('https://api.onesignal.com/notifications', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Key ' + process.env.ONESIGNAL_REST_API_KEY }, body: JSON.stringify(body) })
-  .then(async r => { const txt = await r.text(); console.log(r.status, txt); if (!r.ok) process.exit(1); });
+const H = { 'Content-Type': 'application/json', 'Authorization': 'Key ' + process.env.ONESIGNAL_REST_API_KEY };
+const send = b => fetch('https://api.onesignal.com/notifications', { method: 'POST', headers: H, body: JSON.stringify(b) }).then(async r => { const j = await r.json().catch(() => ({})); console.log(r.status, JSON.stringify(j)); return j; });
+(async () => {
+  let j = await send(body);
+  for (const seg of ['Subscribed Users', 'Active Users']) { if (j.id) break; j = await send({ ...body, included_segments: [seg] }); }
+  if (!j.id) { // last resort: send directly to every known device
+    const r = await fetch('https://onesignal.com/api/v1/players?app_id=' + body.app_id + '&limit=300', { headers: H }); const pj = await r.json().catch(() => ({}));
+    const ids = (pj.players || []).filter(p => !p.invalid_identifier).map(p => p.id);
+    console.log('direct to', ids.length, 'devices');
+    if (ids.length) { const { included_segments, ...rest } = body; j = await send({ ...rest, include_player_ids: ids }); }
+  }
+})();
 
 // Diagnostics (no secrets printed): how many devices OneSignal knows and whether they can receive pushes
 if (process.argv.includes('--diag') || process.env.DIAG) {

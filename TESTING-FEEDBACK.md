@@ -5,7 +5,7 @@ Used to answer Google's production-access questions. Closed test started 24–25
 |---|---|---|
 | 24 Dec | App closed immediately on launch (Samsung S23 Ultra, Android 17) | Added in-app crash reporter (1.0.1); fixed code shrinking (1.0.2) and a missing Android component (1.0.3). App opens on all phones. |
 | 24–25 Dec | Address bar showed at the top of the app | Added Google Play signing keys to the website's Digital Asset Links; app now opens full screen. |
-| 25 Dec | A tester pointed out that "It was good." had the wrong Wolof in Lesson 1 (Greetings) | Corrected to "Jàmm rekk kay." |
+| 25 Dec | Prince corrected the Wolof for "It was good." in Lesson 1 | Corrected to "Jàmm rekk kay." |
 | 25 Dec | Phone back button closed the app from any screen | Back now goes one screen back; only Home closes the app. |
 | 25 Dec | Word-of-the-day notifications were not arriving | Fixed the notification audience; daily notification now delivered (08:07). |
 | 25 Dec | A tester tapped "Allow" but notifications stayed blocked (phone-level block) | App now shows a clear message explaining how to allow notifications in phone settings (EN/FR/ES/IT/AR). |

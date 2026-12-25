@@ -564,7 +564,18 @@ function streak(){
  if(P.lastDay!==today){P.streak=P.lastDay===yest?(P.streak||0)+1:1;P.lastDay=today;P.maxStreak=Math.max(P.maxStreak||0,P.streak);save()}
  return P.streak||1;
 }
-function hello(){const h=new Date().getHours();return h<12?[t('Good morning'),'Jàmm nga fanaane?']:h<18?[t('Good afternoon'),'Naka bëccëg gi?']:[t('Good evening'),'Naka ngoon gi?']}
+// Greeting times (24-hour phone time). Change only the "from" hour to move a greeting.
+const GREETINGS=[
+ {from:6,en:'Good morning',wo:'Jàmm nga fanaane?'},
+ {from:12,en:'Good afternoon',wo:'Naka bëccëg gi?'},
+ {from:17,en:'Good evening',wo:'Naka ngoon gi?'},
+ {from:19.5,en:'Good evening',wo:'Naka guddi gi?'}
+];
+function hello(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,g=GREETINGS.filter(x=>h>=x.from).pop()||GREETINGS[GREETINGS.length-1];return [t(g.en),g.wo]}
+// Change the greeting by itself while the app is open, or when the user comes back to it
+function refreshHello(){const a=document.querySelector('.hgreet h1'),b=document.querySelector('.hgreet p');if(!a||!b)return;const [hi,wo]=hello(),x=hi+'! 👋',y=wo+' · '+MOTTO;if(a.textContent!==x)a.textContent=x;if(b.textContent!==y)b.textContent=y}
+setInterval(refreshHello,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshHello()});
 function notifCard(){
  const c=document.getElementById('ncard');if(!c)return;const OS=window.__os;
  if(!('Notification' in window)||Notification.permission!=='default'){c.hidden=true;return}

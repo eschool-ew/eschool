@@ -834,7 +834,23 @@ function speak(rate,btn){
  const tick=()=>{if(EN.paused||EN.ended){hi(-1);return}let k=-1;for(let j=0;j<times.length;j++)if(EN.currentTime>=times[j])k=j;hi(k);timer=requestAnimationFrame(tick)};
  EN.onplaying=()=>{cancelAnimationFrame(timer);tick()};EN.onended=()=>hi(-1);
 }
-function render(){
+
+/* Android back button: go back one screen instead of closing the app */
+let HB=false,IGN=false;
+function goBack(){stop();
+ if(S.tab==='lessons'&&S.L!=null){if(S.step>0){S.step=0;S.qi=0;S.picked=null}else S.L=null}
+ else if(S.tab==='reading'&&S.lesson!=null)S.lesson=null;
+ else if(S.tab==='guide')S.tab='settings';
+ else if(S.tab==='settings')S.tab=S.prev||'home';
+ else S.tab='home';
+ if(S.tab==='home'){S.L=null;S.lesson=null}
+ render();scrollTo(0,0)}
+function syncHist(){const home=S.tab==='home';
+ if(!home&&!HB){try{history.pushState({eschool:1},'')}catch(e){}HB=true}
+ else if(home&&HB){HB=false;IGN=true;try{history.back()}catch(e){IGN=false}}}
+addEventListener('popstate',()=>{if(IGN){IGN=false;return}HB=false;if(S.tab!=='home')goBack()});
+function render(){renderCore();syncHist()}
+function renderCore(){
  nav();
  const v=$('view');
  v.innerHTML=S.tab==='home'?home():S.tab==='lessons'?(S.L!=null?lessonView():lessonList()):S.tab==='reading'?(S.lesson!=null?story():reading()):S.tab==='settings'?settings():S.tab==='guide'?guide():S.tab==='favs'?favs():S.tab==='badges'?badges():S.tab==='cert'?cert():formation();

@@ -220,7 +220,7 @@ button.answer.playing{box-shadow:0 0 0 3px #ffc828}
 .bar i{display:block;height:100%;background:var(--ok);border-radius:9px}
 .parts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:4px 0 14px}
 .parts button{position:relative;height:58px;border-radius:14px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);color:rgba(255,255,255,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;transition:transform .15s}.parts button small{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}.parts button b{font-size:21px;font-weight:900}.parts button i{position:absolute;top:-7px;right:-6px;width:20px;height:20px;border-radius:50%;background:#ffc828;color:#111;font-style:normal;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
-.parts button.seen{border-color:#ffc828;color:#ffc828;background:rgba(255,200,40,.08)}.parts button.on{background:#ffc828;border-color:#ffc828;color:#111;box-shadow:0 4px 14px rgba(255,200,40,.45);transform:translateY(-2px)}
+.parts button.seen{border-color:#ffc828;color:#ffc828;background:rgba(255,200,40,.08)}.parts button.done{border-color:#22c55e;color:#4ade80;background:rgba(34,197,94,.12)}.parts button.done i{background:#22c55e;color:#fff}.parts button.on{background:#ffc828;border-color:#ffc828;color:#111;box-shadow:0 4px 14px rgba(255,200,40,.45);transform:translateY(-2px)}
 
 .story{background:var(--card);border-radius:20px;padding:20px;font-size:21px;line-height:1.75;font-weight:600}
 .story .w{border-radius:6px;padding:0 2px;transition:background .1s}
@@ -732,10 +732,10 @@ function reading(){
   <span class="chev">›</span></button>`}).join('')}</div>`;
 }
 function story(){
- const L=LESSONS[S.lesson],p=S.part,done=P.read[S.lesson]||[];P.vis=P.vis||{};const vis=P.vis[S.lesson]=P.vis[S.lesson]||[];if(!vis.includes(p)){vis.push(p);save()}
+ const L=LESSONS[S.lesson],p=S.part,done=P.read[S.lesson]||[];
  header(L.title,()=>{stop();S.lesson=null;render()});
  const words=L.parts[p].split(' ');
- return `<div class="parts">${L.parts.map((_,i)=>`<button data-p="${i}" class="${i===p?'on':''} ${(done.includes(i)||vis.includes(i))?'seen':''}"><small>${t('Part')}</small><b>${i+1}</b>${(done.includes(i)||vis.includes(i))&&i!==p?'<i>✓</i>':''}</button>`).join('')}</div>
+ return `<div class="parts">${L.parts.map((_,i)=>`<button data-p="${i}" class="${i===p?'on':''} ${done.includes(i)?'done':''}"><small>${t('Part')}</small><b>${i+1}</b>${done.includes(i)&&i!==p?'<i>✓</i>':''}</button>`).join('')}</div>
  <div class="story" id="story">${words.map((w,i)=>`<span class="w" data-i="${i}">${esc(w)}</span>`).join(' ')}</div>
  <div class="ctrl"><button class="play" id="play" data-txt="${t('▶ Listen')}">${t('▶ Listen')}</button><button class="slow" id="slow" data-txt="${t('Slow')}">${t('Slow')}</button></div>
  ${(()=>{const has=STORY_WO.includes((S.lesson+1)+'-'+(p+1));return `<div class="player swo ${has?'':'soon'}"><button id="ap" class="pbtn" aria-label="Play Prince's Wolof explanation"><svg viewBox="0 0 24 24" width="24" height="24"><path id="apIcon" d="M7 4l13 8-13 8z" fill="#111"/></svg></button><div style="flex:1"><div style="font-weight:800">🎙️ ${t('Prince explains in Wolof')}</div><div class="track"><i id="apBar"></i></div><div class="time" id="apTime">${has?t('Tap play to listen'):t('Audio coming soon')}</div><div class="skp"><button class="skb" data-skip="-10" aria-label="Back 10 seconds">⟲ 10s</button><button class="skb" data-skip="10" aria-label="Forward 10 seconds">10s ⟳</button></div></div></div><audio id="aud" preload="none" ${has?`src="audio/story-${S.lesson+1}-${p+1}.mp3"`:''}></audio>`})()}

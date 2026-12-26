@@ -339,7 +339,7 @@ window.COURSE = [
    ["order","The bus station is near the market."]]},
  {title:"A conversation at the bus stop", sub:"Waxtaan wu xew ca arrêt bus ba · Une conversation à l'arrêt de bus",
   rule:"In this dialogue you learn polite requests, the past tense, How long have you been…?, must for guessing, comparing (calmer) and I'd love to….",
-  scene:{icon:"🚏",title:"A conversation at the bus stop",text:"Moussa is waiting for the bus in Dakar. He meets Awa."},
+  scene:{icon:"🚌",title:"A conversation at the bus stop",text:"Moussa is waiting for the bus in Dakar. He meets Awa."},
   people:[{name:"Moussa",icon:"👨🏾"},{name:"Awa",icon:"👩🏾"}],
   charts:[{title:"Useful phrases · Baat yu am solo",items:[["Excuse me, is this seat free?","Excusez-moi, cette place est libre ?",""],["By the way","Au fait",""],["How long have you been…?","Depuis combien de temps… ?",""],["That must be…","Ça doit être…",""],["I'd love to…","J'adorerais…",""],["Take care!","Prends soin de toi !",""]]}],
   ex:[

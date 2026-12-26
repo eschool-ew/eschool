@@ -446,7 +446,37 @@ window.COURSE = [
    ["fill","After dinner, I wash the ___.",["dishes","shower","pyjamas"],"After dinner, I wash the dishes."],
    ["choose","Faire la sieste = ?",["Take a nap","Take a taxi","Take a shower"]],
    ["listen","Let's have dinner together.",["Let's have dinner together.","Let's have lunch together.","It's time for dinner."]],
-   ["order","I comb my hair in front of the mirror."]]}
+   ["order","I comb my hair in front of the mirror."]]},
+ {title:"At the market", sub:"Ca ja ba · Au marché",
+  rule:"In this dialogue you learn how to buy at the market: ask for help, ask the price, bargain (Can you lower the price?), say what you take (I'll take…) and count money (altogether, change).",
+  scene:{icon:"🍅",title:"At the market",text:"Oulymata goes to the market to buy tomatoes and onions from Samba."},
+  people:[{name:"Samba",icon:"👨🏾"},{name:"Oulymata",icon:"👩🏾"}],
+  charts:[{title:"Useful phrases · Baat yu am solo",items:[["Can I help you?", "Je peux vous aider ?", ""],["I'm looking for…", "Je cherche…", ""],["What is the price of…?", "Quel est le prix de… ?", ""],["per kilo", "le kilo", ""],["too expensive", "trop cher", ""],["Can you lower the price?", "Vous pouvez baisser le prix ?", ""],["last price", "dernier prix", ""],["I'll take…", "Je prends…", ""],["Anything else?", "Autre chose ?", ""],["cheap", "pas cher", ""],["altogether", "en tout", ""],["change", "la monnaie", ""]]}],
+  ex:[
+   ["Good afternoon, madam. Can I *help* you?", "Bonjour, madame. Je peux vous aider ?", "Nuyu naa la, soxna si. Loo bëggoon?", 0],
+   ["Yes, please. I'm *looking for* tomatoes and onions.", "Oui, s'il vous plaît. Je cherche des tomates et des oignons.", "Waaw, jàpp ci. Man de tamaate ak soble laay wër.", 1],
+   ["These tomatoes are very *fresh*. They came this morning.", "Ces tomates sont très fraîches. Elles sont arrivées ce matin.", "Tamaate jii ju bees tàq la. Ci suba la fi ñëw.", 0],
+   ["What is the *price* of the tomatoes?", "Quel est le prix des tomates ?", "Lu tamaate ji di jar nak?", 1],
+   ["Eight hundred francs *per kilo*.", "Huit cents francs le kilo.", "Kilo bi 800f lay jar.", 0],
+   ["Oh, that's too *expensive*! Can you *lower the price*?", "Oh, c'est trop cher ! Vous pouvez baisser le prix ?", "Ah, loolu moom seer na de! Ndax man nga wàññi njëg gi?", 1],
+   ["For you, seven hundred. That's my *last price*.", "Pour vous, sept cents. C'est mon dernier prix.", "Defal naa la ko 700f. Foofu la njëg gi yam nak.", 0],
+   ["OK, *I'll take* two kilos.", "D'accord, je prends deux kilos.", "Baax na, ñaari kilo laay jël.", 1],
+   ["Good choice! Do you need *anything else*?", "Bon choix ! Vous voulez autre chose ?", "Li nga jël baax na! Ndax da ngaa bëggaat leneen?", 0],
+   ["Yes, one kilo of onions, please.", "Oui, un kilo d'oignons, s'il vous plaît.", "Waaw, benn kilo soble, su manee nekk.", 1],
+   ["Onions are *cheap* today: four hundred francs.", "Les oignons ne sont pas chers aujourd'hui : quatre cents francs.", "Soble moom yomb na tay: 400f lay jar.", 0],
+   ["Perfect. How much is it *altogether*?", "Parfait. Ça fait combien en tout ?", "Kon mat na. Lépp-lépp ñaata la?", 1],
+   ["Eighteen hundred francs.", "Mille huit cents francs.", "1800f la.", 0],
+   ["Here is two thousand.", "Voici deux mille.", "Am 2000f mi ngi nii.", 1],
+   ["Thank you. Here is your *change*: two hundred francs.", "Merci. Voici votre monnaie : deux cents francs.", "Jërëjëf. Sa weccit a ngi nii: 200f yi.", 0],
+   ["Thank you. See you *next week*!", "Merci. À la semaine prochaine !", "Jërëjëf. Ba beneen ayu-bés!", 1]],
+  qs:[["fill","I'm ___ for tomatoes and onions.",["looking","seeing","watching"],"I'm looking for tomatoes and onions."],
+   ["choose","How do you ask the seller to make it cheaper?",["Can you lower the price?","Can I help you?","See you next week!"]],
+   ["fill","Eight hundred francs ___ kilo.",["per","for","by"],"Eight hundred francs per kilo."],
+   ["choose","The opposite of expensive is…",["cheap","fresh","last"]],
+   ["fill","OK, I'll ___ two kilos.",["take","took","taking"],"OK, I'll take two kilos."],
+   ["choose","La monnaie = ?",["change","price","kilo"]],
+   ["listen","How much is it altogether?",["How much is it altogether?","How much is one kilo?","How many kilos do you want?"]],
+   ["order","Do you need anything else?"]]}
 ]}
 ];
 window.LESSONS2 = window.COURSE.flatMap(u => u.lessons.map(l => Object.assign({unit:u.unit}, l)));

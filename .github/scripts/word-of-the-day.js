@@ -8,7 +8,7 @@ const LESSONS2 = ctx.window.LESSONS2;
 function mix(arr, seed) { const a = arr.slice(); let x = seed * 9301 + 49297; for (let i = a.length - 1; i > 0; i--) { x = (x * 9301 + 49297) % 233280; const j = Math.floor(x / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if (a.length > 1 && a.every((v, i) => v === arr[i])) a.push(a.shift()); return a; }
 
 const pool = [];
-LESSONS2.forEach((l, L) => { if (l.nowod) return; let k = 0; l.ex.forEach(x => { if (typeof x === 'string') return; k++; const m = x[0].match(/\*(.+?)\*/); if (m && !/^(i|you|he|she|it|we|they|too|so|on|up)$/i.test(m[1])) pool.push({ word: m[1].replace(/^./, c => c.toUpperCase()), en: x[0].replace(/\*/g, ''), wo: x[2], L, title: l.title }); }); });
+LESSONS2.forEach((l, L) => { if (l.nowod) return; let k = 0; l.ex.forEach(x => { if (typeof x === 'string') return; k++; const m = x[0].match(/\*(.+?)\*/); if (m && !/^(i|you|he|she|it|we|they|too|so|on|up|oh|to|by)$/i.test(m[1])) pool.push({ word: m[1].replace(/^./, c => c.toUpperCase()), en: x[0].replace(/\*/g, ''), wo: x[2], L, title: l.title }); }); });
 if (!pool.length) { console.log('No words yet'); process.exit(0); }
 const t = new Date(), day = Math.floor(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()) / 864e5);
 const wd = pool[mix(pool.map((_, i) => i), 2026)[day % pool.length]];

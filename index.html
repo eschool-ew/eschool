@@ -653,7 +653,7 @@ function confetti(n,rain){const box=document.createElement('div');box.className=
  for(let i=0;i<n;i++){const e=document.createElement('i');const a=Math.random()*Math.PI*2,d=90+Math.random()*160;e.style.cssText=`background:${C[i%C.length]};left:${rain?Math.random()*100:50}%;--x:${Math.cos(a)*d}px;--y:${rain?0:Math.sin(a)*d-80}px;--r:${Math.random()*720-360}deg;animation-delay:${rain?Math.random()*.6:0}s;width:${6+Math.random()*6}px;height:${8+Math.random()*8}px`;box.appendChild(e)}
  document.body.appendChild(box);setTimeout(()=>box.remove(),2600)}
 function celebrate(good){const q=document.querySelector('.q');if(!q)return;q.classList.remove('pop','shake');void q.offsetWidth;q.classList.add(good?'pop':'shake');if(good)confetti(S.streak>=3?44:26)}
-function askT(a){if(a==='Choose the correct sentence.')return t(a);let m=a.match(/^(.*) = \?$/);if(m)return trF(m[1])+' = ?';m=a.match(/^(.*)\(([^()]*[^\d()][^()]*)\)$/);if(m&&!/^[A-Za-z0-9 :.,'-]+$/.test(m[2]))return m[1]+'('+trF(m[2])+')';return a}
+function askT(a){if(a==='Choose the correct sentence.')return 'Tànnal wax ji jub.';let m=a.match(/^(.*) = \?$/);if(m)return trF(m[1])+' = ?';m=a.match(/^(.*)\(([^()]*[^\d()][^()]*)\)$/);if(m&&!/^[A-Za-z0-9 :.,'-]+$/.test(m[2]))return m[1]+'('+trF(m[2])+')';return a}
 function answerOf(q){return q[0]==='fill'?q[3]:q[0]==='choose'?q[2][0]:q[1]}
 function mix(arr,seed){const a=arr.slice();let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.length>1&&a.every((v,i)=>v===arr[i]))a.push(a.shift());return a}
 const LBG=['#ffe7a3','#d8e6ff','#d6f5e3','#ffe0c7','#e3dcff','#d4f1ff','#ffd8ec','#fff0b3'];

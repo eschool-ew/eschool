@@ -689,10 +689,10 @@ function lessonView(){
  <button class="next exbtn" id="toEx">${t('Exercise →')}</button>`;
  if(S.step===1){
   const q=L.qs[QI()],[type,ask]=q,ans=answerOf(q),done=S.picked!=null,ok=S.picked===true||S.picked===0;
-  let body='',title=esc(askT(ask)),hint=t('Choose the correct sentence.');if(ask==='Choose the correct sentence.')hint='';
+  let body='',title=esc(askT(ask)),hint='Tànnal wax ji jub.';if(ask==='Choose the correct sentence.')hint='';
   if(type==='fill'){title=esc(askT(ask)).replace('___','<span class="blank">'+(done?esc(q[2][0]):'____')+'</span>');hint='Tànnal bi mànke fii.'}
   if(type==='listen'){title='Déglul nga tànn linga dégg.';hint='';body+=`<button class="listen" id="lsn"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zm12.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z" fill="#111"/></svg>${t('Play the sentence')}</button>`}
-  if(type==='order'){title='Defaral baat yi ci nin toppantee.';hint=t('Tap the words to build the sentence.');
+  if(type==='order'){title='Defaral baat yii ci nin toppantee.';hint=t('Tap the words to build the sentence.');
    const words=ans.split(' '),pool=mix(words.map((w,i)=>i),S.L*7+QI()),built=S.built||[];
    body+=`<div class="built">${built.length?built.map((wi,j)=>`<button class="chip on" data-rm="${j}" ${done?'disabled':''}>${esc(words[wi])}</button>`).join(''):'<span class="ph">'+t('Your sentence…')+'</span>'}</div>
    <div class="pool">${pool.map(wi=>built.includes(wi)?`<span class="chip ghost">${esc(words[wi])}</span>`:`<button class="chip" data-add="${wi}" ${done?'disabled':''}>${esc(words[wi])}</button>`).join('')}</div>

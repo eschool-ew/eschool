@@ -4,6 +4,7 @@ Used to answer Google's production-access questions. Closed test started 24–25
 ## 1. Feedback from testers (most useful first)
 | Date | What testers said | Change made |
 |---|---|---|
+| 27 Dec | Exercise questions used words that were not in the lesson, so learners could not understand them | Exercises now use only the lesson's own words and sentences, with Wolof hints; exercises also became more fun (progress bar, cheers in English and Wolof, streaks, stars). |
 | 25 Dec | The phone's back button closed the app from any screen | Back now goes one screen back; only Home closes the app. |
 | Dec | Suggested greetings that change with the time of day, in English and Wolof | Home now greets by time: Good morning (Jàmm nga fanaane?), Good afternoon (Naka bëccëg gi?), Good evening (Naka ngoon gi?), Good night (Naka guddi gi?). |
 | 25 Dec | On a phone without Google Chrome, the app opened inside another browser (with its address bar) | Version 1.0.4 opens E-School inside the app itself when Chrome is missing (WebView fallback). |

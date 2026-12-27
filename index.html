@@ -363,7 +363,10 @@ button.answer{display:block;width:100%;text-align:start;border:0}
 .nlater{background:none;border:0;color:#c9d6f2;font-weight:800;font-size:15px;margin-top:12px;padding:8px}
 @keyframes btIn2{from{opacity:0}}
 .dscene{position:relative;background:linear-gradient(150deg,#16408f,#0b2554 70%);color:#fff;border:2px solid #ffc828;border-radius:22px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
-.dsicon{font-size:40px;width:64px;height:64px;border-radius:18px;background:rgba(255,200,40,.15);display:grid;place-items:center}.dscene small{color:#ffc828;font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:.6px}.dscene h2{margin:2px 0;font-size:21px;font-weight:900}.dscene p{margin:0;color:#c9d6f2;font-size:14px;line-height:1.4}
+@keyframes dring{0%,100%{transform:rotate(-6deg)}5%{transform:rotate(-14deg) translateX(-2px)}10%{transform:rotate(2deg) translateX(2px)}15%{transform:rotate(-14deg) translateX(-2px)}20%{transform:rotate(2deg) translateX(2px)}25%{transform:rotate(-6deg)}}
+@keyframes dglow{0%,100%{filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}50%{filter:drop-shadow(0 0 12px rgba(255,200,40,.95)) drop-shadow(0 6px 10px rgba(0,0,0,.35))}}
+.dsimg{cursor:pointer;border-radius:14px}.dsimg.ringing{animation:dring 1.2s ease-in-out 3,dglow .6s ease-out 6}
+.dsimg{width:68px;height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));transform:rotate(-6deg)}.dsicon{font-size:40px;width:64px;height:64px;border-radius:18px;background:rgba(255,200,40,.15);display:grid;place-items:center}.dscene small{color:#ffc828;font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:.6px}.dscene h2{margin:2px 0;font-size:21px;font-weight:900}.dscene p{margin:0;color:#c9d6f2;font-size:14px;line-height:1.4}
 .dppl{grid-column:1/-1;display:flex;gap:8px}.dp{display:flex;align-items:center;gap:6px;border-radius:99px;padding:5px 12px 5px 6px;font-weight:900;font-size:14px}.dp i{font-style:normal;font-size:18px}.dp.p0{background:#2f6fe4}.dp.p1{background:#ff5fa2;color:#fff}
 .dtool{display:flex;gap:8px;margin:16px 0 10px}.dplay{flex:1;background:#ffc828;color:#0b2554;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:900;font-size:16px}.dplay.playing{background:#ff9f1c}.dtr{background:var(--card);color:var(--ink);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:0 12px;font:inherit;font-weight:800;font-size:13px}
 .drole{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;color:var(--soft);font-weight:800;font-size:14px}.drole button{background:var(--card);color:var(--ink);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:7px 12px;font:inherit;font-weight:800;font-size:13px}.drole button.on{background:#ffc828;color:#0b2554;border-color:#ffc828}
@@ -406,8 +409,8 @@ nav button:active .pill{transform:scale(.94)}
 </style>
 <nav><div id="nav"></div></nav>
 
-<script src="lessons.js?v=1798372841"></script>
-<script src="translations.js?v=1798372841"></script>
+<script src="lessons.js?v=1798377549"></script>
+<script src="translations.js?v=1798377549"></script>
 <script>
 {
 const LESSONS2=window.LESSONS2;
@@ -561,7 +564,7 @@ function nav(){
 const readCount=()=>LESSONS.reduce((a,l,i)=>a+(P.read[i]||[]).length,0);
 const doneCount=()=>Object.keys(P.best).length;
 const nextLesson=()=>{const i=LESSONS2.findIndex((_,j)=>P.best[j]==null);return i<0?0:i};
-const openLesson=i=>{S.focus=null;S.role=null;S.rev=[];S.rv=null;S.noRes=false;S.showBest=false;S.tab='lessons';S.L=i;S.step=0;S.qi=0;S.picked=null;S.right=0;S.built=[];render();scrollTo(0,0)};
+const openLesson=i=>{S.focus=null;S._ring=null;S.role=null;S.rev=[];S.rv=null;S.noRes=false;S.showBest=false;S.tab='lessons';S.L=i;S.step=0;S.qi=0;S.picked=null;S.right=0;S.built=[];render();scrollTo(0,0)};
 
 function wordOfDay(){
  const pool=[];LESSONS2.forEach((l,L)=>{if(l.nowod)return;let k=0;l.ex.forEach(x=>{if(typeof x==='string')return;k++;const m=x[0].match(/\*(.+?)\*/);if(m&&!/^(i|you|he|she|it|we|they|too|so|on|up|oh|to|by)$/i.test(m[1]))pool.push({word:m[1].replace(/^./,c=>c.toUpperCase()),en:x[0],fr:x[1],wo:x[2],L,k,title:l.title})})});
@@ -686,7 +689,7 @@ function lessonView(){
 function dialogueView(L){
  const P2=L.people,sc=L.scene||{},role=S.role==null?-1:S.role,showTr=S.dtr!==false;let k=-1;
  const lines=L.ex.filter(x=>typeof x!=='string');
- return `<section class="dscene"><div class="dsicon">${sc.icon||'💬'}</div><div><small>${t('Dialogue')}</small><h2>${esc(sc.title||L.title)}</h2><p>${esc(sc.text||'')}</p></div>
+ return `<section class="dscene">${sc.img?`<img class="dsimg" src="${sc.img}" alt="">`:`<div class="dsicon">${sc.icon||'💬'}</div>`}<div><small>${t('Dialogue')}</small><h2>${esc(sc.title||L.title)}</h2><p>${esc(sc.text||'')}</p></div>
  <div class="dppl">${P2.map((p,i)=>`<button class="dp p${i} ${S.focus===i?'on':''}" data-focus="${i}"><i>${p.icon}</i>${esc(p.name)}</button>`).join('')}</div>${S.focus!=null?`<p class="dfoc">👆 ${t('Only {x}\'s lines. Tap the name again to see everyone.',{x:esc(P2[S.focus].name)})}</p>`:''}</section>
  <div class="wolof" style="margin-top:12px"><h3>Leçon bi ci Wolof</h3>
   <div class="player"><button id="ap" class="pbtn" aria-label="Play Prince's explanation"><svg viewBox="0 0 24 24" width="24" height="24"><path id="apIcon" d="M7 4l13 8-13 8z" fill="#111"/></svg></button><div style="flex:1"><div style="font-weight:800">${t('Prince explains in Wolof')}</div><div class="track"><i id="apBar"></i></div><div class="time" id="apTime">${t('Tap play to listen')}</div><div class="skp"><button class="skb" data-skip="-10" aria-label="Back 10 seconds">⟲ 10s</button><button class="skb" data-skip="10" aria-label="Forward 10 seconds">10s ⟳</button></div></div></div>
@@ -711,7 +714,13 @@ function dlgNext(){const q=DQ;if(!q)return;const L=LESSONS2[S.L],lines=L.ex.filt
  playEn(dlgFile(q.i),lines[q.i][0].replace(/\*/g,''),1,b);DQ=q;if(all){all.classList.add('playing');all.textContent='❚❚ '+t('Stop')}}
 function reveal(i){const L=LESSONS2[S.L],x=L.ex.filter(y=>typeof y!=='string')[i],old=document.querySelector('[data-dl="'+i+'"]');if(!old)return null;const p=L.people[x[3]];
  old.classList.remove('hid');old.innerHTML=`<small>${esc(p.name)}</small><b>${esc(x[0]).replace(/\*(.+?)\*/g,'<em class="k">$1</em>')}</b>${x[2]?`<span class="wo">${esc(x[2])}</span>`:'<span class="wo ph">Wolof · …</span>'}<span class="fr" dir="auto">${esc(trF(x[1]))}</span>`;return old}
+const RING={a:new Audio('audio/fx/ring.mp3'),t:0};RING.a.volume=.7;
+function ringStop(){clearTimeout(RING.t);try{RING.a.pause()}catch(e){}document.querySelectorAll('.dsimg.ringing').forEach(x=>x.classList.remove('ringing'))}
+document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('.dsimg'))ringStop()},true);
 function bindDialogue(v){const L=LESSONS2[S.L];if(!L||!L.people||S.step!==0)return;const lines=L.ex.filter(x=>typeof x!=='string');
+ const im=v.querySelector('.dsimg');if(im&&L.scene&&L.scene.ring){const go=snd=>{im.classList.remove('ringing');void im.offsetWidth;im.classList.add('ringing');clearTimeout(RING.t);RING.t=setTimeout(ringStop,3600);if(snd){try{RING.a.pause();RING.a.currentTime=0;RING.a.play().catch(()=>{})}catch(e){}}};
+  im.onclick=e=>{e.stopPropagation();stop();go(true)};
+  if(S._ring!==S.L){S._ring=S.L;P.rang=P.rang||{};const first=!P.rang[S.L];if(first){P.rang[S.L]=1;save()}setTimeout(()=>go(first),250)}}
  const all=document.getElementById('dall');if(all)all.onclick=()=>{if(DQ){stop();DQ=null;all.classList.remove('playing');all.textContent=all.dataset.txt;return}DQ={i:0};dlgNext()};
  const tr=document.getElementById('dtr');if(tr)tr.onclick=()=>{stop();DQ=null;S.dtr=S.dtr===false;render()};
  v.querySelectorAll('[data-focus]').forEach(b=>b.onclick=()=>{stop();DQ=null;const f=+b.dataset.focus;S.focus=S.focus===f?null:f;render()});

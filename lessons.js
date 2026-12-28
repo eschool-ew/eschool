@@ -236,7 +236,7 @@ window.COURSE = [
    ["choose","Séen (ñoom) = ?",["Their","Our","My"]],
    ["listen","Your English is very good.",["Your English is very good.","Our English is very good.","Their English is very good."]],
    ["order","Their car is very old."]]},
- {title:"Colors", sub:"Kulër yi · Les couleurs",
+ {title:"Colors", sub:"Wirgo yi · Les couleurs",
   rule:"In English, the color comes before the thing: a black bag (un sac noir), a red dress (une robe rouge). Colors never take -s: two red cars. To ask, say: What color is…?",
   charts:[{title:"Colors · Wirgo yi",items:[["Color","Wirgo","Couleur"],["Red","Xonq","Rouge"],["Blue","Baxa","Bleu"],["Green","Nëtëx","Vert"],["Yellow","Mboq","Jaune"],["Black","Ñuul","Noir"],["White","Weex","Blanc"],["Grey","Doomu taal","Gris"],["Brown","Sokolaa","Marron"],["Orange","Oraas","Orange"],["Pink","Roos","Rose"],["Purple","Xeme","Violet"]]}],
   ex:[

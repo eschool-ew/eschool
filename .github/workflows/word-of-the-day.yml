@@ -1,7 +1,7 @@
 name: Word of the day notification
 on:
   schedule:
-    - cron: '17 6 * * *'   # 06:17 UTC = 06:17 Dakar; GitHub usually runs ~30-45 min late, so it arrives around 07:00
+    - cron: '7 5 * * *'    # 05:07 UTC = 05:07 Dakar; the script asks OneSignal to deliver at exactly 07:00 (if GitHub is later than 07:00, it sends at once)
   workflow_dispatch: {}   # lets Prince send it by hand from GitHub (Actions tab)
 jobs:
   send:

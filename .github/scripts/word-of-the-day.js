@@ -19,8 +19,14 @@ const body = {
   headings: { en: '⭐ Word of the day: ' + wd.word },
   contents: { en: wd.en + (wd.wo ? '  ·  ' + wd.wo : '') + '  👉 Tap to listen!' },
   url: 'https://eschool-ew.github.io/eschool/',
-  chrome_web_icon: 'https://eschool-ew.github.io/eschool/icon-192.png'
+  chrome_web_icon: 'https://eschool-ew.github.io/eschool/icon-192.png',
+  priority: 10,          // high priority: phones show it right away, even when sleeping
+  ttl: 43200,            // keep trying for 12 hours if a phone is offline
+  web_push_topic: 'wod'  // a new word replaces yesterday's notification instead of piling up
 };
+// Scheduled runs start early (05:xx); OneSignal then delivers at exactly 07:00 Dakar (UTC+0).
+const seven = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate(), 7, 0, 0));
+if (process.env.GITHUB_EVENT_NAME === 'schedule' && Date.now() < seven.getTime() - 60000) body.send_after = seven.toUTCString();
 console.log(JSON.stringify(body, null, 1));
 if (process.argv.includes('--dry')) process.exit(0);
 const H = { 'Content-Type': 'application/json', 'Authorization': 'Key ' + process.env.ONESIGNAL_REST_API_KEY };

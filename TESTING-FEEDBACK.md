@@ -4,6 +4,7 @@ Used to answer Google's production-access questions. Closed test started 24–25
 ## 1. Feedback from testers (most useful first)
 | Date | What testers said | Change made |
 |---|---|---|
+| 28 Dec | The guided tour is very helpful for new users; make it more professional and explain every option | New tour on 9 screens (welcome card, progress bar, Back button), covering every feature, including Prince's Wolof audio, in Wolof + the app language. |
 | 28 Dec | Section titles between example sentences were only in English and French; testers wanted Wolof too | Every section title now shows English, then Wolof (blue) and French (grey), in all lessons and future ones. |
 | 28 Dec | After opening a lesson (e.g. Lesson 10) and going back, the list jumped to the top | Back now returns to the exact scroll position on every screen (lessons, stories, home, settings…). |
 | 27 Dec | Exercise questions used words that were not in the lesson, so learners could not understand them | Exercises now use only the lesson's own words and sentences, with Wolof hints; exercises also became more fun (progress bar, cheers in English and Wolof, streaks, stars). |

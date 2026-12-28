@@ -957,7 +957,7 @@ function tourShow(back){const o0=document.getElementById('tour');if(o0)o0.remove
   document.body.appendChild(o);
   o.querySelector('.tskip').onclick=tourEnd;o.querySelector('.tnext').onclick=()=>{TOUR.i++;tourShow()};const bk=o.querySelector('.tback');if(bk)bk.onclick=()=>{TOUR.i--;tourShow(1)};
  },el?350:150)}
-function tourStart(id){if(TOUR||(P.tours&&P.tours[id])||!TOURS[id])return;if(document.querySelector('.nmodal,#nhelp')){setTimeout(()=>tourCheck(),1200);return}
+function tourStart(id){if(TOUR||(P.tours&&P.tours[id])||!TOURS[id])return;if(document.getElementById('splash')){clearTimeout(tourStart.w);tourStart.w=setTimeout(()=>tourCheck(),700);return}if(document.querySelector('.nmodal,#nhelp')){setTimeout(()=>tourCheck(),1200);return}
  TOUR={id,steps:TOURS[id],i:0};tourShow()}
 function tourCheck(){let id=null;
  if(S.tab==='home')id='home';

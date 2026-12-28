@@ -677,7 +677,7 @@ function lessonList(){
 function steps(){const L=['Lesson','Exercise','Result'];return `<div class="stepper" role="tablist">${L.map((x,i)=>`<button class="st ${i<S.step?'done':i===(S.noRes?2:S.step)?'cur':''}" data-step="${i}" aria-label="${t(x)}"><span class="dot">${i<S.step?'✓':i+1}</span><small>${t(x)}</small></button>${i<2?`<i class="ln ${i<S.step?'done':''}"></i>`:''}`).join('')}</div>${S.noRes?`<div class="nores"><span>📭</span>Defal exercise bi ba noppi!<small class="nofr">Termine d'abord l'exercice !</small></div>`:''}`}
 function lessonView(){
  const L=LESSONS2[S.L];
- header(t('Lesson {n}',{n:S.L+1})+' · '+L.title,()=>{stop();S.L=null;render()});
+ header(t('Lesson {n}',{n:S.L+1})+' · '+L.title,()=>{stop();S.L=null;render();toY(YS[skey()])});
  if(S.noRes) return steps();
  if(S.step===0&&L.people) return steps()+dialogueView(L);
  if(S.step===0) return steps()+`
@@ -769,7 +769,7 @@ function reading(){
 }
 function story(){
  const L=LESSONS[S.lesson],p=S.part,done=P.read[S.lesson]||[];
- header(L.title,()=>{stop();S.lesson=null;render()});
+ header(L.title,()=>{stop();S.lesson=null;render();toY(YS[skey()])});
  const words=L.parts[p].split(' ');
  return `<div class="parts">${L.parts.map((_,i)=>`<button data-p="${i}" class="${i===p?'on':''} ${done.includes(i)?'done':''}"><small>${t('Part')}</small><b>${i+1}</b>${done.includes(i)&&i!==p?'<i>✓</i>':''}</button>`).join('')}</div>
  <div class="story" id="story">${words.map((w,i)=>`<span class="w" data-i="${i}">${esc(w)}</span>`).join(' ')}</div>
@@ -796,7 +796,7 @@ function formation(){
  <p class="note" style="text-align:center"><a href="privacy.html" style="color:inherit">${t('Privacy policy')}</a></p>`;
 }
 function settings(){
- header(t('Settings'),()=>{S.tab=S.prev||'home';render();scrollTo(0,0)});
+ header(t('Settings'),()=>{S.tab=S.prev||'home';render();toY(YS[skey()])});
  const seg=(k,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-set="${k}" data-v="${v}" class="${P.set[k]===v?'on':''}">${l}</button>`).join('')}</div>`;
  const tog=(id,on)=>`<button class="tog ${on?'on':''}" id="${id}" aria-pressed="${on}"><i></i></button>`;
  return `<h3 class="sgh">🎧 ${t('Learning')}</h3><div class="sgc">
@@ -825,18 +825,18 @@ function settings(){
  <p class="note" style="text-align:center">${t('Made with ❤️ by English With Prince')}</p>`;
 }
 function guide(){
- header(t('How to use E-School'),()=>{S.tab='settings';render();scrollTo(0,0)});
+ header(t('How to use E-School'),()=>{S.tab='settings';render();toY(YS[skey()])});
  const st=[['📚','Lessons','Open the Lessons tab and start with Lesson 1. Listen to Prince explain in Wolof, then tap each example to hear it in English.'],['✍️','Exercise','After the lesson, tap the yellow Exercise button. Choose, fill the blank, listen, and put words in order.'],['🏆','Result','See your score at the end. You can redo the exercise any time to get a better result.'],['📖','Reading','Read short stories. Tap Listen and follow the words as they light up. Use Slow if it is too fast.'],['⭐','Word of the day','Every day a new word from the lessons appears on the home page. Turn on notifications so you never miss it.'],['🔥','Streak & goal','Open E-School every day to grow your streak, and finish your daily goal.'],['⚙️','Settings','Change the voice speed, translations, text size and more from the ⚙️ button.']];
  return `<div class="gsteps">${st.map(([i,x,d],k)=>`<div class="gstep"><span class="gnum">${i}</span><div><b>${k+1}. ${t(x)}</b><p>${t(d)}</p></div></div>`).join('')}</div><button class="big wide" id="gstart" style="margin-top:16px">${t('Start learning →')}</button>`;
 }
 function favs(){
- header(t('Favorites')+' · Baat yi ma bëgg',()=>{S.tab='home';render();scrollTo(0,0)});
+ header(t('Favorites')+' · Baat yi ma bëgg',()=>{S.tab='home';render();toY(YS[skey()])});
  const ks=Object.keys(P.fav);
  if(!ks.length)return `<div class="empty"><span>☆</span><b>${t('No favorites yet')}</b><p>${t('In a lesson, tap the ☆ star on an example to save it here.')}</p></div>`;
  return `<div class="list">${ks.map(k=>{const [L,i]=k.split('-').map(Number),l=LESSONS2[L];if(!l)return'';const x=l.ex.filter(e=>typeof e!=='string')[i];if(!x)return'';const [e,f,w]=x;return `<button class="item" data-fp="${k}" style="padding:14px"><span class="fav on" data-fav="${k}" role="button">★</span><div class="num" style="width:44px;height:44px;border-radius:50%"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div><div><b style="font-size:18px">${esc(e).replace(/\*(.+?)\*/g,'<em class="k">$1</em>')}</b>${w?`<span class="wo">${esc(w)}</span>`:''}<span dir="auto">${esc(trF(f))}</span><span class="ffrom">${t('Lesson {n}',{n:L+1})} · ${esc(l.title)}</span></div></button>`}).join('')}</div>`;
 }
 function badges(){
- header(t('My badges'),()=>{S.tab='home';render();scrollTo(0,0)});
+ header(t('My badges'),()=>{S.tab='home';render();toY(YS[skey()])});
  const got=BADGES.filter(b=>b[4]()).length;
  return `<div class="bhead"><b>${got}/${BADGES.length}</b><span>${t('badges earned')}</span><span class="gbar"><i style="width:${got/BADGES.length*100}%"></i></span></div>
  <div class="bgrid">${BADGES.map(([id,ic,x,d,ok])=>{const o=ok();return `<div class="bdg ${o?'on':''}"><span class="bic">${o?ic:'🔒'}</span><b>${t(x)}</b><small>${t(d)}</small></div>`}).join('')}</div>
@@ -844,7 +844,7 @@ function badges(){
 }
 function cert(){
  const k=S.cu||0,u=UNITS()[k];
- header(t('Certificate · Unit {n}',{n:k+1}),()=>{S.tab='home';render();scrollTo(0,0)});
+ header(t('Certificate · Unit {n}',{n:k+1}),()=>{S.tab='home';render();toY(YS[skey()])});
  return `<div class="sgc" style="padding:16px"><b style="font-size:16px">${t('Your full name')}</b><input id="cname" class="cin" maxlength="40" placeholder="${t('Write your name')}" value="${esc(P.name||'')}"><button class="next" id="cmake" style="margin-top:12px">${t('Create my certificate')}</button></div>
  <div id="cout" class="cout"></div>`;
 }
@@ -914,7 +914,11 @@ function goBack(){stop();
  else if(S.tab==='settings')S.tab=S.prev||'home';
  else S.tab='home';
  if(S.tab==='home'){S.L=null;S.lesson=null}
- render();scrollTo(0,0)}
+ render();toY(YS[skey()])}
+/* Remember the scroll position of every screen, so Back returns exactly where the user was */
+const YS={};function skey(){return [S.tab,S.L==null?'':S.L,S.lesson==null?'':S.lesson,S.tab==='lessons'&&S.L!=null?S.step:'',S.tab==='reading'&&S.lesson!=null?S.part:''].join('|')}
+addEventListener('scroll',()=>{YS[skey()]=scrollY},{passive:true});
+function toY(y){scrollTo(0,y||0);if(y)requestAnimationFrame(()=>scrollTo(0,y))}
 function syncHist(){const home=S.tab==='home';
  if(!home&&!HB){try{history.pushState({eschool:1},'')}catch(e){}HB=true}
  else if(home&&HB){HB=false;IGN=true;try{history.back()}catch(e){IGN=false}}}

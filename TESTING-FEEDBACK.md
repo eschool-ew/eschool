@@ -4,6 +4,7 @@ Used to answer Google's production-access questions. Closed test started 24–25
 ## 0. What testers liked
 | Date | What testers said |
 |---|---|
+| 29 Dec | (Prince's idea, from testing) Stories had no exercises | Added Practice after each story: read sentences out loud with the microphone (words turn green/red, score) + quick questions, in Wolof and French. Story 1 first. |
 | 29 Dec | Some testers used to mix up English verbs and their meanings; with the app they understand them all, because the translation is in Wolof, their native language. They said this app is really important and should have come much earlier. |
 | 29 Dec | All testers are talking about the lessons: very important and helpful, they help a lot, and they teach what people really need in everyday life. |
 | 28 Dec | The guided tour is really important and helpful for new users. |

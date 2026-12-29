@@ -4,6 +4,7 @@ Used to answer Google's production-access questions. Closed test started 24–25
 ## 0. What testers liked
 | Date | What testers said |
 |---|---|
+| 29 Dec | Some testers used to mix up English verbs and their meanings; with the app they understand them all, because the translation is in Wolof, their native language. They said this app is really important and should have come much earlier. |
 | 29 Dec | All testers are talking about the lessons: very important and helpful, they help a lot, and they teach what people really need in everyday life. |
 | 28 Dec | The guided tour is really important and helpful for new users. |
 | 24–28 Dec | The app is rare and important (no other app teaches English in Wolof and French); organized, professional, helpful and easy; the pronunciation audio and Prince's Wolof audio; the exercises keep them focused; the star button to save sentences. |

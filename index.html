@@ -578,7 +578,7 @@ const TABS=[['home','Home'],['lessons','Lessons'],['reading','Reading'],['format
 
 function header(title,back){
  $('top').innerHTML=back?`<button class="back" id="back" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#0b2554" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><div class="name">${esc(title)}</div><div class="motto">E-School · English · Wolof</div></div>`
- :`${LOGO}<div style="flex:1"><div class="name">E-School</div><div class="motto">English · Wolof · with Prince</div></div><button class="gear" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="#ffc828" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.2 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>`;
+ :`${LOGO}<div style="flex:1"><div class="name">E-School</div><div class="motto">English · Wolof · With Prince</div></div><button class="gear" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="#ffc828" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.2 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>`;
  if(back)$('back').onclick=back;
  const g=$('gear');if(g)g.onclick=()=>{stop();S.prev=S.tab;S.tab='settings';render();scrollTo(0,0)};
 }

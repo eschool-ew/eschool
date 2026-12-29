@@ -261,7 +261,8 @@ button.answer.playing{box-shadow:0 0 0 3px #ffc828}
 .score{text-align:center;padding:30px 20px}
 .item em.k{font-style:normal;color:var(--blue);background:color-mix(in srgb,var(--acc) 45%,transparent);border-radius:5px;padding:0 3px}
 .sec{font-size:16px;font-weight:900;color:var(--soft);margin:10px 2px -2px;text-transform:none}
-.ren{color:#ffc828}.prgo{background:linear-gradient(135deg,#22c55e,#16a34a)!important;color:#fff!important;margin-bottom:10px}.prgo small,.next small{display:block;font-size:12px;font-weight:700;opacity:.85;margin-top:2px}.next.ghost{background:#1e3366;color:#fff}
+.ren{color:#ffc828}.dmicrow{display:flex;align-items:center;gap:8px;margin:-2px 46px 4px}.dmicrow.s1{flex-direction:row-reverse}.dmicb{width:48px;height:48px;border-radius:50%;border:3px solid rgba(255,255,255,.9);display:grid;place-items:center;background:linear-gradient(145deg,#1a6be0,#0b2554);box-shadow:0 6px 16px rgba(26,107,224,.4);flex:none}.dmicb.on{background:linear-gradient(145deg,#ff5f5f,#c81e1e);animation:prpulse2 1s infinite}@keyframes prpulse2{50%{box-shadow:0 0 0 10px rgba(239,68,68,.25)}}.dlis{background:var(--card);color:var(--ink);border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:8px 12px;font:inherit;font-weight:800;font-size:13px}.dsc{font-weight:900;font-size:18px}.dsc.hi{color:#22c55e}.dsc.md{color:#ffc828}.dsc.lo{color:#ef4444}.dmsg{font-weight:800;font-size:13px;color:var(--soft)}.bub .dg{color:#16a34a}.bub .dr{color:#dc2626;text-decoration:underline wavy #dc2626 1px}.dnote span{opacity:.8}.dmicb.wait{animation:dwait 1s infinite}@keyframes dwait{50%{box-shadow:0 0 0 10px rgba(255,200,40,.35)}}.dturn{color:#ffc828!important;font-weight:900}.dtotal{margin:14px 0 4px;text-align:center;font-weight:800;background:var(--card);border-radius:14px;padding:12px}.dtotal b{color:#ffc828;font-size:20px}
+.prgo{background:linear-gradient(135deg,#22c55e,#16a34a)!important;color:#fff!important;margin-bottom:10px}.prgo small,.next small{display:block;font-size:12px;font-weight:700;opacity:.85;margin-top:2px}.next.ghost{background:#1e3366;color:#fff}
 .prcard{background:#fff;color:#0b2554;border-radius:22px;padding:22px 18px 16px;margin:6px 0 18px;box-shadow:0 6px 18px rgba(0,0,0,.25)}.prsen{font-size:24px;font-weight:900;line-height:1.45}.prsen .g{color:#16a34a}.prsen .r{color:#dc2626;text-decoration:underline wavy #dc2626 1px}.prlisten{margin-top:14px;background:#eef2fa;color:#0b2554;border:0}
 .prmicw{position:relative;width:104px;height:104px;margin:6px auto 8px}.prmicw i{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,200,40,.45);opacity:0}.prmicw.on i{animation:prwave 1.6s ease-out infinite;border-color:rgba(255,95,95,.55)}.prmicw.on i+i{animation-delay:.8s}@keyframes prwave{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
 .prmic{position:relative;display:grid;place-items:center;width:104px;height:104px;border-radius:50%;border:4px solid rgba(255,255,255,.9);background:linear-gradient(145deg,#1a6be0,#0b2554);box-shadow:0 10px 26px rgba(26,107,224,.45),inset 0 2px 6px rgba(255,255,255,.25);transition:transform .15s}.prmic:active{transform:scale(.94)}.prmic.on{background:linear-gradient(145deg,#ff5f5f,#c81e1e);box-shadow:0 10px 26px rgba(239,68,68,.5)}
@@ -740,9 +741,9 @@ function dialogueView(L){
  <div class="dtool"><button class="dplay" id="dall" data-txt="▶ ${t('Play the conversation')}">▶ ${t('Play the conversation')}</button>
   <button class="dtr ${showTr?'':'off'}" id="dtr">${showTr?'🙈 '+t('Hide translation'):'👁 '+t('Show translation')}</button></div>
  <div class="drole"><span>🎭 ${t('Role play')}:</span>${P2.map((p,i)=>`<button class="${role===i?'on':''}" data-role="${i}">${t('I am {x}',{x:esc(p.name)})}</button>`).join('')}${role>=0?`<button data-role="-1">✕</button>`:''}</div>
- ${role>=0?`<p class="note">${t('Your lines are hidden. Say them out loud, then tap to check.')}</p>`:''}
- <div class="dlist ${showTr?'':'notr'}">${lines.map(([e,f,w,sp])=>{k++;const p=P2[sp]||P2[0],hid=role===sp&&!(S.rev||[]).includes(k);
-  return `<div class="drow s${sp}${S.focus!=null&&S.focus!==sp?' dim':''}"><span class="dav p${sp}">${p.icon}</span><button class="bub p${sp} ${hid?'hid':''}" data-dl="${k}"><small>${esc(p.name)}</small>${hid?`<b class="mask">🎤 ${t('Your turn')}</b>`:`<b>${esc(e).replace(/\*(.+?)\*/g,'<em class="k">$1</em>')}</b>${w?`<span class="wo">${esc(w)}</span>`:'<span class="wo ph">Wolof · …</span>'}<span class="fr" dir="auto">${esc(trF(f))}</span>`}</button></div>`}).join('')}</div>
+ ${role>=0?(SRec?`<p class="note dnote">🎤 Yaay wax. Bësal mikro bi te wax, ñu xoolal la.<br><span>C'est ton rôle : appuie sur le micro et parle, l'appli te corrige.</span></p>`:`<p class="note">${t('Your lines are hidden. Say them out loud, then tap to check.')}</p>`):''}
+ <div class="dlist ${showTr?'':'notr'}">${lines.map(([e,f,w,sp])=>{k++;const p=P2[sp]||P2[0],mine=role===sp,mic=mine&&!!SRec,hid=mine&&!SRec&&!(S.rev||[]).includes(k),dr=(S.drs||{})[k];
+  return `<div class="drow s${sp}${S.focus!=null&&S.focus!==sp?' dim':''}"><span class="dav p${sp}">${p.icon}</span><button class="bub p${sp} ${hid?'hid':''}" data-dl="${k}"><small>${esc(p.name)}</small>${hid?`<b class="mask">🎤 ${t('Your turn')}</b>`:`<b>${mic&&dr?e.replace(/\*/g,'').split(' ').map((x,j)=>`<span class="${dr.ok[j]?'dg':'dr'}">${esc(x)}</span>`).join(' '):esc(e).replace(/\*(.+?)\*/g,'<em class="k">$1</em>')}</b>${w?`<span class="wo">${esc(w)}</span>`:'<span class="wo ph">Wolof · …</span>'}<span class="fr" dir="auto">${esc(trF(f))}</span>`}</button></div>${mic?`<div class="dmicrow s${sp}"><button class="dmicb ${S.dOn===k?'on':''}" data-dmic="${k}" aria-label="Microphone"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="#fff"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M12 17.5V21M8.5 21h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button><button class="dlis" data-dlis="${k}">▶ Déglul</button>${S.dOn===k?`<span class="dmsg">Maa ngi lay déglu…</span>`:dr?`<span class="dsc ${dr.pct>=80?'hi':dr.pct>=50?'md':'lo'}">${dr.pct}%</span><span class="dmsg">${dr.pct>=80?'Baax na lool!':dr.pct>=50?'Baax na!':'Jéemaatal!'}</span>`:(S.dMiss===k?`<span class="dmsg">Dégguma dara. Jéemaatal.</span>`:'')}</div>`:''}`}).join('')}</div>${role>=0&&SRec&&S.drs&&Object.keys(S.drs).length?(()=>{const v=Object.values(S.drs),a=Math.round(v.reduce((x,y)=>x+y.pct,0)/v.length);return `<div class="dtotal">🎤 Sa njureef · Ton score : <b>${a}%</b> <small>(${v.length} kàddu)</small></div>`})():''}
  ${(L.charts||[]).map(c=>{let n=0;return `<h4 class="ctitle" style="margin-top:22px">${esc(trT(c.title))}</h4><div class="chart">${c.items.map(([a,b,d])=>`<button class="ccard" data-cs="${n++}"><b>${esc(a)}</b><span dir="auto">${esc(d?b:trF(b))}</span><small dir="auto">${esc(trF(d))}</small><i class="cplay"></i></button>`).join('')}</div>`}).join('')}
  <button class="next exbtn" id="toEx">${t('Exercise →')}</button>`;
 }
@@ -753,6 +754,7 @@ function dlgNext(){const q=DQ;if(!q)return;const L=LESSONS2[S.L],lines=L.ex.filt
  if(q.i>=lines.length){DQ=null;if(all){all.classList.remove('playing');all.textContent=all.dataset.txt}document.querySelectorAll('.bub.playing').forEach(b=>b.classList.remove('playing'));return}
  const b=document.querySelector('[data-dl="'+q.i+'"]');if(b)b.scrollIntoView({behavior:'smooth',block:'center'});
  const mine=S.role!=null&&S.role>=0&&lines[q.i][3]===S.role&&!(S.rev||[]).includes(q.i);
+ if(mine&&SRec){document.querySelectorAll('.bub.playing').forEach(x=>x.classList.remove('playing'));q.wait=q.i;b&&b.classList.add('turn');const mb=document.querySelector('[data-dmic="'+q.i+'"]');if(mb){mb.classList.add('wait');mb.closest('.dmicrow').insertAdjacentHTML('beforeend','<span class="dmsg dturn">👉 Yaay wax! Bësal mikro bi · À toi !</span>')}if(all)all.textContent='⏸ '+t('Your turn');return}
  if(mine){document.querySelectorAll('.bub.playing').forEach(x=>x.classList.remove('playing'));b&&b.classList.add('playing','turn');setTimeout(()=>{if(DQ!==q)return;b&&b.classList.remove('turn');S.rev=(S.rev||[]).concat(q.i);const nb=reveal(q.i);playEn(dlgFile(q.i),lines[q.i][0].replace(/\*/g,''),1,nb);DQ=q;if(all){all.classList.add('playing');all.textContent='❚❚ '+t('Stop')}},4000);return}
  playEn(dlgFile(q.i),lines[q.i][0].replace(/\*/g,''),1,b);DQ=q;if(all){all.classList.add('playing');all.textContent='❚❚ '+t('Stop')}}
 function reveal(i){const L=LESSONS2[S.L],x=L.ex.filter(y=>typeof y!=='string')[i],old=document.querySelector('[data-dl="'+i+'"]');if(!old)return null;const p=L.people[x[3]];
@@ -767,7 +769,15 @@ function bindDialogue(v){const L=LESSONS2[S.L];if(!L||!L.people||S.step!==0)retu
  const all=document.getElementById('dall');if(all)all.onclick=()=>{if(DQ){stop();DQ=null;all.classList.remove('playing');all.textContent=all.dataset.txt;return}DQ={i:0};dlgNext()};
  const tr=document.getElementById('dtr');if(tr)tr.onclick=()=>{stop();DQ=null;S.dtr=S.dtr===false;render()};
  v.querySelectorAll('[data-focus]').forEach(b=>b.onclick=()=>{stop();DQ=null;const f=+b.dataset.focus;S.focus=S.focus===f?null:f;render()});
- v.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{stop();DQ=null;const r=+b.dataset.role;S.role=r<0?null:r;S.rev=[];render()});
+ v.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{stop();DQ=null;const r=+b.dataset.role;dAbort();S.role=r<0?null:r;S.rev=[];S.drs={};S.dMiss=null;render()});
+ v.querySelectorAll('[data-dlis]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dlis;toggle(b,()=>playEn(dlgFile(i),lines[i][0].replace(/\*/g,''),.9,b))});
+ v.querySelectorAll('[data-dmic]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dmic;if(S.dOn===i){dAbort();render();return}const keep=DQ&&DQ.wait===i?DQ:null;stop();DQ=keep;dAbort();const sen=lines[i][0].replace(/\*/g,''),r=new SRec();r.lang='en-US';r.interimResults=false;r.continuous=false;r.maxAlternatives=5;
+  S.dRec=r;S.dOn=i;S.dMiss=null;let got=false;const y=scrollY;render();scrollTo(0,y);
+  const fin=()=>{clearTimeout(S.dT);if(S.dRec===r){S.dRec=null;S.dOn=null;if(!got)S.dMiss=i;const y2=scrollY;render();scrollTo(0,y2);if(DQ&&DQ.wait===i){if(got){DQ.wait=null;DQ.i=i+1;const a=document.getElementById('dall');if(a){a.classList.add('playing');a.textContent='⏹ '+t('Stop')}setTimeout(dlgNext,900)}else{const mb=document.querySelector('[data-dmic="'+i+'"]');if(mb)mb.classList.add('wait');const a=document.getElementById('dall');if(a)a.textContent='⏸ '+t('Your turn')}}}};
+  S.dT=setTimeout(()=>{try{r.abort()}catch(e){}fin()},9000);
+  r.onresult=e=>{let best={pct:-1};const alts=e.results[0];for(let a=0;a<alts.length;a++){const sc=prScore(sen,alts[a].transcript);if(sc.pct>best.pct)best=Object.assign(sc,{heard:alts[a].transcript})}
+   if(best.pct<0)return;got=true;S.drs=S.drs||{};S.drs[i]=best;fx(best.pct>=60);try{r.stop()}catch(e){}fin()};
+  r.onerror=()=>fin();r.onend=fin;try{r.start()}catch(e){fin()}});
  v.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{DQ=null;const i=+b.dataset.dl;if(b.classList.contains('hid')){S.rev=(S.rev||[]).concat(i);b=reveal(i)}toggle(b,()=>playEn(dlgFile(i),lines[i][0].replace(/\*/g,''),1,b))});
 }
 const STORY_ICON=['🧺','📱','🩺','🚕','🍽️','🧭','💼','📞','👗','🏫'];
@@ -958,6 +968,7 @@ function bindSettings(){
  n.onclick=async()=>{const OS=window.__os;try{if(OS){if(!OS.Notifications.permission){try{await OS.Notifications.requestPermission()}catch(e){}}if(OS.User.PushSubscription.optedIn&&Notification.permission==='granted'){await OS.User.PushSubscription.optOut()}else{try{await OS.User.PushSubscription.optIn()}catch(e){}}}else if('Notification' in window&&Notification.permission==='default'){await Notification.requestPermission()}}catch(e){}setTimeout(upd,500);setTimeout(upd,2000)};
 }
 let timer=null;
+function dAbort(){clearTimeout(S.dT);const r=S.dRec;S.dRec=null;S.dOn=null;if(r){try{r.abort()}catch(e){}}}
 function stop(){DQ=null;RES=null;clearMark();try{EN.pause();EN.onplaying=null}catch(e){}cancelAnimationFrame(timer);const a=document.getElementById('aud');if(a&&!a.paused)a.pause();try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.w.hi').forEach(w=>w.classList.remove('hi'))}
 const EN=new Audio();EN.preload='auto';
 let curBtn=null;
@@ -983,7 +994,7 @@ function speak(rate,btn){
 
 /* Android back button: go back one screen instead of closing the app */
 let HB=false,IGN=false;
-function goBack(){stop();
+function goBack(){stop();try{dAbort();prAbort()}catch(e){}
  if(S.tab==='lessons'&&S.L!=null){if(S.step>0){S.step=0;S.qi=0;S.picked=null}else S.L=null}
  else if(S.tab==='reading'&&S.lesson!=null){if(S.pr!=null){prAbort();S.pr=null}else S.lesson=null}
  else if(S.tab==='guide')S.tab='settings';

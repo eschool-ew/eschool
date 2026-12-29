@@ -261,7 +261,12 @@ button.answer.playing{box-shadow:0 0 0 3px #ffc828}
 .score{text-align:center;padding:30px 20px}
 .item em.k{font-style:normal;color:var(--blue);background:color-mix(in srgb,var(--acc) 45%,transparent);border-radius:5px;padding:0 3px}
 .sec{font-size:16px;font-weight:900;color:var(--soft);margin:10px 2px -2px;text-transform:none}
-.ren{color:#ffc828}.secsub{display:block;font-size:14px;font-weight:800;margin-top:3px}.secwo{color:#1a6be0}:root[data-theme=dark] .secwo{color:#5aa2ff}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .secwo{color:#5aa2ff}}.secfr{color:#8a94a8;font-weight:700}
+.ren{color:#ffc828}.prgo{background:linear-gradient(135deg,#22c55e,#16a34a)!important;color:#fff!important;margin-bottom:10px}.prgo small,.next small{display:block;font-size:12px;font-weight:700;opacity:.85;margin-top:2px}.next.ghost{background:#1e3366;color:#fff}
+.prcard{background:#fff;color:#0b2554;border-radius:22px;padding:22px 18px 16px;margin:6px 0 18px;box-shadow:0 6px 18px rgba(0,0,0,.25)}.prsen{font-size:24px;font-weight:900;line-height:1.45}.prsen .g{color:#16a34a}.prsen .r{color:#dc2626;text-decoration:underline wavy #dc2626 1px}.prlisten{margin-top:14px;background:#eef2fa;color:#0b2554;border:0}
+.prmicw{position:relative;width:104px;height:104px;margin:6px auto 8px}.prmicw i{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,200,40,.45);opacity:0}.prmicw.on i{animation:prwave 1.6s ease-out infinite;border-color:rgba(255,95,95,.55)}.prmicw.on i+i{animation-delay:.8s}@keyframes prwave{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.prmic{position:relative;display:grid;place-items:center;width:104px;height:104px;border-radius:50%;border:4px solid rgba(255,255,255,.9);background:linear-gradient(145deg,#1a6be0,#0b2554);box-shadow:0 10px 26px rgba(26,107,224,.45),inset 0 2px 6px rgba(255,255,255,.25);transition:transform .15s}.prmic:active{transform:scale(.94)}.prmic.on{background:linear-gradient(145deg,#ff5f5f,#c81e1e);box-shadow:0 10px 26px rgba(239,68,68,.5)}
+.prres{text-align:center;margin:8px 0 14px}.prres b{display:block;font-size:40px;color:#ffc828;font-weight:900}.prres span{font-weight:800}.prres small{display:block;opacity:.75;margin-top:6px}.prb{background:#22c55e22;color:#22c55e;border-radius:8px;padding:1px 6px;margin-left:6px}
+.secsub{display:block;font-size:14px;font-weight:800;margin-top:3px}.secwo{color:#1a6be0}:root[data-theme=dark] .secwo{color:#5aa2ff}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .secwo{color:#5aa2ff}}.secfr{color:#8a94a8;font-weight:700}
 .cplay{position:absolute;top:10px;right:10px;width:0;height:0;border-left:9px solid var(--acc);border-top:6px solid transparent;border-bottom:6px solid transparent}
 .ctitle{margin:16px 0 0;font-size:17px;font-weight:900;color:#fff}
 .chart{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
@@ -775,10 +780,65 @@ function reading(){
  <div class="sgrid">${LESSONS.map((l,i)=>{const n=(P.read[i]||[]).length;return `<button class="scard ${n>=5?'done':''}" data-l="${i}">
   <span class="sic" style="background:${STORY_BG[i%STORY_BG.length]}">${STORY_ICON[i]||'📖'}</span>
   <span class="sbody"><b>${esc(l.title)}</b><small>${esc(l.level)} · ${t('5 parts')} · ${t('{n} key words',{n:l.words.length})}</small>
-   <span class="dots">${[0,1,2,3,4].map(p=>`<i class="${(P.read[i]||[]).includes(p)?'on':''}"></i>`).join('')}<em>${n>=5?t('✓ Finished'):n?t('{n}/5 read',{n}):t('New')}</em></span></span>
+   <span class="dots">${[0,1,2,3,4].map(p=>`<i class="${(P.read[i]||[]).includes(p)?'on':''}"></i>`).join('')}<em>${n>=5?t('✓ Finished'):n?t('{n}/5 read',{n}):t('New')}</em>${P.prBest&&P.prBest[i]!=null?`<em class="prb">🎤 ${P.prBest[i]}%</em>`:''}</span></span>
   <span class="chev">›</span></button>`}).join('')}</div>`;
 }
+
+/* Story practice: reading out loud (microphone) + quick questions. Keyed by story index. */
+const PRACTICE={0:{read:["Awa wakes up early on Saturday morning.","The bus is full of people.","Everything looks good.","Awa carries the onions.","The whole family eats a delicious meal together."],
+ qs:[["Kañ la Awa yewwu?","Quand Awa se réveille-t-elle ?",["Early on Saturday morning","Late on Sunday","In the evening"]],
+ ["Naka lañu dem ca ja ba?","Comment vont-elles au marché ?",["By bus","On foot","By taxi"]],
+ ["Lan la Awa yor?","Que porte Awa ?",["The onions","The fish","The rice"]],
+ ["Ban baat moo tekki « teel »?","Quel mot veut dire « tôt » ?",["early","fresh","full of"]],
+ ["Ban baat moo tekki « neex »?","Quel mot veut dire « délicieux » ?",["delicious","early","carry"]]]}};
+const SRec=window.SpeechRecognition||window.webkitSpeechRecognition;
+function prWords(x){return x.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g,' ').split(' ').filter(Boolean)}
+function prScore(target,heard){const T=prWords(target),H=prWords(heard),n=T.length,m=H.length,D=[];for(let i=0;i<=n;i++){D.push(new Array(m+1).fill(0))}
+ for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)D[i][j]=T[i-1]===H[j-1]?D[i-1][j-1]+1:Math.max(D[i-1][j],D[i][j-1]);
+ const ok=new Array(n).fill(false);let i=n,j=m;while(i>0&&j>0){if(T[i-1]===H[j-1]){ok[i-1]=true;i--;j--}else if(D[i-1][j]>=D[i][j-1])i--;else j--}
+ return {ok,pct:n?Math.round(ok.filter(Boolean).length/n*100):0}}
+function practice(){
+ const L=LESSONS[S.lesson],D=PRACTICE[S.lesson],nR=D.read.length,nQ=D.qs.length,tot=nR+nQ,k=S.pr;
+ header(t('Practice')+' · '+L.title,()=>{stop();S.pr=null;render();scrollTo(0,0)});
+ S.prs=S.prs||[];
+ const dots=`<div class="qtop"><div class="qdots">${Array.from({length:tot},(_,i)=>{const r=S.prs[i];return `<i class="${i===k?'c':''} ${r==null||r===undefined?'':((typeof r==='number'?r>=60:r===true)?'g':'r')}"></i>`}).join('')}</div></div>`;
+ if(k>=tot){const rs=S.prs.slice(0,nR).map(x=>typeof x==='number'?x:0),ra=Math.round(rs.reduce((a,b)=>a+b,0)/nR),qc=S.prs.slice(nR).filter(x=>x===true).length,sc=Math.round((ra+qc/nQ*100)/2),st=sc>=85?3:sc>=60?2:sc>=30?1:0;
+  P.prBest=P.prBest||{};if(!(P.prBest[S.lesson]>=sc)){P.prBest[S.lesson]=sc;save()}
+  if(sc>=70&&!S.prParty){S.prParty=1;setTimeout(()=>confetti(70,true),200)}
+  return `<div class="q score"><div class="trophy">${sc>=70?'🏆':sc>=40?'👍':'💪'}</div><div class="stars">${[0,1,2].map(i=>`<b class="${i<st?'on':''}" style="animation-delay:${.25+i*.25}s">★</b>`).join('')}</div>
+  <div class="n">${sc}%</div><h2 style="margin-top:12px;font-size:19px" class="qwo">🎤 Jàng ci kaw: ${ra}% · ❓ Laaj yi: ${qc}/${nQ}</h2><p class="qfr">Lecture à voix haute : ${ra}% · Questions : ${qc}/${nQ}</p>
+  <button class="next" id="prAgain">🔁 Defaatal tàggatu yi<small class="bwo">Refaire l'entraînement</small></button>
+  <button class="next ghost" id="prBack">📖 Dellu ci léeb yi<small class="bwo">Retour aux histoires</small></button></div>`}
+ if(k<nR){const sen=D.read[k],r=S.prr;
+  return `${dots}<div class="count">${k+1} / ${tot} · <span class="qins">🎤 Jàngal kàddu gii ci kaw</span></div><p class="qfr" style="margin:-4px 0 10px">Lis cette phrase à voix haute.</p>
+  <div class="prcard"><div class="prsen" id="prSen">${prWords(sen).length&&r?sen.split(' ').map((w,i)=>`<span class="${r.ok[i]?'g':'r'}">${esc(w)}</span>`).join(' '):esc(sen)}</div>
+  <button class="skb prlisten" id="prPlay">▶ Déglul · Écouter</button></div>
+  ${SRec?`<div class="prmicw ${S.prOn?'on':''}"><i></i><i></i><button class="prmic ${S.prOn?'on':''}" id="prMic" aria-label="Microphone"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="#fff"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M12 17.5V21M8.5 21h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button></div><p class="note" id="prHint" style="text-align:center">${S.prOn?'Maa ngi lay déglu… · J\'écoute…':r?'Bësal fi ngir jéemaat · Appuie ici pour réessayer':'Bësal fi te wax · Appuie ici et parle'}</p>`:`<p class="note" style="text-align:center">Sa telefon mënul jëfandikoo mikro bi fii. · Ton téléphone ne peut pas utiliser le micro ici.</p>`}
+  ${r?`<div class="prres"><b>${r.pct}%</b><span>${r.pct>=80?(CHEER[k%CHEER.length][0]+' · '+CHEER[k%CHEER.length][1]):r.pct>=50?'👍 Good! · Baax na!':(OOPS[k%OOPS.length][0]+' · '+OOPS[k%OOPS.length][1])}</span>${r.heard?`<small>🗣️ « ${esc(r.heard)} »</small>`:''}</div>`:''}
+  <button class="next" id="prNext" ${r||!SRec?'':'disabled'}>${r||!SRec?'Bi ci topp → · Suivant':'Waxal ñu dégg · Parle d\'abord'}</button>`}
+ const q=D.qs[k-nR],ord=S.prOrd||(S.prOrd=q[2].map((_,i)=>i).sort(()=>Math.random()-.5)),pk=S.prPick;
+ return `${dots}<div class="count">${k+1} / ${tot} · <span class="qins">Tànnal tontu ji jub.</span></div>
+ <div class="q"><h2 class="qwo" style="font-size:22px">${esc(q[0])}</h2><p class="qfr">${esc(q[1])}</p>
+ <div class="opts">${ord.map(i=>`<button class="opt ${pk!=null?(i===0?'good':(i===pk?'wrong':'')):''}" data-po="${i}" ${pk!=null?'disabled':''}>${esc(q[2][i])}</button>`).join('')}</div></div>
+ ${pk!=null?`<div class="prres"><span>${pk===0?(CHEER[k%CHEER.length][0]+' · '+CHEER[k%CHEER.length][1]):(OOPS[k%OOPS.length][0]+' · '+OOPS[k%OOPS.length][1])}</span></div><button class="next" id="prNext">${k+1<tot?'Bi ci topp → · Suivant':'Xool sa njureef · Voir le résultat'}</button>`:''}`;
+}
+function prGo(){S.pr++;S.prr=null;S.prPick=null;S.prOrd=null;S.prOn=false;render();scrollTo(0,0)}
+function bindPractice(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};const D=PRACTICE[S.lesson];
+ on('prNext',()=>{if(S.pr<D.read.length&&!S.prr)S.prs[S.pr]=0;prGo()});
+ on('prPlay',()=>{const b=$('prPlay');toggle(b,()=>playEn('story-'+(S.lesson+1)+'-pr-'+(S.pr+1),D.read[S.pr],.9,b))});
+ on('prAgain',()=>{S.pr=0;S.prs=[];S.prr=null;S.prPick=null;S.prOrd=null;S.prParty=0;render();scrollTo(0,0)});
+ on('prBack',()=>{S.pr=null;S.lesson=null;render();scrollTo(0,0)});
+ document.querySelectorAll('[data-po]').forEach(b=>b.onclick=()=>{const i=+b.dataset.po;S.prPick=i;S.prs[S.pr]=i===0;fx(i===0);render()});
+ on('prMic',()=>{if(!SRec||S.prOn)return;stop();const sen=D.read[S.pr],r=new SRec();r.lang='en-US';r.interimResults=false;r.maxAlternatives=5;
+  S.prOn=true;render();
+  r.onresult=e=>{let best={pct:-1};const alts=e.results[0];for(let a=0;a<alts.length;a++){const sc=prScore(sen,alts[a].transcript);if(sc.pct>best.pct)best=Object.assign(sc,{heard:alts[a].transcript})}
+   S.prr=best;S.prs[S.pr]=Math.max(best.pct,typeof S.prs[S.pr]==='number'?S.prs[S.pr]:0);fx(best.pct>=60)};
+  r.onerror=e=>{S.prOn=false;if(e.error==='not-allowed'||e.error==='service-not-allowed'){alert('Mikro bi dafa tëju. Ubbil ko ci Paramètres. · Le micro est bloqué. Autorise-le dans les réglages du téléphone.')}render()};
+  r.onend=()=>{S.prOn=false;render()};
+  try{r.start()}catch(e){S.prOn=false;render()}});
+}
 function story(){
+ if(S.pr!=null&&PRACTICE[S.lesson])return practice();
  const L=LESSONS[S.lesson],p=S.part,done=P.read[S.lesson]||[];
  header(L.title,()=>{stop();S.lesson=null;render();toY(YS[skey()])});
  const words=L.parts[p].split(' ');
@@ -788,6 +848,7 @@ function story(){
  ${(()=>{const has=STORY_WO.includes((S.lesson+1)+'-'+(p+1));return `<div class="player swo ${has?'':'soon'}"><button id="ap" class="pbtn" aria-label="Play Prince's Wolof explanation"><svg viewBox="0 0 24 24" width="24" height="24"><path id="apIcon" d="M7 4l13 8-13 8z" fill="#111"/></svg></button><div style="flex:1"><div style="font-weight:800">🎙️ ${t('Prince explains in Wolof')}</div><div class="track"><i id="apBar"></i></div><div class="time" id="apTime">${has?t('Tap play to listen'):t('Audio coming soon')}</div><div class="skp"><button class="skb" data-skip="-10" aria-label="Back 10 seconds">⟲ 10s</button><button class="skb" data-skip="10" aria-label="Forward 10 seconds">10s ⟳</button></div></div></div><audio id="aud" preload="none" ${has?`src="audio/story-${S.lesson+1}-${p+1}.mp3${WOV[(S.lesson+1)+'-'+(p+1)]?'?v='+WOV[(S.lesson+1)+'-'+(p+1)]:''}"`:''}></audio>`})()}
  <p class="note">${t('Each word lights up as it is read.')}</p>
  <div class="wolof"><h3>${t('Key words')} · Baat yu am solo</h3><div class="kw">${L.words.map(([e,f])=>`<div><b>${esc(e)}</b><span dir="auto">${esc(trF(f))}</span></div>`).join('')}</div></div>
+ ${p===4&&PRACTICE[S.lesson]?`<button class="next prgo" id="toPr">🎤 Tàggatu · Practice<small>Jàngal ci kaw te tontu ay laaj · Lis à voix haute et réponds</small></button>`:''}
  <button class="next" id="nx">${p<4?t('Done · Next part'):t('Finish story')}</button>`;
 }
 function formation(){
@@ -920,7 +981,7 @@ function speak(rate,btn){
 let HB=false,IGN=false;
 function goBack(){stop();
  if(S.tab==='lessons'&&S.L!=null){if(S.step>0){S.step=0;S.qi=0;S.picked=null}else S.L=null}
- else if(S.tab==='reading'&&S.lesson!=null)S.lesson=null;
+ else if(S.tab==='reading'&&S.lesson!=null){if(S.pr!=null)S.pr=null;else S.lesson=null}
  else if(S.tab==='guide')S.tab='settings';
  else if(S.tab==='settings')S.tab=S.prev||'home';
  else S.tab='home';
@@ -1026,6 +1087,8 @@ function renderCore(){
  v.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{stop();S.part=+b.dataset.p;render()});
  on('play',()=>{const b=$('play');toggle(b,()=>speak(.9,b))});on('slow',()=>{const b=$('slow');toggle(b,()=>speak(.6,b))});
  on('nx',()=>{stop();const d=P.read[S.lesson]=P.read[S.lesson]||[];if(!d.includes(S.part))d.push(S.part);save();if(S.part<4)S.part++;else S.lesson=null;render();scrollTo(0,0)});
+ on('toPr',()=>{stop();const d=P.read[S.lesson]=P.read[S.lesson]||[];if(!d.includes(4))d.push(4);save();S.pr=0;S.prs=[];S.prr=null;S.prPick=null;S.prOrd=null;S.prParty=0;render();scrollTo(0,0)});
+ if(S.pr!=null)bindPractice();
 }
 
 window.claude?.hot?.snapshot(()=>S);

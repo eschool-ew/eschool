@@ -863,7 +863,7 @@ function story(){
  <p class="note">${t('Each word lights up as it is read.')}</p>
  <div class="wolof"><h3>${t('Key words')} · Baat yu am solo</h3><div class="kw">${L.words.map(([e,f])=>`<div><b>${esc(e)}</b><span dir="auto">${esc(trF(f))}</span></div>`).join('')}</div></div>
  ${p===4&&PRACTICE[S.lesson]?`<button class="next prgo" id="toPr">🎤 Tàggatu · Practice<small>Jàngal ci kaw te tontu ay laaj · Lis à voix haute et réponds</small></button>`:''}
- <button class="next" id="nx">${p<4?t('Done · Next part'):t('Finish story')}</button>`;
+ <button class="next" id="nx">${p<4?t('Done · Next part'):S.lesson<LESSONS.length-1?'Léeb bi ci topp →<small class="bwo">Histoire suivante</small>':'📖 Dellu ci léeb yi<small class="bwo">Retour aux histoires</small>'}</button>`;
 }
 function formation(){
  header();
@@ -1101,7 +1101,7 @@ function renderCore(){
  v.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.lesson=+b.dataset.l;const d=P.read[S.lesson]||[];S.part=d.length<5?d.length:0;render()});
  v.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{stop();S.part=+b.dataset.p;render()});
  on('play',()=>{const b=$('play');toggle(b,()=>speak(.9,b))});on('slow',()=>{const b=$('slow');toggle(b,()=>speak(.6,b))});
- on('nx',()=>{stop();const d=P.read[S.lesson]=P.read[S.lesson]||[];if(!d.includes(S.part))d.push(S.part);save();if(S.part<4)S.part++;else S.lesson=null;render();scrollTo(0,0)});
+ on('nx',()=>{stop();const d=P.read[S.lesson]=P.read[S.lesson]||[];if(!d.includes(S.part))d.push(S.part);save();if(S.part<4)S.part++;else if(S.lesson<LESSONS.length-1){S.lesson++;S.part=0}else S.lesson=null;render();scrollTo(0,0)});
  on('toPr',()=>{stop();const d=P.read[S.lesson]=P.read[S.lesson]||[];if(!d.includes(4))d.push(4);save();S.pr=0;S.prs=[];S.prr=null;S.prPick=null;S.prOrd=null;S.prParty=0;render();scrollTo(0,0)});
  if(S.pr!=null)bindPractice();
 }

@@ -19,7 +19,8 @@ const body = {
   headings: { en: '⭐ Word of the day: ' + wd.word },
   contents: { en: wd.en + (wd.wo ? '  ·  ' + wd.wo : '') + '  👉 Tap to listen!' },
   url: 'https://eschool-ew.github.io/eschool/',
-  chrome_web_icon: 'https://eschool-ew.github.io/eschool/icon-192.png',
+  chrome_web_icon: 'https://eschool-ew.github.io/eschool/icon-512.png',
+  chrome_web_badge: 'https://eschool-ew.github.io/eschool/badge-96.png', // small white E-School logo in the status bar
   priority: 10,          // high priority: phones show it right away, even when sleeping
   ttl: 43200,            // keep trying for 12 hours if a phone is offline
   web_push_topic: 'wod'  // a new word replaces yesterday's notification instead of piling up

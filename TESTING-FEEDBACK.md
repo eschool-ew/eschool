@@ -4,6 +4,7 @@ Used to answer Google's production-access questions. Closed test started 24–25
 ## 1. Feedback from testers (most useful first)
 | Date | What testers said | Change made |
 |---|---|---|
+| 29 Dec | Dragging down on a screen made the app close and reopen | Turned off pull-to-refresh, so dragging down only scrolls and never reloads the app. |
 | 28 Dec | The guided tour is very helpful for new users; make it more professional and explain every option | New tour on 9 screens (welcome card, progress bar, Back button), covering every feature, including Prince's Wolof audio, in Wolof + the app language. |
 | 28 Dec | Section titles between example sentences were only in English and French; testers wanted Wolof too | Every section title now shows English, then Wolof (blue) and French (grey), in all lessons and future ones. |
 | 28 Dec | After opening a lesson (e.g. Lesson 10) and going back, the list jumped to the top | Back now returns to the exact scroll position on every screen (lessons, stories, home, settings…). |

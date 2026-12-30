@@ -1059,6 +1059,9 @@ async function offTap(b){if(!isOn()){alert(offOk(b.dataset.off)?'Sàmpe na · D�
  P.offDay[kd]=1;save();offAdd([id])}
 async function offAll(kind){const j=await offList(),K=await offKeys(),ids=Object.keys(j.g).filter(k=>k[0]===kind&&!offHas(j,K,k));if(!ids.length)return;if(!navigator.onLine){alert('Baal ñu, amoo lënkaay · Pas de connexion');return}
  if(confirm(`Sàmpal yépp (≈ ${offMB(j,ids)} Mo)? Jëfandikool lënkaay Wi-Fi.\nTout télécharger ? Utilise le Wi-Fi.`))offAdd(ids)}
+// keep the downloaded copy fresh: when online, quietly refresh the app files and add new audio for downloaded lessons
+addEventListener('load',()=>setTimeout(async()=>{try{if(!navigator.onLine||!('caches' in window))return;const K=await offKeys();if(!K.has('index.html'))return;OFFJ=null;const j=await offList(),c=await caches.open(OFFC);
+ const ids=Object.keys(j.g).filter(id=>(j.g[id]||[]).some(([p])=>K.has(p)));const L=[...j.app.map(([p])=>p),...ids.flatMap(id=>j.g[id].map(([p])=>p).filter(p=>!K.has(p)))];for(const p of L){try{const r=await fetch(p,{cache:'reload'});if(r.ok){await c.put(p,r);K.add(p)}}catch(e){}}offRun.app=1}catch(e){}},8000));
 function bindOff(v){v.querySelectorAll('[data-off]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();ev.preventDefault();offTap(b)});v.querySelectorAll('[data-offall]').forEach(b=>b.onclick=()=>offAll(b.dataset.offall));if(v.querySelector('[data-off]'))offPaint()}
 function bindSettings(){
  document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{P.set[b.dataset.set]=b.dataset.v;save();applySet();render()});
@@ -1236,6 +1239,4 @@ navigator.mediaSession.metadata=new MediaMetadata({title:t,artist:'English With 
 })();
 </script>
 </body>
-</html>// keep the downloaded copy fresh: when online, quietly refresh the app files and add new audio for downloaded lessons
-addEventListener('load',()=>setTimeout(async()=>{try{if(!navigator.onLine||!('caches' in window))return;const K=await offKeys();if(!K.has('index.html'))return;OFFJ=null;const j=await offList(),c=await caches.open(OFFC);
- const ids=Object.keys(j.g).filter(id=>(j.g[id]||[]).some(([p])=>K.has(p)));const L=[...j.app.map(([p])=>p),...ids.flatMap(id=>j.g[id].map(([p])=>p).filter(p=>!K.has(p)))];for(const p of L){try{const r=await fetch(p,{cache:'reload'});if(r.ok){await c.put(p,r);K.add(p)}}catch(e){}}offRun.app=1}catch(e){}},8000));
+</html>

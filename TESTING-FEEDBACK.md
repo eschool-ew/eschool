@@ -13,6 +13,9 @@ Used to answer Google's production-access questions. Closed test started 24–25
 ## 1. Feedback from testers (most useful first)
 | Date | What testers said | Change made |
 |---|---|---|
+| 30 Dec | On a Tecno Spark 9, the Practice button was missing at the end of Part 5 of the stories (video sent) | The phone was showing an old saved copy of the app. Tester cleared Chrome's cache and got the new version. Added an automatic update check (old copies reload the newest version) and a version number in Settings. |
+| 30 Dec | Opening the app without internet showed only a "no internet" page | The app now saves itself on the phone (about 1 MB) and opens normally without internet; downloaded lessons and stories work, the others are greyed out. |
+| 30 Dec | "Jéemaatal" (retry) seemed to do nothing without internet | The button now checks the connection, shows "Maa ngi seet…", and explains if there is still no internet. |
 | 29 Dec | Dragging down on a screen made the app close and reopen | Turned off pull-to-refresh, so dragging down only scrolls and never reloads the app. |
 | 28 Dec | The guided tour is very helpful for new users; make it more professional and explain every option | New tour on 9 screens (welcome card, progress bar, Back button), covering every feature, including Prince's Wolof audio, in Wolof + the app language. |
 | 28 Dec | Section titles between example sentences were only in English and French; testers wanted Wolof too | Every section title now shows English, then Wolof (blue) and French (grey), in all lessons and future ones. |

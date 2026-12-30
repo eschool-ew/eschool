@@ -572,7 +572,10 @@ function sfx(k){if(!P.set.sfx)return;try{const a=SFX[k];a.currentTime=0;a.play()
 function fx(good){if(P.set.vib)try{navigator.vibrate&&navigator.vibrate(good?40:[60,50,60])}catch(e){}sfx(good?'correct':'wrong')}
 const SPD=()=>({slow:.75,normal:1,fast:1.25})[P.set.speed]||1;
 function applySet(){const h=document.documentElement;h.setAttribute('data-theme',P.set.theme==='light'?'light':'dark');h.style.colorScheme=P.set.theme==='light'?'light':'dark';h.setAttribute('dir',P.set.lang==='ar'?'rtl':'ltr');h.setAttribute('lang',P.set.lang||'en');const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=P.set.theme==='light'?'#eef2f8':'#0b2554';h.classList.remove('tr-wo','tr-fr');if(P.set.tr!=='both')h.classList.add('tr-'+P.set.tr);document.body.style.zoom=({n:1,l:1.12,xl:1.25})[P.set.size]||1}
-const APPV='1.0';
+const APPV='1.0',BUILD='20261230.2350';
+/* Always run the newest version: if the phone shows an old copy (some browsers keep old pages), reload once with a fresh address */
+(async()=>{try{const r=await fetch('version.json?x='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).build;
+ if(v&&v!==BUILD){const k='ewpReload'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}})();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 
@@ -632,7 +635,7 @@ function home(){
  header();
  const n=nextLesson(),wd=wordOfDay(),has=LESSONS2.length>0,done=doneCount(),tot=LESSONS2.length||1,pct=Math.round(done/tot*100),st=streak(),[hi,hiWo]=hello();
  const R=34,C=2*Math.PI*R;
- return `<section class="hgreet"><div><h1>${hi}! 👋</h1><p>${hiWo} · ${MOTTO}</p></div></section>
+ return `<section class="hgreet"><div><h1>${hi}! 👋</h1><p>${hiWo} · ${MOTTO}</p></div></section>${typeof isOn==='function'&&!isOn()?offNote('L'):''}
  <section class="hero2">
   <div class="ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="${R}" class="rbg"/><circle cx="42" cy="42" r="${R}" class="rfg" style="stroke-dasharray:${C};stroke-dashoffset:${C*(1-done/tot)}"/></svg><b>${pct}%</b></div>
   <div class="hinfo"><small>${has?t('Continue learning'):t('Coming soon')}</small>
@@ -909,7 +912,7 @@ function settings(){
  <button class="srow slink" id="sshare"><div><b>${t('Share E-School')}</b><small>${t('Send the app to your friends')}</small></div><i>→</i></button>
  <a class="srow slink" href="${WA}" target="_blank" rel="noopener"><div><b>${t('Contact Prince')}</b><small>WhatsApp · 78 150 72 71</small></div><i>→</i></a>
  <a class="srow slink" href="privacy.html"><div><b>${t('Privacy policy')}</b></div><i>→</i></a>
- <div class="srow"><div><b>${t('Version')}</b></div><span class="sver">E-School ${APPV}</span></div></div>
+ <div class="srow"><div><b>${t('Version')}</b></div><span class="sver">E-School ${APPV} · ${BUILD}</span></div></div>
  <p class="note" style="text-align:center">${t('Made with ❤️ by English With Prince')}</p>`;
 }
 function guide(){
@@ -1078,9 +1081,9 @@ async function offTap(b){if(!isOn()){appAlert(offOk(b.dataset.off)?'Sàmpe na ·
  P.offDay[kd]=1;save();offAdd([id])}
 async function offAll(kind){const j=await offList(),K=await offKeys(),ids=Object.keys(j.g).filter(k=>k[0]===kind&&!offHas(j,K,k));if(!ids.length)return;if(!navigator.onLine){appAlert('Baal ñu, amoo lënkaay · Pas de connexion');return}
  if(await appConfirm(`Sàmpal yépp (≈ ${offMB(j,ids)} Mo)? Jëfandikool lënkaay Wi-Fi.\nTout télécharger ? Utilise le Wi-Fi.`))offAdd(ids)}
-// keep the downloaded copy fresh: when online, quietly refresh the app files and add new audio for downloaded lessons
-addEventListener('load',()=>setTimeout(async()=>{try{if(!navigator.onLine||!('caches' in window))return;const K=await offKeys();if(!K.has('index.html'))return;OFFJ=null;const j=await offList(),c=await caches.open(OFFC);
- const ids=Object.keys(j.g).filter(id=>(j.g[id]||[]).some(([p])=>K.has(p)));const L=[...j.app.map(([p])=>p),...ids.flatMap(id=>j.g[id].map(([p])=>p).filter(p=>!K.has(p)))];for(const p of L){try{const r=await fetch(p,{cache:'reload'});if(r.ok){await c.put(p,r);K.add(p)}}catch(e){}}offRun.app=1}catch(e){}},8000));
+// save the app itself on the phone (about 1 MB, no audio) so it opens without internet; refresh it and add new audio for downloaded lessons
+addEventListener('load',()=>setTimeout(async()=>{try{if(!navigator.onLine||!('caches' in window))return;const K=await offKeys();OFFJ=null;const j=await offList(),c=await caches.open(OFFC);
+ const ids=Object.keys(j.g).filter(id=>(j.g[id]||[]).some(([p])=>K.has(p)));const L=[...j.app.map(([p])=>p),...ids.flatMap(id=>j.g[id].map(([p])=>p).filter(p=>!K.has(p)))];for(const p of L){try{const r=await fetch(p,{cache:'reload'});if(r.ok){await c.put(p,r);K.add(p)}}catch(e){}}offRun.app=1;offPaint()}catch(e){}},4000));
 
 /* "Jéemaatal" button: really checks the connection and tells the learner the result */
 async function offRetry(btn){if(!btn||btn.disabled)return;const old=btn.innerHTML;btn.disabled=true;btn.innerHTML='⏳ Maa ngi seet…<small class="bwo">Vérification…</small>';

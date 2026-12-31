@@ -572,7 +572,7 @@ function sfx(k){if(!P.set.sfx)return;try{const a=SFX[k];a.currentTime=0;a.play()
 function fx(good){if(P.set.vib)try{navigator.vibrate&&navigator.vibrate(good?40:[60,50,60])}catch(e){}sfx(good?'correct':'wrong')}
 const SPD=()=>({slow:.75,normal:1,fast:1.25})[P.set.speed]||1;
 function applySet(){const h=document.documentElement;h.setAttribute('data-theme',P.set.theme==='light'?'light':'dark');h.style.colorScheme=P.set.theme==='light'?'light':'dark';h.setAttribute('dir',P.set.lang==='ar'?'rtl':'ltr');h.setAttribute('lang',P.set.lang||'en');const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=P.set.theme==='light'?'#eef2f8':'#0b2554';h.classList.remove('tr-wo','tr-fr');if(P.set.tr!=='both')h.classList.add('tr-'+P.set.tr);document.body.style.zoom=({n:1,l:1.12,xl:1.25})[P.set.size]||1}
-const APPV='1.0',BUILD='20261230.2350';
+const APPV='1.0',BUILD='20261231.1046';
 /* Always run the newest version: if the phone shows an old copy (some browsers keep old pages), reload once with a fresh address */
 (async()=>{try{const r=await fetch('version.json?x='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).build;
  if(v&&v!==BUILD){const k='ewpReload'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}})();
@@ -1083,12 +1083,15 @@ async function offAll(kind){const j=await offList(),K=await offKeys(),ids=Object
  if(await appConfirm(`Sàmpal yépp (≈ ${offMB(j,ids)} Mo)? Jëfandikool lënkaay Wi-Fi.\nTout télécharger ? Utilise le Wi-Fi.`))offAdd(ids)}
 // save the app itself on the phone (about 1 MB, no audio) so it opens without internet; refresh it and add new audio for downloaded lessons
 addEventListener('load',()=>setTimeout(async()=>{try{if(!navigator.onLine||!('caches' in window))return;const K=await offKeys();OFFJ=null;const j=await offList(),c=await caches.open(OFFC);
- const ids=Object.keys(j.g).filter(id=>(j.g[id]||[]).some(([p])=>K.has(p)));const L=[...j.app.map(([p])=>p),...ids.flatMap(id=>j.g[id].map(([p])=>p).filter(p=>!K.has(p)))];for(const p of L){try{const r=await fetch(p,{cache:'reload'});if(r.ok){await c.put(p,r);K.add(p)}}catch(e){}}offRun.app=1;offPaint()}catch(e){}},4000));
+ const ids=Object.keys(j.g).filter(id=>(j.g[id]||[]).some(([p])=>K.has(p)));const L=[...j.app.map(([p])=>p),...ids.flatMap(id=>j.g[id].map(([p])=>p).filter(p=>!K.has(p)))];for(const p of L){try{const r=await fetch(p,{cache:'reload'});if(r.ok){await c.put(p,r);K.add(p)}}catch(e){}}offRun.app=1;
+ if(localStorage.getItem('ewpShell')!==BUILD){let good=true;for(const p of ['index.html','lessons.js','translations.js']){try{const r=await fetch(p+'?v='+BUILD+'&x='+Date.now(),{cache:'reload'});const tx=r.ok?await r.clone().text():'';if(r.ok&&(p!=='index.html'||tx.includes("BUILD='"+BUILD+"'")))await c.put(p,r);else good=false}catch(e){good=false}}if(good)localStorage.setItem('ewpShell',BUILD)}
+ offPaint()}catch(e){}},4000));
 
 /* "Jéemaatal" button: really checks the connection and tells the learner the result */
 async function offRetry(btn){if(!btn||btn.disabled)return;const old=btn.innerHTML;btn.disabled=true;btn.innerHTML='⏳ Maa ngi seet…<small class="bwo">Vérification…</small>';
  const note=btn.parentNode.querySelector('.retrynote');if(note)note.remove();
- let ok=false;try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),7000);const r=await fetch('offline.json?ping='+Date.now(),{cache:'no-store',signal:c.signal});clearTimeout(tm);ok=r.ok}catch(e){}
+ const t0=Date.now();let ok=false;try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),7000);const r=await fetch('offline.json?ping='+Date.now(),{cache:'no-store',signal:c.signal});clearTimeout(tm);ok=r.ok}catch(e){}
+ const wait=1000-(Date.now()-t0);if(wait>0)await new Promise(r=>setTimeout(r,wait));
  if(ok&&navigator.onLine!==false){P.lastOn=Date.now();save();render();scrollTo(0,0);return}
  btn.disabled=false;btn.innerHTML=old;const n=document.createElement('p');n.className='retrynote';n.innerHTML='📵 Amoo lënkaay ba tey. Taalal sa Wi-Fi walla sa données, te jéemaat.<span>Toujours pas de connexion. Active le Wi-Fi ou les données mobiles, puis réessaie.</span>';btn.after(n);fx&&fx(false)}
 function bindOff(v){v.querySelectorAll('[data-off]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();ev.preventDefault();offTap(b)});v.querySelectorAll('[data-offall]').forEach(b=>b.onclick=()=>offAll(b.dataset.offall));if(v.querySelector('[data-off]'))offPaint()}

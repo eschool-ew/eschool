@@ -439,8 +439,8 @@ nav button:active .pill{transform:scale(.94)}
 </style>
 <nav><div id="nav"></div></nav>
 
-<script src="lessons.js?v=1798755640"></script>
-<script src="translations.js?v=1798750724"></script>
+<script src="lessons.js?v=1798810819"></script>
+<script src="translations.js?v=1798810819"></script>
 <script>
 {
 const LESSONS2=window.LESSONS2;
@@ -572,7 +572,7 @@ function sfx(k){if(!P.set.sfx)return;try{const a=SFX[k];a.currentTime=0;a.play()
 function fx(good){if(P.set.vib)try{navigator.vibrate&&navigator.vibrate(good?40:[60,50,60])}catch(e){}sfx(good?'correct':'wrong')}
 const SPD=()=>({slow:.75,normal:1,fast:1.25})[P.set.speed]||1;
 function applySet(){const h=document.documentElement;h.setAttribute('data-theme',P.set.theme==='light'?'light':'dark');h.style.colorScheme=P.set.theme==='light'?'light':'dark';h.setAttribute('dir',P.set.lang==='ar'?'rtl':'ltr');h.setAttribute('lang',P.set.lang||'en');const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=P.set.theme==='light'?'#eef2f8':'#0b2554';h.classList.remove('tr-wo','tr-fr');if(P.set.tr!=='both')h.classList.add('tr-'+P.set.tr);document.body.style.zoom=({n:1,l:1.12,xl:1.25})[P.set.size]||1}
-const APPV='1.0',BUILD='20270101.1148';
+const APPV='1.0',BUILD='20270101.1340';
 /* Always run the newest version: if the phone shows an old copy (some browsers keep old pages), reload once with a fresh address */
 (async()=>{try{const r=await fetch('version.json?x='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).build;
  if(v&&v!==BUILD){const k='ewpReload'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}})();

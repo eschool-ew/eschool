@@ -582,7 +582,7 @@ function sfx(k){if(!P.set.sfx)return;try{const a=SFX[k];a.currentTime=0;a.play()
 function fx(good){if(P.set.vib)try{navigator.vibrate&&navigator.vibrate(good?40:[60,50,60])}catch(e){}sfx(good?'correct':'wrong')}
 const SPD=()=>({slow:.75,normal:1,fast:1.25})[P.set.speed]||1;
 function applySet(){const h=document.documentElement;h.setAttribute('data-theme',P.set.theme==='light'?'light':'dark');h.style.colorScheme=P.set.theme==='light'?'light':'dark';h.setAttribute('dir',P.set.lang==='ar'?'rtl':'ltr');h.setAttribute('lang',P.set.lang||'en');const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=P.set.theme==='light'?'#eef2f8':'#0b2554';h.classList.remove('tr-wo','tr-fr');if(P.set.tr!=='both')h.classList.add('tr-'+P.set.tr);document.body.style.zoom=({n:1,l:1.12,xl:1.25})[P.set.size]||1}
-const APPV='1.0',BUILD='20270102.1522';
+const APPV='1.0',BUILD='20270102.1525';
 /* Always run the newest version: if the phone shows an old copy (some browsers keep old pages), reload once with a fresh address */
 (async()=>{try{const r=await fetch('version.json?x='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).build;
  if(v&&v!==BUILD){const k='ewpReload'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}})();
@@ -969,6 +969,8 @@ function dictData(){if(DICT)return DICT;const out=[],seen=new Set();
  DICTX.forEach(([en,wo,fr,topic],i)=>{const key=dnorm(en)+'|'+dnorm(wo);if(seen.has(key))return;seen.add(key);out.push({en,wo,fr,k:'D',n:i,au:'dict-'+(i+1),topic})});
  LESSONS.forEach((st,k)=>(st.words||[]).forEach((w,i)=>{const [en,fr,wo]=w,key=dnorm(en)+'|'+dnorm(wo);if(seen.has(key))return;seen.add(key);out.push({en,wo,fr,k:'S',n:k,au:'story-'+(k+1)+'-kw-'+(i+1),topic:st.title})}));
  for(let i=out.length-1;i>=0;i--){const e=out[i];if(e.k==='D')continue;const c=e.en.replace(/^[0-9:.]+\s*·\s*/,'');if(/[?!…↔]|\.$/.test(c)||c.includes(' · ')||c.split(/\s+/).length>2||/['’]/.test(c))out.splice(i,1)}
+ {const LT=LESSONS2.map(l=>' '+dnorm((l.ex||[]).filter(x=>Array.isArray(x)).map(x=>x[0]).join(' '))+' '),ST=LESSONS.map(st=>' '+dnorm((st.parts||[]).join(' '))+' ');
+  out.forEach(e=>{if(e.k!=='D')return;const w=' '+dnorm(e.en)+' ';let i=LT.findIndex(t=>t.includes(w));if(i>=0){e.gk='L';e.gn=i;return}i=ST.findIndex(t=>t.includes(w));if(i>=0){e.gk='S';e.gn=i}})}
  out.forEach(e=>e.q=' '+dnorm(e.en+' '+e.wo+' '+e.fr));
  out.forEach(e=>{let c=dcat(e);const p=dpos(e);const gen=['Verbs','Adjectives','Small words','Expressions','Other words','Story words'];e.cats=new Set();if(!gen.includes(c))e.cats.add(c);if(p!=null)e.cats.add(DCATS[p]);else if(gen.includes(c))e.cats.add(c);if(!e.cats.size)e.cats.add(DCATS[20]);e.cat=[...e.cats][0]});
  const sk=e=>dnorm(e.en.replace(/^[0-9:.]+\s*·\s*/,''));out.sort((a,b)=>sk(a).localeCompare(sk(b)));return DICT=out}
@@ -989,7 +991,7 @@ function dictRows(){const D=dictData(),q=dnorm(S.dq||''),tp=S.dt||'';
  const lim=r.length;let last='',h='';
  r.slice(0,lim).forEach(e=>{const L1=q||NUM?'':(dnorm(e.en.replace(/^[0-9:.]+\s*·\s*/,'').replace(/^(a|an|the|to) /i,''))[0]||'#').toUpperCase();
   if(L1&&L1!==last){last=L1;h+=`<h4 class="xdlet">${/[0-9]/.test(L1)?'#':L1}</h4>`}
-  const src=e.k==='D'?`<span class="xdsrc">${esc(e.topic)}</span>`:`<button class="xdsrc lk" data-dgo="${e.k}${e.n}">${e.k==='L'?'Lesson '+(e.n+1):'Story '+(e.n+1)}</button>`;
+  const src=e.k==='D'&&e.gk?`<button class="xdsrc lk" data-dgo="${e.gk}${e.gn}">${e.gk==='L'?'Lesson '+(e.gn+1):'Story '+(e.gn+1)}</button>`:e.k==='D'?`<span class="xdsrc">${esc(e.topic)}</span>`:`<button class="xdsrc lk" data-dgo="${e.k}${e.n}">${e.k==='L'?'Lesson '+(e.n+1):'Story '+(e.n+1)}</button>`;
   h+=`<div class="xdrow"><button class="xdpl" data-dau="${e.au}" data-dtx="${esc(e.en)}" aria-label="Listen"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></button><div class="xdtx"><div class="xdl1"><b>${esc(e.en)}</b>${src}</div><div class="xdl2">${e.wo?`<span class="xdwo">${esc(e.wo)}</span><i>·</i>`:''}<span class="xdfr" dir="auto">${esc(e.fr)}</span></div></div></div>`});
  return cnt+`<div class="xdlist">${h}</div>`+(r.length>lim?`<p class="xdcount">+${r.length-lim} · Bindal ngir gis yeneen · Tape pour en voir plus</p>`:'')}
 function dict(){header('🔎 Baatukaay · Dictionnaire',()=>{S.tab='home';S.dq='';S.dt='';render();toY(YS[skey()])});

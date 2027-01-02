@@ -582,7 +582,7 @@ function sfx(k){if(!P.set.sfx)return;try{const a=SFX[k];a.currentTime=0;a.play()
 function fx(good){if(P.set.vib)try{navigator.vibrate&&navigator.vibrate(good?40:[60,50,60])}catch(e){}sfx(good?'correct':'wrong')}
 const SPD=()=>({slow:.75,normal:1,fast:1.25})[P.set.speed]||1;
 function applySet(){const h=document.documentElement;h.setAttribute('data-theme',P.set.theme==='light'?'light':'dark');h.style.colorScheme=P.set.theme==='light'?'light':'dark';h.setAttribute('dir',P.set.lang==='ar'?'rtl':'ltr');h.setAttribute('lang',P.set.lang||'en');const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=P.set.theme==='light'?'#eef2f8':'#0b2554';h.classList.remove('tr-wo','tr-fr');if(P.set.tr!=='both')h.classList.add('tr-'+P.set.tr);document.body.style.zoom=({n:1,l:1.12,xl:1.25})[P.set.size]||1}
-const APPV='1.0',BUILD='20270102.1516';
+const APPV='1.0',BUILD='20270102.1522';
 /* Always run the newest version: if the phone shows an old copy (some browsers keep old pages), reload once with a fresh address */
 (async()=>{try{const r=await fetch('version.json?x='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).build;
  if(v&&v!==BUILD){const k='ewpReload'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}})();
@@ -986,7 +986,7 @@ function dictRows(){const D=dictData(),q=dnorm(S.dq||''),tp=S.dt||'';
  const NUM=tp==='Numbers';if(NUM&&!q){const nv=e=>{const m=e.en.match(/^([0-9]+)/);return m?+m[1]:({hundred:100,thousand:1000})[e.en]||1e9};r.sort((a,b)=>nv(a)-nv(b))}
  const cnt=`<p class="xdcount">${r.length} baat · mots</p>`;
  if(!r.length)return cnt+`<div class="empty"><span>🔎</span><b>Gisuñu baat bii</b><p>Aucun mot trouvé. Jéemaatal ak beneen baat · Essaie un autre mot.</p></div>`;
- const lim=q||tp?r.length:160;let last='',h='';
+ const lim=r.length;let last='',h='';
  r.slice(0,lim).forEach(e=>{const L1=q||NUM?'':(dnorm(e.en.replace(/^[0-9:.]+\s*·\s*/,'').replace(/^(a|an|the|to) /i,''))[0]||'#').toUpperCase();
   if(L1&&L1!==last){last=L1;h+=`<h4 class="xdlet">${/[0-9]/.test(L1)?'#':L1}</h4>`}
   const src=e.k==='D'?`<span class="xdsrc">${esc(e.topic)}</span>`:`<button class="xdsrc lk" data-dgo="${e.k}${e.n}">${e.k==='L'?'Lesson '+(e.n+1):'Story '+(e.n+1)}</button>`;
